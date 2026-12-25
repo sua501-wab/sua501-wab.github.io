@@ -15,14 +15,15 @@
 
 <!--
   ============================================================================
-  한페이지 (ONEPAGE) · 브랜드 홈페이지 (v4 · 2026-12-25 개편)
+  한페이지 (ONEPAGE) · 브랜드 홈페이지 (v5 · 2026-12-26 포트폴리오 8종 × 2플랫폼 개편)
   ----------------------------------------------------------------------------
   · 단일 정적 HTML 파일. 외부 JS 라이브러리 없음 (Pretendard 웹폰트 CDN만 사용).
+  · v5 개편(2026-12-26): 포트폴리오를 새 가상제품 8종(8개 카테고리)으로 교체하고,
+    탭 2를 '8종 × 2플랫폼 비교'(제품별 버전 1 vs 버전 2 비교 + 8종 요약표)로 개편.
   · v4 개편: 구조를 탭(tab) 중심으로 정리 — 설계 방식 3탭 / 플랫폼별 맞춤
-    (국내 4대 · 글로벌 3대 그룹 탭 + 플랫폼 탭) / 포트폴리오(샘플 8종 갤러리 ·
-    1제품 플랫폼별 비교) / 패키지(카드 · 비교표 · 추가 옵션) / 의뢰 전 확인 2탭.
-  · 포트폴리오 샘플 8종: samples/01~08-*.png — 모바일 상세페이지를 스마트폰 목업
-    프레임(860×1280)에 담은 가상 예시(Concept Work). 같은 이름으로 교체하면 바로 표시됩니다.
+    (국내 4대 · 글로벌 3대 그룹 탭 + 플랫폼 탭) / 패키지(카드 · 비교표 · 추가 옵션) / 의뢰 전 확인 2탭.
+  · 포트폴리오 샘플 8종: samples/01~08-*.png (860×1280) — 새 가상 제품 8종의 모바일 상세페이지를
+    스마트폰 목업 프레임에 담은 가상 예시(Concept Work). 파일명은 카드의 img src와 같습니다.
   · 브랜드: 한페이지 (ONEPAGE) — B=MAP 행동과학 설득 엔진(동기 M · 능력 A · 결정적 신호 P)
       + 전환 6단계 아키텍처 + AI 검색(GEO) 텍스트 레이어
   · 국내 4대 플랫폼: 스마트스토어 · 쿠팡 · 자사몰(카페24·아임웹·고도몰) · 와디즈
@@ -368,6 +369,19 @@ section[id],div[id]{scroll-margin-top:64px}
 .cmp-list dd{margin:0;font-size:.82rem;line-height:1.6;color:var(--ink-2)}
 .cmp-list dd b{color:var(--ink)}
 .cmp-note{margin:12px 0 0;font-size:.7rem;color:var(--muted);line-height:1.55}
+
+/* ===== 8종 × 2플랫폼 비교 (v5) ===== */
+.cmp-two{display:grid;gap:12px}
+@media (min-width:720px){.cmp-two{grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
+.cmp-vs{display:grid;gap:8px;margin:14px 0 0}
+@media (min-width:720px){.cmp-vs{grid-template-columns:1fr 1fr;gap:12px}}
+.cmp-vs > div{padding:12px 14px;border-radius:12px;background:#f8f9fc;border:1px solid var(--line);font-size:.82rem;line-height:1.6;color:var(--ink-2)}
+.cmp-vs b{display:block;margin-bottom:3px;font-size:.74rem;font-weight:800;letter-spacing:.02em;color:var(--brand-ink)}
+.cmp-vs.v2 b{color:var(--ink)}
+.sum-table{min-width:760px}
+.sum-table td:first-child{white-space:nowrap}
+.sum-table td:first-child b{display:block;color:var(--ink)}
+.sum-table td:first-child span{font-size:.7rem;color:var(--muted)}
 
 /* ===== 패키지 ===== */
 .price-grid{display:grid;gap:14px}
@@ -1188,24 +1202,24 @@ section[id],div[id]{scroll-margin-top:64px}
   </div>
 </section>
 
-<!-- ===== 5. 포트폴리오 (2탭: 샘플 8종 갤러리 / 1제품 플랫폼별 비교) ===== -->
+<!-- ===== 5. 포트폴리오 (2탭: 샘플 8종 갤러리 / 8종 × 2플랫폼 비교) ===== -->
 <section class="section section-white" id="portfolio">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">포트폴리오 · 가상 예시(Concept Work)</p>
-      <h2 class="section-title">샘플 8종, 그리고<br>1제품 × 플랫폼별 차별화 비교</h2>
-      <p class="section-lead">가상의 제품으로 만든 포트폴리오용 예시입니다. 제품 · 브랜드 · 수치 · 가격은 모두 허구이며 실제 고객사 사례 · 후기가 아닙니다.</p>
+      <h2 class="section-title">새 샘플 8종, 그리고<br>8종 × 2플랫폼 비교</h2>
+      <p class="section-lead">가상의 제품 8종을 8개 카테고리에서 새로 기획하고, 각 제품을 서로 다른 두 플랫폼에 맞춰 두 번씩 설계했습니다. 제품 · 브랜드 · 수치 · 가격은 모두 허구이며 실제 고객사 사례 · 후기가 아닙니다.</p>
     </div>
 
     <div class="tabs" data-tabs>
       <div class="tabbar" role="tablist" aria-label="포트폴리오 보기">
         <button type="button" class="tab" role="tab" id="ptab-gallery" aria-controls="ppanel-gallery" aria-selected="true">샘플 8종 갤러리</button>
-        <button type="button" class="tab" role="tab" id="ptab-compare" aria-controls="ppanel-compare" aria-selected="false" tabindex="-1">1제품 플랫폼별 비교</button>
+        <button type="button" class="tab" role="tab" id="ptab-compare" aria-controls="ppanel-compare" aria-selected="false" tabindex="-1">8종 × 2플랫폼 비교</button>
       </div>
 
       <!-- 탭 1: 샘플 8종 갤러리 -->
       <div class="tabpanel" role="tabpanel" id="ppanel-gallery" aria-labelledby="ptab-gallery" data-panel>
-        <p class="gallery-note"><b>샘플 상세페이지 8종</b> — 모바일 상세페이지를 스마트폰 목업 프레임에 담은 예시입니다. 3초 훅 → 핵심 스펙 → 전환 배지 → 구매 버튼까지 한 화면에 담았고, <code>samples/</code> 폴더의 <code>01~08</code> 파일을 같은 이름으로 교체하면 바로 바뀝니다. 모든 제품은 가상의 Concept Work입니다.</p>
+        <p class="gallery-note"><b>새 샘플 상세페이지 8종</b> — 8개 카테고리의 새 가상 제품을 모바일 상세페이지로 설계해 스마트폰 목업 프레임(860×1280)에 담았습니다. 제품마다 <b>버전 1(스마트스토어·자사몰)</b>과 <b>버전 2(쿠팡·와디즈·글로벌)</b> 두 플랫폼용 상세페이지를 따로 설계했고, 바로 옆 <b>‘8종 × 2플랫폼 비교</b> 탭에서 버전 1과 버전 2를 나란히 비교할 수 있습니다. 모든 제품은 가상의 Concept Work입니다.</p>
 
         <div class="slot-grid">
           <!-- 01 -->
@@ -1215,13 +1229,13 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/01-lumier-aero-steam-pro.png" width="860" height="1280" loading="lazy" alt="샘플 01 — 루미어 에어로 스팀 프로 모바일 상세페이지 스마트폰 목업 (쿠팡 · 가상 제품 Concept Work)">
+              <img src="samples/01-duoscale-scalp-reset-ampoule.png" width="860" height="1280" loading="lazy" alt="샘플 01 — 두오스케일(DUOSCALE) 스칼프 리셋 앰플 브러시 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">생활·주방가전</span><span class="pbadge pt-cp">쿠팡</span></div>
-              <h3 class="slot-name">루미어(LUMIER) 에어로 스팀 프로</h3>
-              <p class="slot-hook">세제 찌꺼기 남는 물티슈 대신, 110℃ 고압 스팀으로 기름때를 3초 만에</p>
-              <p class="slot-spec">129,000원 · 15초 예열 · 680g · 110℃ · 3.5bar</p>
+              <div class="slot-meta"><span class="slot-cat">스킨케어·뷰티</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">두오스케일(DUOSCALE) 스칼프 리셋 앰플 브러시</h3>
+              <p class="slot-hook">어깨 위 하얀 각질, 두피 모공에서 시작됩니다</p>
+              <p class="slot-spec">32,000원(50ml+브러시) · 살리실릭애씨드 0.5% · PHA 3% · 320모 브러시 · pH 5.5</p>
               <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
@@ -1233,14 +1247,14 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/02-deepclock-night-reset-shot.png" width="860" height="1280" loading="lazy" alt="샘플 02 — 딥클락 나이트 리셋 샷 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
+              <img src="samples/02-dryfold-mini-dehumidifier-fold1.png" width="860" height="1280" loading="lazy" alt="샘플 02 — 드라이폴드(DRYFOLD) 미니 제습기 Fold 1 모바일 상세페이지 스마트폰 목업 (자사몰 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">건강기능식품</span><span class="pbadge pt-ss">스마트스토어</span></div>
-              <h3 class="slot-name">딥클락(DEEPCLOCK) 나이트 리셋 샷</h3>
-              <p class="slot-hook">누워도 머릿속이 멈추지 않는 밤, 잠들기 30분 전</p>
-              <p class="slot-spec">68,000원(30병) · 마그네슘 300mg · L-테아닌 200mg · 당류 0g</p>
-              <p class="slot-tag">가상 제품 · Concept Work · 건기식 표시광고 주의</p>
+              <div class="slot-meta"><span class="slot-cat">소형가전·리빙</span><span class="pbadge pt-own">자사몰</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">드라이폴드(DRYFOLD) 미니 제습기 Fold 1</h3>
+              <p class="slot-hook">옷장 습도 78% → 52%, 접어 두는 제습기</p>
+              <p class="slot-spec">89,000원 · 500ml/일 · 32dB · 1.2L · 1.8kg</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
 
@@ -1251,13 +1265,13 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/03-nodepack-24h-transit-bag.png" width="860" height="1280" loading="lazy" alt="샘플 03 — 노드팩 24H 트랜짓 백 모바일 상세페이지 스마트폰 목업 (자사몰 · 가상 제품 Concept Work)">
+              <img src="samples/03-orbitsling-sling-5l.png" width="860" height="1280" loading="lazy" alt="샘플 03 — 오빗슬링(ORBITSLING) 슬링 5L 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">패션잡화·테크</span><span class="pbadge pt-own">자사몰</span></div>
-              <h3 class="slot-name">노드팩(NODEPACK) 24H 트랜짓 백</h3>
-              <p class="slot-hook">노트북·충전기·1박 옷가지까지 넣어도 어깨가 꺾이지 않는 24시간 이동 가방</p>
-              <p class="slot-spec">148,000원 · 890g · 20/28L · 3중 아머</p>
+              <div class="slot-meta"><span class="slot-cat">기능성 백·패션</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-amz">아마존 US · Shopify</span></div>
+              <h3 class="slot-name">오빗슬링(ORBITSLING) 슬링 5L</h3>
+              <p class="slot-hook">뒤지지 않고 한 손으로 꺼내는 5L 여행 슬링</p>
+              <p class="slot-spec">79,000원 · 5L · 380g · RFID 차단 · 3,000mm 방수</p>
               <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
@@ -1269,14 +1283,14 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/04-barrierlab-ectoin72-serum.png" width="860" height="1280" loading="lazy" alt="샘플 04 — 베리어랩 엑토인 72 리페어 세럼 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
+              <img src="samples/04-saltwave-7-electrolyte-stick.png" width="860" height="1280" loading="lazy" alt="샘플 04 — 솔트웨이브(SALTWAVE) 7전해질 스틱 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">기능성 스킨케어</span><span class="pbadge pt-ss">스마트스토어</span></div>
-              <h3 class="slot-name">베리어랩(BARRIERLAB) 엑토인 72 리페어 세럼</h3>
-              <p class="slot-hook">바르는 순간 따가운 고기능 앰플 대신, 무너진 장벽부터 잠그는 엑토인 2% 수분 방패</p>
-              <p class="slot-spec">54,000원(50ml) · 엑토인 2%(20,000ppm) · 5중 세라마이드 · 72h</p>
-              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+              <div class="slot-meta"><span class="slot-cat">헬스·건기식</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">솔트웨이브(SALTWAVE) 7전해질 스틱</h3>
+              <p class="slot-hook">땀 흘린 뒤 생수만 마시면, 빠진 전해질은 그대로</p>
+              <p class="slot-spec">19,000원(20포) · 7전해질 700mg · 나트륨 350mg · 당류 0g</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터 · 일반식품</p>
             </div>
           </article>
 
@@ -1287,13 +1301,13 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/05-pawmotion-waterless-bubble-spa.png" width="860" height="1280" loading="lazy" alt="샘플 05 — 포우모션 저자극 워터리스 버블 스파 모바일 상세페이지 스마트폰 목업 (스마트스토어·와디즈 · 가상 제품 Concept Work)">
+              <img src="samples/05-petstaire-patella-step-4.png" width="860" height="1280" loading="lazy" alt="샘플 05 — 펫스테어(PETSTAIRE) 슬개골 스텝 4단 모바일 상세페이지 스마트폰 목업 (자사몰 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">프리미엄 반려동물</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-wz">와디즈</span></div>
-              <h3 class="slot-name">포우모션(PAWMOTION) 저자극 워터리스 버블 스파</h3>
-              <p class="slot-hook">산책 후 매일 물목욕 시킬 필요 없이, 펌핑 한 번으로</p>
-              <p class="slot-spec">39,000원(200ml) · 180모 · 무향 · 약 250회</p>
+              <div class="slot-meta"><span class="slot-cat">반려동물 케어</span><span class="pbadge pt-own">자사몰</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">펫스테어(PETSTAIRE) 슬개골 스텝 4단</h3>
+              <p class="slot-hook">소파 오를 때 한 번쯤 착지 실패, 15° 스텝으로 바꾸세요</p>
+              <p class="slot-spec">69,000원 · 15° 경사 · 단차 9.5cm · 논슬립 0.85 · 60cm</p>
               <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
@@ -1305,14 +1319,14 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/06-arcdesk-dual-tension-monitor-arm.png" width="860" height="1280" loading="lazy" alt="샘플 06 — 아크데스크 듀얼 텐션 모니터암 Pro 모바일 상세페이지 스마트폰 목업 (쿠팡·자사몰 · 가상 제품 Concept Work)">
+              <img src="samples/06-safedial-gas-auto-timer.png" width="860" height="1280" loading="lazy" alt="샘플 06 — 세이프다이얼(SAFEDIAL) 가스 자동 타이머 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">홈오피스·인체공학</span><span class="pbadge pt-cp">쿠팡</span><span class="pbadge pt-own">자사몰</span></div>
-              <h3 class="slot-name">아크데스크(ARCDESK) 듀얼 텐션 모니터암 Pro</h3>
-              <p class="slot-hook">49인치 울트라와이드 모니터도 1mm 처짐 없이</p>
-              <p class="slot-spec">115,000원 · 3–18kg · 5만 회 · 3분 설치</p>
-              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+              <div class="slot-meta"><span class="slot-cat">주방·라이프스타일</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">세이프다이얼(SAFEDIAL) 가스 자동 타이머</h3>
+              <p class="slot-hook">불 껐나? 다시 들어가는 밤, 다이얼 하나로</p>
+              <p class="slot-spec">49,000원 · 1~99분 자동 차단 · AAA 18개월 · 설치 30초</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 가스 안전 인증(가상) 예정 · 수치는 가상 시험 데이터</p>
             </div>
           </article>
 
@@ -1323,13 +1337,13 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/07-driveair-hepa14-cupholder-purifier.png" width="860" height="1280" loading="lazy" alt="샘플 07 — 드라이브에어 헤파14 컵홀더 청정기 모바일 상세페이지 스마트폰 목업 (쿠팡 · 가상 제품 Concept Work)">
+              <img src="samples/07-purepocket-uvc-sterilizer.png" width="860" height="1280" loading="lazy" alt="샘플 07 — 퓨어포켓(PUREPOCKET) 포켓 UV-C 소독기 모바일 상세페이지 스마트폰 목업 (스마트스토어 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">차량용 라이프스타일</span><span class="pbadge pt-cp">쿠팡</span></div>
-              <h3 class="slot-name">드라이브에어(DRIVEAIR) 헤파14 컵홀더 청정기</h3>
-              <p class="slot-hook">시동 켠 줄도 모를 28dB 도서관급 정숙함</p>
-              <p class="slot-spec">89,000원 · H14 · 28dB · 4분</p>
+              <div class="slot-meta"><span class="slot-cat">육아·패밀리</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-wz">와디즈</span></div>
+              <h3 class="slot-name">퓨어포켓(PUREPOCKET) 포켓 UV-C 소독기</h3>
+              <p class="slot-hook">젖병 삶기 10분을 90초로, 밤이 10분 길어집니다</p>
+              <p class="slot-spec">79,000원 · 90초 · UV-C 275nm 6구 · 380g · USB-C</p>
               <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
@@ -1341,140 +1355,387 @@ section[id],div[id]{scroll-margin-top:64px}
               <span class="slot-w">모바일 목업 · 860×1280</span>
             </div>
             <div class="slot-media">
-              <img src="samples/08-originmeal-wholegrain-shake.png" width="860" height="1280" loading="lazy" alt="샘플 08 — 오리진밀 저속노화 통곡물 셰이크 팩 모바일 상세페이지 스마트폰 목업 (와디즈·스마트스토어 · 가상 제품 Concept Work)">
+              <img src="samples/08-luxarc-asymmetric-light-bar-l1.png" width="860" height="1280" loading="lazy" alt="샘플 08 — 룩스아크(LUXARC) 비대칭 모니터 라이트 바 L1 모바일 상세페이지 스마트폰 목업 (자사몰 · 가상 제품 Concept Work)">
             </div>
             <div class="slot-body">
-              <div class="slot-meta"><span class="slot-cat">슬로우에이징·푸드</span><span class="pbadge pt-wz">와디즈</span><span class="pbadge pt-ss">스마트스토어</span></div>
-              <h3 class="slot-name">오리진밀(ORIGINMEAL) 저속노화 통곡물 셰이크 팩</h3>
-              <p class="slot-hook">혈당 올리는 달달한 선식 대신, 식후 4시간까지 든든한</p>
-              <p class="slot-spec">49,000원(14팩) · 단백질 24g · 당류 1.8g · 식이섬유 9g</p>
+              <div class="slot-meta"><span class="slot-cat">테크·데스크테리어</span><span class="pbadge pt-own">자사몰</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">룩스아크(LUXARC) 비대칭 모니터 라이트 바 L1</h3>
+              <p class="slot-hook">화면엔 비치지 않고, 키보드·책상만 밝히는 빛</p>
+              <p class="slot-spec">69,000원 · 500lx · 화면 반사율 0.4% · 50cm · USB-C 5W</p>
               <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
           </article>
+
         </div>
 
-        <p class="footnote">※ 8종 제품 · 브랜드 · 수치 · 가격은 모두 가상의 Concept Work 예시이며 실제 고객사 사례 · 판매 실적 · 후기가 아닙니다.</p>
+        <p class="footnote">※ 8종 제품 · 브랜드 · 수치 · 가격 · 인증은 모두 가상의 Concept Work 예시이며 실제 고객사 사례 · 판매 실적 · 후기가 아닙니다.</p>
       </div>
 
-      <!-- 탭 2: 1제품 플랫폼별 차별화 비교 -->
+      <!-- 탭 2: 8종 × 2플랫폼 비교 -->
       <div class="tabpanel" role="tabpanel" id="ppanel-compare" aria-labelledby="ptab-compare" data-panel hidden>
-        <p class="cmp-intro">같은 제품 <b>베리어랩 엑토인 72 리페어 세럼</b>(50ml · 54,000원, 가상 제품) 하나를 <b>스마트스토어 / 쿠팡 / 자사몰</b>에 맞춰 어떻게 다르게 설계했는지 비교합니다. 탭을 눌러 플랫폼별 차이를 확인해 보세요.</p>
+        <p class="cmp-intro">새 샘플 <b>8종</b>은 각각 <b>두 플랫폼</b>에 맞춰 두 번 설계했습니다. 같은 제품이라도 스마트스토어·자사몰(<b>버전 1</b>)과 쿠팡·와디즈·글로벌(<b>버전 2</b>)은 규격도, 첫 3초의 말도, 증거의 순서도 다릅니다. 아래 표에서 8종을 한눈에 본 뒤, 제품을 골라 <b>버전 1과 버전 2</b>를 나란히 비교해 보세요.</p>
 
-        <div class="cmp-flow">
-          <div class="cmp-ba bad">
-            <small>BEFORE</small>
-            <b>어디에나 같은 통이미지 1장 — AI가 읽은 텍스트 0자</b>
-          </div>
-          <span class="cmp-ba-arrow" aria-hidden="true">→</span>
-          <div class="cmp-ba good">
-            <small>AFTER</small>
-            <b>같은 제품을 3개 플랫폼 규격에 맞춰 각각 설계</b>
-          </div>
-        </div>
-
-        <div class="tabs" data-tabs>
-          <div class="pillbar" role="tablist" aria-label="1제품 비교 플랫폼 선택">
-            <button type="button" class="pill pt-ss" role="tab" id="cmptab-ss" aria-controls="cmppanel-ss" aria-selected="true">스마트스토어</button>
-            <button type="button" class="pill pt-cp" role="tab" id="cmptab-cp" aria-controls="cmppanel-cp" aria-selected="false" tabindex="-1">쿠팡</button>
-            <button type="button" class="pill pt-own" role="tab" id="cmptab-own" aria-controls="cmppanel-own" aria-selected="false" tabindex="-1">자사몰</button>
-          </div>
-
-          <!-- 스마트스토어 -->
-          <div class="tabpanel" role="tabpanel" id="cmppanel-ss" aria-labelledby="cmptab-ss" data-panel>
-            <article class="cmp-card pt-ss">
-              <div class="cmp-top">
-                <span class="cmp-idx">A</span>
-                <h4>스마트스토어용 설계</h4>
-                <span class="cmp-plat">스마트에디터 ONE</span>
-              </div>
-              <div class="cmp-hook">
-                <span class="cmp-k">3초 훅 · 첫 문단</span>
-                <p>“바르는 순간 따가운 고기능 앰플 대신, 무너진 장벽부터 잠그는 엑토인 2% 수분 방패”</p>
-              </div>
-              <dl class="cmp-list">
-                <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 이미지 — 성분/효능 · 임상 · 사용법 · 주의사항 단위로 잘라 재배치</dd></div>
-                <div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b>으로 스펙 표(용량 · 전성분 · 피부 타입 · 사용법) + 타사 비교표</dd></div>
-                <div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 5~8개</b> · 상품명 · 상품정보제공고시 초안 (HTML · JSON-LD 직접 삽입 불가 → 외부 AI용 병행 세트)</dd></div>
-                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 72 리페어 세럼 50ml 민감성 장벽 보습 세럼</dd></div>
-                <div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
-              </dl>
-              <p class="cmp-note">핵심 — 상품명과 첫 문단에서 “무엇인지”가 바로 읽히게. 검색 · AI 쇼핑 영역은 네이버 내부 데이터 기준.</p>
-            </article>
-          </div>
-
-          <!-- 쿠팡 -->
-          <div class="tabpanel" role="tabpanel" id="cmppanel-cp" aria-labelledby="cmptab-cp" data-panel hidden>
-            <article class="cmp-card pt-cp">
-              <div class="cmp-top">
-                <span class="cmp-idx">B</span>
-                <h4>쿠팡용 설계</h4>
-                <span class="cmp-plat">첫 3초 후킹 · 필수표기정보</span>
-              </div>
-              <div class="cmp-hook">
-                <span class="cmp-k">3초 훅 · 첫 1컷</span>
-                <p>“보습 72시간 · 엑토인 2% — 따갑지 않은 장벽 세럼”<br>(짧은 수치형 카피, 가상 시험 데이터 기준)</p>
-              </div>
-              <dl class="cmp-list">
-                <div><dt>이미지 구성</dt><dd>780px 기준 — 첫 1컷에 핵심 소구점 직격, 문제 진단 컷을 상단에, 비교표 컷을 앞쪽에 배치해 스크롤 이탈을 방어</dd></div>
-                <div><dt>비교표</dt><dd><b>핵심 스펙 비교표</b>를 상단에 배치 + 상품 필수 정보(필수표기정보) 항목을 빠짐없이 별도 정리</dd></div>
-                <div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(편집 가능 범위 확인) — 효능 · 임상 · 사용법 · 주의사항 문단, FAQ 5~8개, 가능한 범위의 alt</dd></div>
-                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 세럼 50ml (엑토인 2%)</dd></div>
-                <div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
-              </dl>
-              <p class="cmp-note">핵심 — 모바일 스크롤 즉각 이탈 방어. 첫 3초에 “나한테 필요한 이유”를 보여 주는 구성.</p>
-            </article>
-          </div>
-
-          <!-- 자사몰 -->
-          <div class="tabpanel" role="tabpanel" id="cmppanel-own" aria-labelledby="cmptab-own" data-panel hidden>
-            <article class="cmp-card pt-own">
-              <div class="cmp-top">
-                <span class="cmp-idx">C</span>
-                <h4>자사몰용 설계</h4>
-                <span class="cmp-plat">HTML · JSON-LD · alt</span>
-              </div>
-              <div class="cmp-hook">
-                <span class="cmp-k">3초 훅 · 브랜드 스토리</span>
-                <p>“무너진 장벽부터 잠그는 세럼 — 베리어랩의 장벽 설계.”<br>(브랜드가 왜 이 제품을 만들었는지 한 문장으로 시작)</p>
-              </div>
-              <dl class="cmp-list">
-                <div><dt>이미지 구성</dt><dd>860px / 390px 반응형 — HTML 위에 분할 이미지 배치, 브랜드 스토리 섹션 포함</dd></div>
-                <div><dt>비교표</dt><dd>HTML <b>시맨틱 표</b>로 스펙 표 + 타사 비교표를 자유롭게 설계</dd></div>
-                <div><dt>텍스트 레이어</dt><dd>HTML 텍스트 블록(H2/H3) + 스펙 표 + FAQ 5~8개 + <b>Product · FAQPage JSON-LD</b> + 이미지 alt + 상품명 자연어 (5개 레이어 전부)</dd></div>
-                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 72 리페어 세럼 50ml — 엑토인 2% · 세라마이드 5중</dd></div>
-                <div><dt>AI · 검색</dt><dd>robots.txt를 허용하면 Google · ChatGPT · Claude · Perplexity · Gemini가 직접 읽음</dd></div>
-              </dl>
-              <p class="cmp-note">핵심 — 전환 구조와 5개 텍스트 레이어를 모두 적용할 수 있어, AI가 읽고 인용할 공식 출처가 브랜드 사이트에 생깁니다.</p>
-            </article>
-          </div>
-        </div>
-
-        <!-- 한눈에 비교하는 표 -->
-        <div class="table-wrap" style="margin-top:22px">
-          <div class="table-scroll" tabindex="0" role="region" aria-label="1제품 플랫폼별 차별화 비교표">
-            <table class="compare-table">
+        <div class="table-wrap" style="margin-bottom:22px">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="8종 × 2플랫폼 한눈에 보기">
+            <table class="compare-table sum-table">
               <thead>
                 <tr>
-                  <th scope="col">구분</th>
-                  <th scope="col">스마트스토어</th>
-                  <th scope="col">쿠팡</th>
-                  <th scope="col">자사몰</th>
+                  <th scope="col">번호 · 제품</th>
+                  <th scope="col">버전 1 — 스마트스토어 · 자사몰</th>
+                  <th scope="col">버전 2 — 쿠팡 · 와디즈 · 글로벌</th>
+                  <th scope="col">설계 포인트</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">3초 훅</th><td>첫 문단 3~4줄 + 첫 이미지 — “무너진 장벽부터 잠그는…”</td><td>첫 1컷 + 짧은 수치형 — “보습 72시간 · 엑토인 2%”</td><td>브랜드 원리 한 문장 + 스토리 — “장벽 설계”</td></tr>
-                <tr><th scope="row">이미지 구성</th><td>860px 6섹션 분할</td><td>780px · 첫 컷 훅 · 문제 진단 컷 상단</td><td>860/390 반응형 · 브랜드 스토리 섹션</td></tr>
-                <tr><th scope="row">비교표</th><td>스마트에디터 표 (스펙 · 타사 비교)</td><td>핵심 스펙 비교표 상단 + 필수표기정보</td><td>HTML 시맨틱 표 자유 설계</td></tr>
-                <tr><th scope="row">텍스트 레이어</th><td>문단 · 표 · FAQ 5~8개</td><td>상세설명 HTML 텍스트 · FAQ</td><td>HTML + FAQ + Product·FAQPage JSON-LD + alt</td></tr>
-                <tr><th scope="row">상품명 예시</th><td>베리어랩 엑토인 72 리페어 세럼 50ml 민감성 장벽 보습 세럼</td><td>베리어랩 엑토인 세럼 50ml (엑토인 2%)</td><td>베리어랩 엑토인 72 리페어 세럼 50ml — 엑토인 2% · 세라마이드 5중</td></tr>
-                <tr><th scope="row">AI · 검색 읽기</th><td>네이버 검색 · Googlebot (외부 AI는 병행 세트)</td><td>Googlebot · 네이버 · 다음 (외부 AI는 병행 세트)</td><td>Google · ChatGPT · Claude · Perplexity 직접 (봇 허용 시)</td></tr>
+                <tr><td><b>01 두오스케일</b><span>스킨케어·뷰티</span></td><td>스마트스토어 — 검색 의도 · 스토리 · FAQ</td><td>쿠팡 — 780px · 3초 수치 훅</td><td>‘두피 각질’ 검색 → 수치로 전환</td></tr>
+                <tr><td><b>02 드라이폴드</b><span>소형가전·리빙</span></td><td>자사몰 — HTML · JSON-LD · alt</td><td>쿠팡 — 500ml·32dB 첫 컷</td><td>제습량·전기요금 의문을 HTML로</td></tr>
+                <tr><td><b>03 오빗슬링</b><span>기능성 백·패션</span></td><td>스마트스토어 — 6포켓 도식 · FAQ</td><td>글로벌(아마존·쇼피파이) — 영문 · 정사각 메인</td><td>국내 검색 vs 해외 키워드</td></tr>
+                <tr><td><b>04 솔트웨이브</b><span>헬스·건기식</span></td><td>스마트스토어 — 성분 비교 · 식품 고시</td><td>쿠팡 — 700mg·0g 수치 훅</td><td>성분 비교 vs 묶음 구매</td></tr>
+                <tr><td><b>05 펫스테어</b><span>반려동물 케어</span></td><td>자사몰 — 15° 도식 · JSON-LD</td><td>쿠팡 — 미끄럼 계수 0.85 훅</td><td>신뢰 구축 vs 빠른 비교</td></tr>
+                <tr><td><b>06 세이프다이얼</b><span>주방·라이프스타일</span></td><td>스마트스토어 — 불안→설치→차단 스토리</td><td>쿠팡 — 자동 차단·30초 설치 훅</td><td>안전 인증 예정 표기 분리</td></tr>
+                <tr><td><b>07 퓨어포켓</b><span>육아·패밀리</span></td><td>스마트스토어 — 밤 육아 공감 · FAQ</td><td>와디즈 — 스토리 · 리워드 3종</td><td>검색형 vs 펀딩형</td></tr>
+                <tr><td><b>08 룩스아크</b><span>테크·데스크테리어</span></td><td>자사몰 — 비대칭 광학 도식 · JSON-LD</td><td>쿠팡 — 반사율 0.4% 수치 훅</td><td>원리 증명 vs 수치 직격</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="scroll-hint">← 좌우로 밀어서 3개 플랫폼을 비교할 수 있습니다.</p>
+          <p class="scroll-hint">← 좌우로 밀어서 8종 × 2버전을 비교할 수 있습니다.</p>
         </div>
 
-        <p class="footnote">※ 위 예시의 브랜드 · 제품 · 수치 · 가격은 설명을 위한 가상 예시이며 실제 효과나 성과를 의미하지 않습니다. 본 예시는 전환 기획 · 디자인 역량 시연을 위한 가상의 컨셉 프로젝트(Concept Work)입니다. 실제 고객사 사례 · 후기가 아닙니다.</p>
+        <div class="tabs" data-tabs>
+          <div class="pillbar" role="tablist" aria-label="제품별 버전 1 vs 버전 2 비교">
+            <button type="button" class="pill pt-ss" role="tab" id="vtab-01" aria-controls="vpanel-01" aria-selected="true">01 두오스케일</button>
+            <button type="button" class="pill pt-own" role="tab" id="vtab-02" aria-controls="vpanel-02" aria-selected="false" tabindex="-1">02 드라이폴드</button>
+            <button type="button" class="pill pt-ss" role="tab" id="vtab-03" aria-controls="vpanel-03" aria-selected="false" tabindex="-1">03 오빗슬링</button>
+            <button type="button" class="pill pt-ss" role="tab" id="vtab-04" aria-controls="vpanel-04" aria-selected="false" tabindex="-1">04 솔트웨이브</button>
+            <button type="button" class="pill pt-own" role="tab" id="vtab-05" aria-controls="vpanel-05" aria-selected="false" tabindex="-1">05 펫스테어</button>
+            <button type="button" class="pill pt-ss" role="tab" id="vtab-06" aria-controls="vpanel-06" aria-selected="false" tabindex="-1">06 세이프다이얼</button>
+            <button type="button" class="pill pt-ss" role="tab" id="vtab-07" aria-controls="vpanel-07" aria-selected="false" tabindex="-1">07 퓨어포켓</button>
+            <button type="button" class="pill pt-own" role="tab" id="vtab-08" aria-controls="vpanel-08" aria-selected="false" tabindex="-1">08 룩스아크</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-01" aria-labelledby="vtab-01" data-panel>
+            <p class="cmp-intro"><b>두오스케일(DUOSCALE) 스칼프 리셋 앰플 브러시</b> — 32,000원(50ml+브러시) · 버전 1 <b>스마트스토어</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-ss">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>스마트스토어용 설계</h4>
+                  <span class="cmp-plat">스마트에디터 ONE · 860px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 문단</span>
+                  <p>“어깨 위 하얀 각질, 두피 모공에서 시작됩니다”<br>첫 문단 3줄 — 샴푸로 안 지워지는 각질은 두피 모공에 쌓인 피지·각질입니다. 살리실릭애씨드 0.5% + 320모 브러시로 3분, 주 2회.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 — 각질 도식 · 성분 매크로 · 3단계 사용 · 전성분·주의</dd></div><div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b> — 타사 3종 비교(앰플 단품 · 살롱 관리 · 본 제품) + 전성분 표</dd></div><div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 7개</b> · 상품명 · 상품정보제공고시 초안 (HTML 직접 삽입 불가 → 외부 AI용 병행 세트)</dd></div><div><dt>상품명 예시</dt><dd>두오스케일 스칼프 리셋 앰플 50ml+브러시 두피 각질 스케일링 앰플</dd></div><div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 검색어(‘두피 각질’)를 첫 문단과 상품명에 심고, 리뷰 대신 사용 시나리오·FAQ로 망설임을 먼저 지웁니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“1회 92% 각질 정리 · 살리실릭 0.5% — 3분 스케일링”<br>(짧은 수치형 카피, 가상 시험 데이터 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 6컷 — 첫 1컷에 헤드+수치, 문제 진단 컷을 상단에, 비교표 컷을 앞쪽에</dd></div><div><dt>비교표</dt><dd><b>핵심 스펙 비교표</b>(4종)를 상단에 + 상품 필수표기정보 별도 정리</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>두오스케일 두피 스케일링 앰플 50ml (살리실릭애씨드 0.5%)</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 스크롤 즉각 이탈 방어. 첫 3초에 ‘각질 · 1회 92% · 3분’을 숫자로 직격합니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>‘두피 각질’ 검색으로 들어와 성분·사용법을 꼼꼼히 따져볼 때</div>
+              <div><b>V2가 맞는 순간</b>검색보다 비교와 속도로 결정하는 모바일 쇼퍼 — 첫 3초에 수치로 멈추게 할 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-02" aria-labelledby="vtab-02" data-panel hidden>
+            <p class="cmp-intro"><b>드라이폴드(DRYFOLD) 미니 제습기 Fold 1</b> — 89,000원 · 버전 1 <b>자사몰</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-own">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>자사몰용 설계</h4>
+                  <span class="cmp-plat">HTML · JSON-LD · alt · 860/390px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 브랜드 스토리</span>
+                  <p>“옷장 습도 78% → 52%, 접어 두는 제습기 — 드라이폴드의 제습 설계.”<br>(브랜드가 왜 접이식으로 만들었는지 한 문장으로 시작)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px / 390px 반응형 — HTML 위에 분할 이미지, 브랜드 스토리 섹션 포함</dd></div><div><dt>비교표</dt><dd>HTML <b>시맨틱 표</b> — 제습량 3종 비교 + 한 달 전기요금 환산</dd></div><div><dt>텍스트 레이어</dt><dd>HTML 텍스트 블록(H2/H3) + 스펙 표 + FAQ 7개 + <b>Product · FAQPage JSON-LD</b> + 이미지 alt</dd></div><div><dt>상품명 예시</dt><dd>드라이폴드 미니 제습기 Fold 1 1.2L — 하루 500ml · 32dB</dd></div><div><dt>AI · 검색</dt><dd>robots.txt를 허용하면 Google · ChatGPT · Claude · Perplexity · Gemini가 직접 읽음</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 전환 구조와 5개 텍스트 레이어를 모두 적용할 수 있어, AI가 읽고 인용할 공식 출처가 브랜드 사이트에 생깁니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“하루 500ml · 32dB · 1.2L — 옷장을 접어 두는 미니 제습기”<br>(수치 3개로 끝내는 짧은 카피, 가상 시험 데이터 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 — 첫 컷에 제습량·소음 수치, 옷장·욕실 문제 컷을 상단에</dd></div><div><dt>비교표</dt><dd>상단 <b>핵심 스펙 비교표</b>(제습제 · 대형 제습기 · 본 제품) + 필수표기정보</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>드라이폴드 미니 제습기 1.2L 옷장 욕실 소형 제습기</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 가격 비교가 빠른 플랫폼. 첫 3초에 ‘500ml · 32dB’ 수치와 실사용 장면으로 이탈을 막습니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>제습량·전기요금·소음 의문에 HTML로 답하고 AI가 인용할 공식 출처를 만들 때</div>
+              <div><b>V2가 맞는 순간</b>옷장·욕실 습기로 급하게 검색하고 가격·배송을 비교할 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-03" aria-labelledby="vtab-03" data-panel hidden>
+            <p class="cmp-intro"><b>오빗슬링(ORBITSLING) 슬링 5L</b> — 79,000원 · 버전 1 <b>스마트스토어</b> vs 버전 2 <b>글로벌</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-ss">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>스마트스토어용 설계</h4>
+                  <span class="cmp-plat">스마트에디터 ONE · 860px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 문단</span>
+                  <p>“뒤지지 않고 한 손으로 꺼내는 5L 여행 슬링”<br>첫 문단 — 여권·휴대폰·보조배터리를 뒤지지 않게 6포켓으로 나눴습니다. 380g, 45° 개방.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 — 6포켓 도식 · 45° 개방 컷 · RFID 안감 매크로 · 실착 컷</dd></div><div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b> — 일반 크로스백 · 백팩 · 본 제품(5L·380g·6포켓)</dd></div><div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 7개</b> · 상품명 · 상품정보제공고시 초안</dd></div><div><dt>상품명 예시</dt><dd>오빗슬링 5L 크로스 슬링백 여행 여권 RFID 차단 방수</dd></div><div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘여권 · 보조배터리 · 5L’ 검색 의도를 상품명과 첫 문단에 두고, 6포켓 도식으로 차이를 한 컷에 보여 줍니다.</p>
+              </article>
+              <article class="cmp-card pt-amz">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>글로벌용 설계</h4>
+                  <span class="cmp-plat">Amazon US · Shopify — 글로벌 규격</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 영문 메인 카피</span>
+                  <p>“One-hand access in 3 seconds — 380g Travel Sling 5L with RFID pocket.”<br>(영문 한 줄 + 한국어 병기, 정사각 메인 이미지 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>아마존 정사각 2000px 메인 1장 + A+ 6모듈 / 쇼피파이 390px 반응형</dd></div><div><dt>비교표</dt><dd>A+ 모듈 3 — 2-pocket crossbody vs backpack vs OrbitSling 5L</dd></div><div><dt>텍스트 레이어</dt><dd>영어 불릿 5줄 + <b>Product JSON-LD</b>(Shopify) + FAQ 6개</dd></div><div><dt>상품명 예시</dt><dd>OrbitSling 5L Crossbody Sling Bag — RFID Pocket, 6 Pockets, Water-Resistant</dd></div><div><dt>AI · 검색</dt><dd>아마존 A9 · 쇼피파이 SEO — 영어 키워드 + Shopify JSON-LD</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 국내와 달리 영어 키워드·정사각 메인·불릿 5줄이 검색과 전환을 같이 결정합니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>국내 여행·출퇴근 쇼퍼가 ‘여행 슬링백’ 키워드로 비교할 때</div>
+              <div><b>V2가 맞는 순간</b>해외 배송·직구로 영어 검색과 정사각 메인 이미지가 필요할 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-04" aria-labelledby="vtab-04" data-panel hidden>
+            <p class="cmp-intro"><b>솔트웨이브(SALTWAVE) 7전해질 스틱</b> — 19,000원(20포) · 버전 1 <b>스마트스토어</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-ss">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>스마트스토어용 설계</h4>
+                  <span class="cmp-plat">스마트에디터 ONE · 860px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 문단</span>
+                  <p>“땀 흘린 뒤 생수만 마시면, 빠진 전해질은 그대로”<br>첫 문단 — 땀 1L엔 나트륨 약 800mg이 빠집니다. 7전해질 700mg을 1포로, 물 500ml에 타서.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 — 땀·전해질 도식 · 성분 표 · 3단계 사용(운동 전·중·후) · 원산지·주의</dd></div><div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b> — 시판 이온음료 · 전해질 알약 · 본 제품(당류·가격·휴대성)</dd></div><div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 7개</b> · 상품명 · 고시(식품) 초안</dd></div><div><dt>상품명 예시</dt><dd>솔트웨이브 전해질 스틱 20포 이온 전해질 나트륨 칼륨 무설탕</dd></div><div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘당류 0g · 1포 700mg’ 수치와 물 500ml 희석법을 첫 문단에. 식품 표시광고 규정을 지킨 표현만 씁니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“1포 700mg · 7전해질 · 당류 0g — 물 500ml에 1포”<br>(수치 3개로 끝내는 카피, 가상 배합 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 — 첫 컷에 7전해질·700mg, 운동 장면 컷 상단, 비교표 컷 앞배치</dd></div><div><dt>비교표</dt><dd>상단 <b>핵심 스펙 비교표</b>(나트륨·칼륨·당류·포당 가격) + 필수표기정보(식품)</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>솔트웨이브 전해질 스틱 20포 (나트륨 350mg · 칼륨 250mg)</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 1포 단가(950원)와 무설탕 수치를 첫 3초에, 운동 장면으로 공감을 만듭니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>러닝·등산·헬스 입문자가 ‘전해질 스틱’ 검색으로 성분을 비교할 때</div>
+              <div><b>V2가 맞는 순간</b>가격·배송을 빠르게 비교하고 20포 묶음으로 담을 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-05" aria-labelledby="vtab-05" data-panel hidden>
+            <p class="cmp-intro"><b>펫스테어(PETSTAIRE) 슬개골 스텝 4단</b> — 69,000원 · 버전 1 <b>자사몰</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-own">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>자사몰용 설계</h4>
+                  <span class="cmp-plat">HTML · JSON-LD · alt · 860/390px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 브랜드 스토리</span>
+                  <p>“소파 오를 때 한 번쯤 착지 실패, 15° 스텝으로 바꾸세요 — 펫스테어의 계단 설계.”<br>(반려견 관절을 생각한 설계를 한 문장으로)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px / 390px 반응형 — HTML 위 분할 이미지 + 브랜드 스토리(계단 설계) 섹션</dd></div><div><dt>비교표</dt><dd>HTML <b>시맨틱 표</b> — 플라스틱 계단 · 쿠션 계단 · 본 제품(경사·단차·미끄럼 계수)</dd></div><div><dt>텍스트 레이어</dt><dd>HTML 텍스트 블록(H2/H3) + 스펙 표 + FAQ 7개 + <b>Product · FAQPage JSON-LD</b> + 이미지 alt</dd></div><div><dt>상품명 예시</dt><dd>펫스테어 슬개골 스텝 4단 — 15° 경사 · 논슬립 0.85</dd></div><div><dt>AI · 검색</dt><dd>robots.txt를 허용하면 Google · ChatGPT · Claude · Perplexity · Gemini가 직접 읽음</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘15° · 9.5cm · 0.85’를 스펙 표와 JSON-LD로 구조화해 AI가 그대로 인용하게 합니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“미끄럼 계수 0.85 · 단차 9.5cm · 15° 경사 — 소형견 4단 스텝”<br>(비교 수치 3개, 가상 시험 데이터 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 — 첫 컷에 15° 경사 도식, 미끄럼 비교 컷을 상단에</dd></div><div><dt>비교표</dt><dd>상단 <b>핵심 스펙 비교표</b>(3단 · 4단 · 경사형) + 필수표기정보</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>펫스테어 강아지 계단 4단 소형견 슬개골 논슬립 스텝</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘미끄럼 계수 0.85’ 같은 비교 수치를 앞세워 저가 플라스틱 계단과 선을 긋습니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>‘강아지 계단’ 관련 질문을 AI 검색에서 인용되게 하고 브랜드 신뢰를 쌓을 때</div>
+              <div><b>V2가 맞는 순간</b>‘강아지 계단 추천’으로 빠르게 비교하고 리뷰·배송을 함께 볼 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-06" aria-labelledby="vtab-06" data-panel hidden>
+            <p class="cmp-intro"><b>세이프다이얼(SAFEDIAL) 가스 자동 타이머</b> — 49,000원 · 버전 1 <b>스마트스토어</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-ss">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>스마트스토어용 설계</h4>
+                  <span class="cmp-plat">스마트에디터 ONE · 860px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 문단</span>
+                  <p>“불 껐나? 다시 들어가는 밤, 다이얼 하나로”<br>첫 문단 — 가스레인지 중간 밸브에 30초 설치. 다이얼을 돌리면 1~99분 뒤 가스가 멈춥니다.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 — 설치 3단 도식 · 다이얼 확대 · 작동 순서 · 주의사항</dd></div><div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b> — 주방 타이머 · 스마트 가스레인지 · 본 제품(설치·가격·자동 차단)</dd></div><div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 7개</b> · 상품명 · 고시 초안</dd></div><div><dt>상품명 예시</dt><dd>세이프다이얼 가스레인지 자동 타이머 1~99분 밸브 차단</dd></div><div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 불안(문제) → 30초 설치 → 자동 차단(결과) 순서로 풀고, ‘가스 안전 인증(가상) 예정’ 표기를 분리해 둡니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“1~99분 자동 차단 · 설치 30초 · AAA 2년 — 가스 타이머”<br>(수치 3개, 가상 시험 데이터 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 — 첫 컷에 ‘자동 차단’ 도식, 설치 30초 3컷을 상단에</dd></div><div><dt>비교표</dt><dd>상단 <b>핵심 스펙 비교표</b>(방식 · 배터리 · 설치 · 가격) + 필수표기정보</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>세이프다이얼 가스 자동 차단 타이머 1~99분 주방 가스레인지</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘설치 30초 · AAA 18개월’의 낮은 진입장벽을 첫 3초에 보여 주고, 인증 예정 고지는 하단으로 분리합니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>‘가스 불 끄고 나왔나’ 하는 불안을 검색하고 설치 난이도를 확인할 때</div>
+              <div><b>V2가 맞는 순간</b>안전 용품을 가격·배송·후기 중심으로 빠르게 살필 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-07" aria-labelledby="vtab-07" data-panel hidden>
+            <p class="cmp-intro"><b>퓨어포켓(PUREPOCKET) 포켓 UV-C 소독기</b> — 79,000원 · 버전 1 <b>스마트스토어</b> vs 버전 2 <b>와디즈</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-ss">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>스마트스토어용 설계</h4>
+                  <span class="cmp-plat">스마트에디터 ONE · 860px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 문단</span>
+                  <p>“젖병 삶기 10분을 90초로, 밤이 10분 길어집니다”<br>첫 문단 — 뚜껑을 닫으면 UV-C 275nm LED 6구가 켜지고 90초 뒤 자동 정지. 젖병 2개·젖꼭지까지.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 — 밤 육아 장면 · UV-C 구조 도식 · 90초 사용 3단 · 스펙</dd></div><div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b> — 냄비 삶기 · 대형 UV 소독기 · 본 제품(시간·무게·가격)</dd></div><div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 7개</b> · 상품명 · 고시 초안</dd></div><div><dt>상품명 예시</dt><dd>퓨어포켓 포켓 UV-C 젖병 소독기 90초 휴대용 식기 살균</dd></div><div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘밤이 10분 길어집니다’라는 상황 카피로 공감을 먼저, 90초·380g 수치로 신뢰를 만듭니다.</p>
+              </article>
+              <article class="cmp-card pt-wz">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>와디즈용 설계</h4>
+                  <span class="cmp-plat">펀딩 페이지 · 스토리 · 리워드</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 프로젝트 첫 문장</span>
+                  <p>“밤마다 10분을 되찾는 90초 소독 — 퓨어포켓 프로젝트”<br>펀딩 스토리 — 왜 만들었는지 3문단으로 먼저 말합니다.</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>펀딩 스토리 섹션(문제 → 메커니즘 → 리워드) + 3단계 사용 컷 + 실사용 장면</dd></div><div><dt>비교표</dt><dd><b>리워드 3종 비교표</b>(얼리버드 · 싱글 · 패밀리) + 일정·리스크 고지</dd></div><div><dt>텍스트 레이어</dt><dd>스토리 3문단 · 메커니즘 · 리워드 표 · 반론 FAQ 6개 · 메이커 소개</dd></div><div><dt>상품명 예시</dt><dd>프로젝트명 — 젖병 삶기 10분을 90초로, 포켓 UV-C 소독기 퓨어포켓</dd></div><div><dt>AI · 검색</dt><dd>펀딩 페이지는 검색보다 공유·스토리 — 메이커 소개와 리스크 고지가 신뢰를 만듦</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 와디즈는 ‘스토리 → 리워드 → 리스크 고지’ 순서. 리워드 가격·일정은 가상 설정임을 표기합니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>초보 부모가 ‘휴대용 젖병 소독기’ 검색으로 사용 시간·무게를 비교할 때</div>
+              <div><b>V2가 맞는 순간</b>첫 제품을 펀딩으로 알리고 얼리버드·리워드 구조를 보여 줄 때</div>
+            </div>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="vpanel-08" aria-labelledby="vtab-08" data-panel hidden>
+            <p class="cmp-intro"><b>룩스아크(LUXARC) 비대칭 모니터 라이트 바 L1</b> — 69,000원 · 버전 1 <b>자사몰</b> vs 버전 2 <b>쿠팡</b></p>
+            <div class="cmp-two">
+              <article class="cmp-card pt-own">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V1</span>
+                  <h4>자사몰용 설계</h4>
+                  <span class="cmp-plat">HTML · JSON-LD · alt · 860/390px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 브랜드 스토리</span>
+                  <p>“화면엔 비치지 않고, 키보드·책상만 밝히는 빛 — 룩스아크의 비대칭 광학.”<br>(빛을 화면이 아닌 책상으로 보내는 원리를 한 문장으로)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>860px / 390px 반응형 — HTML 위 분할 이미지 + 브랜드 스토리(비대칭 광학 원리) 섹션</dd></div><div><dt>비교표</dt><dd>HTML <b>시맨틱 표</b> — 스탠드 조명 · 일반 라이트 바 · 본 제품(반사율·조도·색온도)</dd></div><div><dt>텍스트 레이어</dt><dd>HTML 텍스트 블록(H2/H3) + 스펙 표 + FAQ 7개 + <b>Product · FAQPage JSON-LD</b> + 이미지 alt</dd></div><div><dt>상품명 예시</dt><dd>룩스아크 비대칭 모니터 라이트 바 L1 — 500lx · 반사율 0.4%</dd></div><div><dt>AI · 검색</dt><dd>robots.txt를 허용하면 Google · ChatGPT · Claude · Perplexity · Gemini가 직접 읽음</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — ‘반사율 0.4% vs 일반 3%’ 수치와 비대칭 광학 도식을 HTML로 구조화해 AI가 읽고 인용하게 합니다.</p>
+              </article>
+              <article class="cmp-card pt-cp">
+                <div class="cmp-top">
+                  <span class="cmp-idx">V2</span>
+                  <h4>쿠팡용 설계</h4>
+                  <span class="cmp-plat">첫 3초 후킹 · 필수표기정보 · 780px</span>
+                </div>
+                <div class="cmp-hook">
+                  <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                  <p>“화면 반사 0.4% · 500lx · 비대칭 광학 — 모니터 라이트 바”<br>(수치 3개, 가상 시험 데이터 기준)</p>
+                </div>
+                <dl class="cmp-list">
+                  <div><dt>이미지 구성</dt><dd>780px 압축 — 첫 컷에 반사율 비교 도식, 어두운 책상 장면을 상단에</dd></div><div><dt>비교표</dt><dd>상단 <b>핵심 스펙 비교표</b>(조도 · 반사율 · 색온도 · 가격) + 필수표기정보</dd></div><div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(문단 · 표 · FAQ 5개) + alt 목록</dd></div><div><dt>상품명 예시</dt><dd>룩스아크 모니터 라이트 바 L1 50cm 비대칭 광학 눈부심 방지</dd></div><div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
+                </dl>
+                <p class="cmp-note">핵심 — 스탠드 조명과의 차이를 ‘반사율 0.4%’ 한 숫자로 보여 주고, 클립 설치 컷으로 진입장벽을 낮춥니다.</p>
+              </article>
+            </div>
+            <div class="cmp-vs">
+              <div><b>V1이 맞는 순간</b>‘모니터 조명 눈부심’ 질문을 AI 검색에서 인용되게 하고 원리를 설명할 때</div>
+              <div><b>V2가 맞는 순간</b>‘모니터 조명’으로 빠르게 비교하고 가격·배송을 확인할 때</div>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="footnote">※ 위 8종 × 2버전의 브랜드 · 제품 · 수치 · 가격 · 인증은 모두 가설을 위한 가상 예시(Concept Work)이며 실제 고객사 사례 · 판매 실적 · 후기가 아닙니다. 버전 1 · 버전 2의 규격과 적용 방식은 2026-12-26 기준 각 플랫폼 공개 안내를 바탕으로 정리한 설계 예시입니다.</p>
       </div>
     </div>
   </div>
