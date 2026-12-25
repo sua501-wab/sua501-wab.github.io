@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한페이지 (HANPAGE) | 플랫폼별 맞춤 상세페이지 설계 스튜디오</title>
-<meta name="description" content="한페이지(HANPAGE) — B=MAP 행동과학 설득 엔진으로 스마트스토어·쿠팡·자사몰·와디즈 규격에 맞춰 상세페이지를 설계합니다. STANDARD 79,000원 · DELUXE 159,000원 · PREMIUM 259,000원. 무료 3줄 진단 · 의뢰서 접수.">
+<meta name="description" content="한페이지(HANPAGE) — B=MAP 행동과학 설득 엔진으로 스마트스토어·쿠팡·자사몰·와디즈, 그리고 아마존·쇼피파이·큐텐·쇼피 규격에 맞춰 상세페이지를 설계합니다. STANDARD 79,000원 · DELUXE 159,000원 · PREMIUM 259,000원. 무료 3줄 진단 · 의뢰서 접수.">
 <meta property="og:title" content="한페이지 (HANPAGE) | 플랫폼마다 상세페이지는 따로 설계해야 합니다">
-<meta property="og:description" content="B=MAP 행동과학 설득 엔진 × 전환 6단계 × AI 검색(GEO) 텍스트 레이어. 한페이지가 4대 플랫폼 규격에 맞춰 상세페이지를 설계합니다.">
+<meta property="og:description" content="B=MAP 행동과학 설득 엔진 × 전환 6단계 × AI 검색(GEO) 텍스트 레이어. 국내 4대 플랫폼과 글로벌 3대 플랫폼(아마존 · 쇼피파이 · 큐텐·쇼피) 규격에 맞춰 상세페이지를 설계합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한페이지 (HANPAGE)">
 <meta name="color-scheme" content="light">
@@ -15,22 +15,28 @@
 
 <!--
   ============================================================================
-  한페이지 (HANPAGE) · 브랜드 홈페이지 (v3 · 2026-12-25)
+  한페이지 (HANPAGE) · 브랜드 홈페이지 (v4 · 2026-12-25 개편)
   ----------------------------------------------------------------------------
   · 단일 정적 HTML 파일. 외부 JS 라이브러리 없음 (Pretendard 웹폰트 CDN만 사용).
-  · 크몽 상세페이지 860px 기준 세로 스크롤 설득형 구조 + 모바일(390px) 우선 반응형.
+  · v4 개편: 구조를 탭(tab) 중심으로 정리 — 설계 방식 3탭 / 플랫폼별 맞춤
+    (국내 4대 · 글로벌 3대 그룹 탭 + 플랫폼 탭) / 포트폴리오(샘플 8종 갤러리 ·
+    1제품 플랫폼별 비교) / 패키지(카드 · 비교표 · 추가 옵션) / 의뢰 전 확인 2탭.
+  · 포트폴리오 샘플 8종: samples/01~08-*.png 파일을 같은 이름으로 교체하면
+    860px 샘플 이미지가 바로 표시됩니다. (지금은 자리 표시용 이미지)
   · 브랜드: 한페이지 (HANPAGE) — B=MAP 행동과학 설득 엔진(동기 M · 능력 A · 결정적 신호 P)
       + 전환 6단계 아키텍처 + AI 검색(GEO) 텍스트 레이어
-  · 4대 플랫폼: 스마트스토어 · 쿠팡 · 자사몰(카페24·아임웹·고도몰) · 와디즈
+  · 국내 4대 플랫폼: 스마트스토어 · 쿠팡 · 자사몰(카페24·아임웹·고도몰) · 와디즈
+  · 글로벌 3대 플랫폼: 아마존(Amazon US/Global) · 쇼피파이(Shopify) · 큐텐 재팬·쇼피
   · 패키지(제안 A): STANDARD 79,000원 / DELUXE 159,000원 / PREMIUM 259,000원
   · 의뢰서 폼(#request): mailto:sua06501@gmail.com 전송 + 요약 텍스트 복사
-  · robots.txt 확인 내용은 2026-12-23 기준 — 공개 전 한 번 더 재확인 권장.
+  · 국내 플랫폼 robots.txt 확인 내용은 2026-12-23 기준 — 공개 전 한 번 더 재확인 권장.
   ============================================================================
 -->
 
 <style>
 /* ===== 기본 ===== */
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
 :root{
   --bg:#f5f6f8;
   --surface:#ffffff;
@@ -70,6 +76,7 @@ body{
 }
 a{color:inherit}
 button,summary{font-family:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid #8ea2ff;outline-offset:2px;border-radius:6px}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:200;border-radius:0 0 8px 0;font-weight:700}
 .skip:focus{left:0}
@@ -77,11 +84,14 @@ button,summary{font-family:inherit}
 @media (min-width:720px){.wrap{width:min(100% - 48px, var(--max))}}
 section[id],div[id]{scroll-margin-top:64px}
 
-/* 플랫폼 색 */
+/* 플랫폼 색 — 국내 4곳 + 글로벌 3곳 */
 .pt-ss{--pc:#0a8a44;--pc-soft:#e7f6ee}
 .pt-cp{--pc:#c2410c;--pc-soft:#fff0e8}
 .pt-own{--pc:#3b5bff;--pc-soft:#eef1ff}
 .pt-wz{--pc:#b02a6b;--pc-soft:#fdeef5}
+.pt-amz{--pc:#c76a00;--pc-soft:#fff2df}
+.pt-shp{--pc:#2f8f46;--pc-soft:#e8f6ec}
+.pt-qs{--pc:#d94f2b;--pc-soft:#fdeee9}
 
 /* ===== 버튼 ===== */
 .btn{
@@ -125,19 +135,19 @@ section[id],div[id]{scroll-margin-top:64px}
 }
 
 /* ===== 공통 섹션 ===== */
-.section{padding:clamp(46px,8.5vw,82px) 0}
+.section{padding:clamp(52px,9vw,92px) 0}
 .section-white{background:var(--surface)}
 .section + .section{border-top:1px solid var(--line)}
-.section-head{margin-bottom:clamp(24px,4.5vw,40px)}
+.section-head{margin-bottom:clamp(26px,4.6vw,42px)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
 .eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
 .eyebrow-light{color:#9db0ff}
 .section-title{margin:0 0 12px;font-size:clamp(1.5rem,5.8vw,2.2rem);line-height:1.24;letter-spacing:-.035em;font-weight:800}
 .section-lead{margin:0;font-size:clamp(.96rem,2.7vw,1.05rem);color:var(--ink-2);max-width:46em;line-height:1.7}
-.footnote{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.6}
+.footnote{margin:12px 0 0;font-size:.74rem;color:var(--muted);line-height:1.6}
 
 /* ===== Hero ===== */
-.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:clamp(36px,7.5vw,68px) 0 clamp(40px,7vw,68px)}
+.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff;padding:clamp(40px,8vw,76px) 0 clamp(44px,7.5vw,72px)}
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
@@ -153,56 +163,76 @@ section[id],div[id]{scroll-margin-top:64px}
   mask-image:linear-gradient(to bottom, #000, transparent 88%);
 }
 .hero .wrap{position:relative;z-index:1}
-.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 .hbadge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(142,162,255,.16);border:1px solid rgba(142,162,255,.36);color:#c9d4ff;font-size:.72rem;font-weight:800;letter-spacing:-.01em}
 .hbadge::before{content:"✓";font-size:.68rem;color:#9ee6b8}
 .hero-title{margin:0 0 18px;font-size:clamp(1.95rem,8.8vw,3.35rem);line-height:1.16;letter-spacing:-.045em;font-weight:800}
 .grad{background:linear-gradient(100deg,#9db0ff 0%,#c3a6ff 46%,#6fe3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-lead{margin:0 0 12px;font-size:clamp(1rem,3.7vw,1.32rem);line-height:1.5;font-weight:600;color:#e7edff;letter-spacing:-.02em}
-.hero-sub{margin:0;font-size:clamp(.9rem,2.6vw,.98rem);color:#a9b6d8;line-height:1.7;max-width:44em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}
+.hero-lead{margin:0 0 12px;font-size:clamp(1rem,3.6vw,1.28rem);line-height:1.55;font-weight:600;color:#e7edff;letter-spacing:-.02em}
+.hero-sub{margin:0;font-size:clamp(.9rem,2.6vw,.98rem);color:#a9b6d8;line-height:1.72;max-width:44em}
+.hero-sub b{color:#fff;font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 16px}
 .hero-cta .btn{flex:1 1 auto;min-width:142px}
 @media (min-width:540px){.hero-cta .btn{flex:0 0 auto}}
-.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 28px}
+.hero-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 26px}
 .hero-chips li{font-size:.74rem;color:#c9d4f5;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);padding:6px 11px;border-radius:999px;line-height:1.3}
+.hero-platforms{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.hp-label{font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#8ea2ff;text-transform:uppercase;margin-right:2px}
+.hp{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.14);font-size:.77rem;font-weight:700;color:#e3e9fb;white-space:nowrap}
+.hp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc,#8ea2ff);flex:none}
+.hp-gap{width:10px}
 
-.hero-platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media (min-width:760px){.hero-platforms{grid-template-columns:repeat(4,1fr);gap:12px}}
-.mini{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13)}
-.mini-top{display:flex;flex-direction:column;gap:2px}
-.mini-tag{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:#fff;letter-spacing:-.01em}
-.mini-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,#8ea2ff);flex:none}
-.mini-meta{font-size:.65rem;color:#93a2c8;line-height:1.4}
-.mini-page{display:flex;flex-direction:column;gap:5px;min-height:104px;padding:9px;border-radius:10px;background:rgba(255,255,255,.95)}
-.mp-line{display:block;height:5px;border-radius:3px;background:#c9d0de}
-.mp-line.w80{width:80%}.mp-line.w70{width:70%}.mp-line.w60{width:60%}
-.mp-block{display:block;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--pc-soft,#e8ecff),#fff);border:1px solid #dfe4ee}
-.mp-block.short{height:18px}
-.mp-block.tall{height:38px}
-.mp-table{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.mp-table i{display:block;height:9px;border-radius:3px;background:#e4e8f0;border:1px solid #d6dce8}
-.mp-chips{display:flex;gap:3px}
-.mp-chips i{display:block;width:20px;height:8px;border-radius:999px;background:#e4e8f0}
-.mp-code-mini{display:block;padding:4px 5px;border-radius:5px;background:#141b31;color:#b9c6ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.55rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mp-q i{display:block;height:7px;border-radius:3px;background:#e8ecf4;margin-top:3px}
+/* ===== 탭 공통 ===== */
+.tabs{position:relative}
+.tabbar{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e9edf5;border:1px solid var(--line);margin:0}
+.tabbar .tab{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 10px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:800;font-size:.86rem;line-height:1.25;letter-spacing:-.02em;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.tabbar .tab:hover{color:var(--ink)}
+.tabbar .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.06)}
+.tabpanel{padding-top:20px}
+.tabbar + .tabpanel{border-top:1px dashed var(--line);margin-top:18px;padding-top:22px}
+@media (max-width:420px){
+  .tabbar .tab{font-size:.8rem;padding:9px 6px}
+}
+.panel-title{margin:0 0 6px;font-size:1.14rem;line-height:1.4;letter-spacing:-.025em}
+.panel-lead{margin:0 0 16px;font-size:.9rem;color:var(--ink-2);line-height:1.66}
+
+/* 플랫폼 선택 pill 탭 */
+.pillbar{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font-weight:700;font-size:.84rem;line-height:1.2;letter-spacing:-.01em;transition:border-color .15s ease,background .15s ease}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,#8ea2ff);flex:none}
+.pill:hover{border-color:var(--pc);color:var(--ink)}
+.pill[aria-selected="true"]{border-color:var(--pc);background:var(--pc-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--pc)}
 
 /* ===== 이런 분께 필요합니다 ===== */
 .fit-list{list-style:none;display:grid;gap:10px;margin:0;padding:0}
 @media (min-width:680px){.fit-list{grid-template-columns:1fr 1fr;gap:12px}}
-.fit-list li{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.9rem;line-height:1.6;color:var(--ink-2)}
+.fit-list li{display:flex;align-items:flex-start;gap:10px;padding:15px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.9rem;line-height:1.62;color:var(--ink-2)}
 .fit-check{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:6px;background:var(--brand-soft);color:var(--brand-ink);font-size:.72rem;font-weight:900}
-.notfit{margin-top:16px;padding:18px 18px 14px;border-radius:16px;background:#fff;border:1px dashed var(--line-2)}
-.notfit h3{margin:0 0 10px;font-size:.92rem;letter-spacing:-.01em;color:var(--ink)}
-.notfit ul{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.notfit{margin-top:18px;padding:0 18px 6px;border-radius:16px;background:#fff;border:1px dashed var(--line-2)}
+.notfit summary{display:flex;align-items:center;gap:8px;padding:15px 0;cursor:pointer;list-style:none;font-size:.92rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.notfit summary::-webkit-details-marker{display:none}
+.notfit summary .chev{margin-left:auto;transform:rotate(45deg)}
+.notfit[open] summary .chev{transform:rotate(-135deg)}
+.notfit ul{list-style:none;display:grid;gap:8px;margin:0;padding:0 0 14px}
 .notfit li{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;line-height:1.55;color:var(--ink-2)}
 .notfit li::before{content:"✕";flex:none;color:var(--bad);font-size:.72rem;font-weight:800;margin-top:2px}
 
-/* ===== 차별점 ===== */
-.diff-block + .diff-block{margin-top:30px}
-.diff-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
-.diff-num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;font-size:.78rem;font-weight:800}
-.diff-head h3{margin:0 0 4px;font-size:1.12rem;line-height:1.4;letter-spacing:-.025em}
-.diff-head p{margin:0;font-size:.88rem;color:var(--ink-2);line-height:1.62}
+/* 셰브론 */
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s ease;flex:none}
+
+/* ===== B=MAP 행동과학 설득 엔진 ===== */
+.bmap-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:18px 14px;border-radius:18px;background:#0f172a;color:#fff;text-align:center}
+.bmap-eq{font-size:clamp(1.1rem,4vw,1.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.bmap-eq span{color:#9db0ff}
+.bmap-eq small{display:block;margin-top:5px;font-size:.66rem;font-weight:600;color:#93a2c8;letter-spacing:0}
+.bmap-grid{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+@media (min-width:700px){.bmap-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.bmap-card{padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.bmap-k{display:inline-grid;place-items:center;width:32px;height:32px;margin-bottom:9px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);font-size:.95rem;font-weight:900}
+.bmap-card h4{margin:0 0 4px;font-size:.95rem;letter-spacing:-.02em}
+.bmap-card p{margin:0;font-size:.83rem;line-height:1.62;color:var(--ink-2)}
+.bmap-note{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+
 .six-grid{list-style:none;display:grid;gap:10px;margin:0;padding:0}
 @media (min-width:600px){.six-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 @media (min-width:840px){.six-grid{grid-template-columns:repeat(3,1fr)}}
@@ -211,7 +241,7 @@ section[id],div[id]{scroll-margin-top:64px}
 .six-grid b{display:block;margin-bottom:4px;font-size:.96rem;letter-spacing:-.02em}
 .six-grid p{margin:0;font-size:.83rem;line-height:1.58;color:var(--ink-2)}
 
-.layer-rows{list-style:none;display:grid;gap:8px;margin:0;padding:0;counter-reset:ly}
+.layer-rows{list-style:none;display:grid;gap:8px;margin:0;padding:0}
 .layer-rows li{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
 @media (min-width:640px){.layer-rows li{grid-template-columns:auto 1fr auto;align-items:center}}
 .ly-n{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#0f172a;color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.02em}
@@ -225,33 +255,27 @@ section[id],div[id]{scroll-margin-top:64px}
 .callout.warn{background:#fff7e6;border:1px solid #f1d48f;color:#614400}
 .callout.warn b{color:#4d3500}
 
-/* ===== 플랫폼별 맞춤 설계 4종 ===== */
+/* ===== 플랫폼별 맞춤 ===== */
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;font-size:.74rem;font-weight:700}
 .legend .yes{color:var(--ok)}
 .legend .part{color:#a16207}
 .legend .no{color:var(--bad)}
-.pcards{display:grid;gap:14px;margin-top:18px}
 .pcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:var(--radius);overflow:hidden}
-.pcard-sum{list-style:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:16px;cursor:pointer;user-select:none}
-.pcard-sum::-webkit-details-marker{display:none}
-.pcard-sum:hover{background:#fbfcfe}
-.pcard-idx{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pc-soft);color:var(--pc);font-size:.8rem;font-weight:800;flex:none}
-.pcard-heading{min-width:0}
-.pcard-name{display:block;font-size:1.04rem;font-weight:800;letter-spacing:-.025em;line-height:1.35}
-.pcard-tagline{display:block;margin-top:2px;font-size:.79rem;color:var(--muted);line-height:1.45}
+.pcard-head{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:16px}
+@media (min-width:820px){.pcard-head{grid-template-columns:auto 1fr auto;gap:14px;padding:20px 22px}}
+.pcard-idx{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--pc-soft);color:var(--pc);font-size:.8rem;font-weight:800;flex:none}
+.pcard-name{margin:0;font-size:1.06rem;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.pcard-tagline{margin:2px 0 0;font-size:.79rem;color:var(--muted);line-height:1.45}
 .pcard-pill{display:none}
-.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s ease;flex:none;margin:0 4px 3px 2px}
-details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 @media (min-width:820px){
-  .pcard-sum{grid-template-columns:auto 1fr auto auto;gap:14px;padding:18px 22px}
   .pcard-pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:var(--pc-soft);color:var(--pc);font-size:.72rem;font-weight:800;white-space:nowrap}
 }
-.pcard-body{display:grid;gap:16px;padding:2px 16px 18px;border-top:1px solid var(--line)}
+.pcard-body{display:grid;gap:16px;padding:16px 16px 18px;border-top:1px solid var(--line)}
 @media (min-width:820px){
   .pcard-body{grid-template-columns:.95fr 1.05fr;column-gap:26px;padding:18px 22px 22px}
   .pcard-foot{grid-column:1 / -1}
 }
-.pblock h4{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:.86rem;letter-spacing:-.01em;color:var(--ink)}
+.pblock h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.86rem;letter-spacing:-.01em;color:var(--ink)}
 .pdot{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none}
 .bullets{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .bullets li{position:relative;padding-left:14px;font-size:.865rem;line-height:1.62;color:var(--ink-2)}
@@ -279,65 +303,70 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .output p,.outcome p{margin:0;font-size:.84rem;line-height:1.62;color:var(--ink-2)}
 .output p b{color:var(--ink)}
 
-/* 체크리스트 */
-.checklist{margin-top:22px;padding:18px;border-radius:var(--radius);background:#f8f9fc;border:1px solid var(--line)}
-.checklist h3{margin:0 0 8px;font-size:.96rem;letter-spacing:-.02em}
+/* 체크리스트 (접힘) */
+.checklist{margin-top:24px;border-radius:var(--radius);background:#f8f9fc;border:1px solid var(--line)}
+.checklist summary{display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;list-style:none;font-size:.95rem;letter-spacing:-.02em;font-weight:800}
+.checklist summary::-webkit-details-marker{display:none}
+.checklist summary .chev{margin-left:auto;transform:rotate(45deg)}
+.checklist[open] summary .chev{transform:rotate(-135deg)}
+.cl-wrap{padding:0 18px 18px}
 .cl-list{list-style:none;display:grid;gap:0;margin:0;padding:0}
 @media (min-width:760px){.cl-list{grid-template-columns:1fr 1fr;column-gap:26px}}
 .cl-list li{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid #e8ebf1;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
 .cl-tag{flex:none;margin-top:1px;padding:2px 7px;border-radius:999px;background:var(--pc-soft);color:var(--pc);font-size:.65rem;font-weight:800;white-space:nowrap;line-height:1.45}
 .cl-box{flex:none;width:15px;height:15px;margin-top:2px;border-radius:4px;border:1.5px solid var(--line-2);background:#fff;display:grid;place-items:center}
 .cl-box::before{content:"";width:8px;height:4px;border-left:2px solid var(--pc);border-bottom:2px solid var(--pc);transform:rotate(-45deg) translate(1px,-1px)}
-.addon-line{margin:14px 0 0;padding:13px 15px;border-radius:12px;background:#fff;border:1px dashed var(--line-2);font-size:.83rem;line-height:1.6;color:var(--ink-2)}
+.addon-line{margin:16px 0 0;padding:13px 15px;border-radius:12px;background:#fff;border:1px dashed var(--line-2);font-size:.83rem;line-height:1.6;color:var(--ink-2)}
 .addon-line b{color:var(--ink)}
 .addon-badge{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:.67rem;font-weight:800}
 
-/* ===== 가상 예시 데모 ===== */
-.demo-flow{display:grid;gap:20px}
-@media (min-width:900px){.demo-flow{grid-template-columns:280px 1fr;align-items:start;gap:22px}}
-.mock-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.mock-label{padding:3px 8px;border-radius:6px;background:var(--bad-soft);color:var(--bad);font-size:.66rem;font-weight:800;letter-spacing:.08em}
-.mock-label.after{background:var(--ok-soft);color:var(--ok)}
-.mock-title{font-size:.84rem;font-weight:700;letter-spacing:-.01em}
-.fiction{margin-left:auto;padding:2px 8px;border-radius:999px;background:#fff3d6;border:1px solid #f0d28a;color:#8a5a00;font-size:.64rem;font-weight:800;white-space:nowrap}
-.mock-image{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  min-height:224px;padding:22px 18px;border-radius:16px;border:1px solid #e9d9e2;overflow:hidden;text-align:center;
-  background:linear-gradient(150deg,#ffe4ec 0%,#f6d9ff 48%,#d9e6ff 100%);
-}
-.mock-image::after{content:"이미지 안에 구워진 글자";position:absolute;left:12px;bottom:10px;font-size:.62rem;color:rgba(60,30,60,.55)}
-.mi-brand{font-size:.66rem;letter-spacing:.28em;font-weight:700;color:#7b4b6b}
-.mi-name{font-size:.9rem;font-weight:700;color:#4a2d45}
-.mi-copy{font-size:1.65rem;line-height:1.12;font-weight:800;letter-spacing:-.05em;color:#3c1f3a}
-.mi-meta{font-size:.72rem;color:#6b4a66}
-.crawl-result{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:11px 13px;border-radius:12px;font-size:.78rem;font-weight:600}
-.crawl-result.bad{background:var(--bad-soft);border:1px solid #f6c9c4;color:#9b1c13}
-.crawl-result.good{background:var(--ok-soft);border:1px solid #b9e6cd;color:#08633a}
-.crawl-result b{font-size:1rem}
+/* ===== 포트폴리오 · 샘플 8종 슬롯 ===== */
+.gallery-note{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#f8f9fc;border:1px solid var(--line);font-size:.86rem;line-height:1.68;color:var(--ink-2)}
+.gallery-note b{color:var(--ink)}
+.slot-grid{display:grid;gap:14px}
+@media (min-width:680px){.slot-grid{grid-template-columns:1fr 1fr;gap:16px}}
+.slot-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.slot-media{position:relative;aspect-ratio:860/1080;background:#0f172a;overflow:hidden}
+.slot-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.slot-media::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:linear-gradient(to top, rgba(8,13,26,.55), transparent);pointer-events:none}
+.slot-num{position:absolute;left:12px;top:12px;z-index:1;display:inline-grid;place-items:center;min-width:42px;height:30px;padding:0 9px;border-radius:9px;background:rgba(8,13,26,.8);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:.84rem;font-weight:800;letter-spacing:.03em}
+.slot-w{position:absolute;right:12px;top:12px;z-index:1;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.9);color:#0f172a;font-size:.66rem;font-weight:800}
+.slot-body{display:flex;flex-direction:column;gap:8px;padding:15px 16px 16px;flex:1}
+.slot-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.slot-cat{font-size:.7rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.pbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--pc-soft);color:var(--pc);font-size:.68rem;font-weight:800;white-space:nowrap}
+.pbadge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.slot-name{margin:0;font-size:1rem;line-height:1.4;letter-spacing:-.025em}
+.slot-hook{margin:0;font-size:.84rem;line-height:1.62;color:var(--ink-2)}
+.slot-spec{margin:0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.slot-tag{margin-top:auto;padding-top:9px;border-top:1px dashed var(--line);font-size:.68rem;color:var(--muted)}
 
-.demo-arrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:.74rem;font-weight:800;margin-bottom:12px}
-.demo-grid{display:grid;gap:12px}
-@media (min-width:560px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
-.dcard{display:flex;flex-direction:column;border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:16px;background:#fff;overflow:hidden}
-.dcard-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 11px;background:var(--pc-soft)}
-.dcard-head h3{margin:0;font-size:.82rem;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.dcard-body{display:flex;flex-direction:column;gap:7px;padding:11px;font-size:.75rem;line-height:1.55;color:var(--ink-2)}
-.mp-name{margin:0;font-size:.82rem;font-weight:800;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
-.mp-p{margin:0}
-.mp-sect{margin:2px 0 -4px;font-size:.65rem;font-weight:800;letter-spacing:.05em;color:var(--pc)}
-.mp-tbl{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.68rem}
-.mp-tbl div{display:grid;grid-template-columns:66px 1fr;border-top:1px solid var(--line)}
-.mp-tbl div:first-child{border-top:0}
-.mp-tbl dt{margin:0;padding:5px 7px;background:#f4f5f8;font-weight:700;color:var(--ink-2)}
-.mp-tbl dd{margin:0;padding:5px 7px;background:#fff}
-.mp-faq{padding:8px 9px;border-radius:8px;background:#f7f8fb;font-size:.7rem;line-height:1.55}
-.mp-faq b{color:var(--ink)}
-.mp-info{padding:6px 9px;border-radius:8px;background:var(--pc-soft);color:var(--ink-2);font-size:.67rem;font-weight:700;text-align:center}
-.mp-chips{display:flex;flex-wrap:wrap;gap:4px}
-.mp-chips span{padding:2px 6px;border-radius:999px;border:1px solid var(--line);background:#f8f9fb;font-size:.63rem;font-weight:700;color:var(--ink-2)}
-.mp-code{margin:0;padding:8px 9px;border-radius:8px;background:#0d1326;color:#cfd8ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.6rem;line-height:1.5;white-space:pre-wrap;word-break:break-all}
-.dcard-foot{margin-top:auto;padding:8px 11px;border-top:1px solid var(--line);background:#fafbfc;font-size:.67rem;color:var(--muted)}
-.dcard-foot b{color:var(--ink-2)}
+/* ===== 1제품 플랫폼별 비교 ===== */
+.cmp-intro{margin:0 0 16px;font-size:.94rem;line-height:1.72;color:var(--ink-2)}
+.cmp-intro b{color:var(--ink)}
+.cmp-flow{display:grid;gap:8px;margin:0 0 20px}
+@media (min-width:620px){.cmp-flow{grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}}
+.cmp-ba{display:flex;flex-direction:column;gap:2px;padding:12px 15px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.cmp-ba small{font-size:.68rem;font-weight:800;letter-spacing:.06em;opacity:.85}
+.cmp-ba b{font-size:.88rem;line-height:1.45}
+.cmp-ba.bad{border-color:#f6c9c4;background:var(--bad-soft);color:#9b1c13}
+.cmp-ba.good{border-color:#b9e6cd;background:var(--ok-soft);color:#08633a}
+.cmp-ba-arrow{justify-self:center;font-size:.8rem;font-weight:800;color:var(--brand-ink);white-space:nowrap}
+.cmp-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:16px;padding:16px}
+.cmp-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.cmp-idx{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--pc);color:#fff;font-size:.7rem;font-weight:800}
+.cmp-top h4{margin:0;font-size:1rem;letter-spacing:-.02em}
+.cmp-top .cmp-plat{margin-left:auto;padding:3px 9px;border-radius:999px;background:var(--pc-soft);color:var(--pc);font-size:.68rem;font-weight:800;white-space:nowrap}
+.cmp-hook{padding:14px 16px;border-radius:14px;background:var(--pc-soft)}
+.cmp-k{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:6px;background:#fff;color:var(--pc);font-size:.67rem;font-weight:800;letter-spacing:.03em}
+.cmp-hook p{margin:0;font-size:.95rem;font-weight:700;line-height:1.55;letter-spacing:-.02em}
+.cmp-list{display:grid;gap:0;margin:14px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp-list > div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.cmp-list > div:first-child{border-top:0}
+.cmp-list dt{margin:0;font-size:.75rem;font-weight:800;color:var(--ink-2)}
+.cmp-list dd{margin:0;font-size:.82rem;line-height:1.6;color:var(--ink-2)}
+.cmp-list dd b{color:var(--ink)}
+.cmp-note{margin:12px 0 0;font-size:.7rem;color:var(--muted);line-height:1.55}
 
 /* ===== 패키지 ===== */
 .price-grid{display:grid;gap:14px}
@@ -354,8 +383,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .pc-list li{position:relative;padding-left:15px;line-height:1.55}
 .pc-list li::before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:2px;background:var(--brand)}
 .price-card .btn{margin-top:auto}
-
-.table-wrap{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.table-wrap{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .compare-table{width:100%;min-width:660px;border-collapse:collapse;font-size:.79rem;line-height:1.5}
 .compare-table th,.compare-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -372,10 +400,23 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 }
 .scroll-hint{display:block;margin:0;padding:8px 12px;border-top:1px solid var(--line);background:#f8f9fc;font-size:.7rem;color:var(--muted)}
 @media (min-width:700px){.scroll-hint{display:none}}
-.price-foot{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.78rem;color:var(--ink-2);line-height:1.65}
+.price-foot{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.78rem;color:var(--ink-2);line-height:1.65}
 .price-foot p{margin:0}
 .price-foot p + p{margin-top:4px}
 .price-foot b{color:var(--ink)}
+.pc-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fff;color:var(--brand-ink);font-size:.6rem;font-weight:800;vertical-align:middle;letter-spacing:0}
+.pc-miss{margin:0 0 16px;padding-top:10px;border-top:1px dashed var(--line);font-size:.75rem;line-height:1.55;color:var(--muted)}
+.pc-miss b{color:var(--ink-2)}
+.compare-table td .na{color:#a3aab8}
+.addon-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 0}
+.addon-head h3{margin:0;font-size:1rem;letter-spacing:-.02em}
+.addon-head p{margin:0;font-size:.78rem;color:var(--muted)}
+.addon-grid{list-style:none;display:grid;gap:8px;margin:12px 0 0;padding:0}
+@media (min-width:640px){.addon-grid{grid-template-columns:1fr 1fr;gap:10px}}
+.addon-grid li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.84rem;line-height:1.45;color:var(--ink-2)}
+.addon-grid b{display:block;color:var(--ink);font-weight:700}
+.addon-grid small{display:block;margin-top:2px;font-size:.71rem;color:var(--muted);line-height:1.45}
+.addon-price{flex:none;font-weight:800;color:var(--brand-ink);white-space:nowrap;font-size:.84rem}
 
 /* ===== 진행 5단계 ===== */
 .steps-grid{display:grid;gap:10px}
@@ -389,8 +430,6 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .step p + .eta{margin-top:10px}
 
 /* ===== 준비사항 · 수정/환불 ===== */
-.guide-grid{display:grid;gap:14px}
-@media (min-width:760px){.guide-grid{grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
 .guide-card{padding:20px 18px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
 .guide-card h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1rem;letter-spacing:-.02em}
 .guide-card h3 .g-ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);font-size:.72rem;font-weight:800;flex:none}
@@ -406,7 +445,8 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary:hover{background:#fbfcfe}
 .faq-q{flex:none;font-weight:800;color:var(--brand);letter-spacing:.02em}
-.faq-item .chev{margin-left:auto;margin-top:5px}
+.faq-item .chev{margin-left:auto;margin-top:5px;transform:rotate(45deg)}
+.faq-item[open] .chev{transform:rotate(-135deg)}
 .faq-a{padding:0 16px 14px 40px;font-size:.855rem;line-height:1.72;color:var(--ink-2)}
 .faq-a p{margin:0}
 @media (max-width:480px){.faq-a{padding-left:16px}}
@@ -422,54 +462,8 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .contact .wrap{position:relative;z-index:1}
 .contact-title{margin:0 0 12px;font-size:clamp(1.55rem,6.2vw,2.45rem);line-height:1.22;letter-spacing:-.04em;font-weight:800}
 .contact-lead{margin:0 0 24px;font-size:clamp(.94rem,2.7vw,1.05rem);line-height:1.7;color:#d5defa;max-width:40em}
-.contact-card{max-width:680px;padding:20px;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);transition:box-shadow .25s ease,border-color .25s ease}
-#contact:target .contact-card{border-color:#8ea2ff;box-shadow:0 0 0 4px rgba(142,162,255,.22),0 24px 60px rgba(0,0,0,.4)}
-.contact-card h3{margin:0 0 13px;font-size:1rem;letter-spacing:-.01em}
-.howto{list-style:none;display:grid;gap:9px;margin:0 0 18px;padding:0}
-.howto li{display:flex;align-items:flex-start;gap:10px;font-size:.89rem;line-height:1.62;color:#dbe3fb}
-.howto .hn{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:rgba(142,162,255,.22);color:#c8d4ff;font-size:.7rem;font-weight:800}
-.howto b{color:#fff;font-weight:700}
-.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.placeholder-note{margin:0;font-size:.74rem;color:#93a2c8;line-height:1.5}
 .contact-note{margin:12px 0 0;font-size:.78rem;color:#a9b6d9;line-height:1.6}
-
-/* ===== 푸터 ===== */
-.footer{background:#050912;border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#8d9ab8;font-size:.75rem;line-height:1.65}
-.footer-in{display:flex;flex-direction:column;gap:9px}
-.footer-brand{display:flex;align-items:center;gap:8px;color:#e6ecff;font-weight:800;font-size:.88rem}
-.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
-.footer-links a{color:#c3cfea;text-decoration:none}
-.footer-links a:hover{text-decoration:underline}
-.footer-note{color:#7e8cab;margin:0}
-
-/* ===== B=MAP 행동과학 설득 엔진 ===== */
-.hero-sub b{color:#fff;font-weight:700}
-.bmap-formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:18px 14px;border-radius:18px;background:#0f172a;color:#fff;text-align:center}
-.bmap-eq{font-size:clamp(1.1rem,4vw,1.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.2}
-.bmap-eq span{color:#9db0ff}
-.bmap-eq small{display:block;margin-top:5px;font-size:.66rem;font-weight:600;color:#93a2c8;letter-spacing:0}
-.bmap-grid{list-style:none;display:grid;gap:10px;margin:0;padding:0}
-@media (min-width:700px){.bmap-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
-.bmap-card{padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.bmap-k{display:inline-grid;place-items:center;width:32px;height:32px;margin-bottom:9px;border-radius:10px;background:var(--brand-soft);color:var(--brand-ink);font-size:.95rem;font-weight:900}
-.bmap-card h4{margin:0 0 4px;font-size:.95rem;letter-spacing:-.02em}
-.bmap-card p{margin:0;font-size:.83rem;line-height:1.62;color:var(--ink-2)}
-.bmap-note{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
-
-/* ===== 3단계 혜택 보강 ===== */
-.pc-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fff;color:var(--brand-ink);font-size:.6rem;font-weight:800;vertical-align:middle;letter-spacing:0}
-.pc-miss{margin:0 0 16px;padding-top:10px;border-top:1px dashed var(--line);font-size:.75rem;line-height:1.55;color:var(--muted)}
-.pc-miss b{color:var(--ink-2)}
-.compare-table td .na{color:#a3aab8}
-.addon-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:28px 0 0}
-.addon-head h3{margin:0;font-size:1rem;letter-spacing:-.02em}
-.addon-head p{margin:0;font-size:.78rem;color:var(--muted)}
-.addon-grid{list-style:none;display:grid;gap:8px;margin:12px 0 0;padding:0}
-@media (min-width:640px){.addon-grid{grid-template-columns:1fr 1fr;gap:10px}}
-.addon-grid li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.84rem;line-height:1.45;color:var(--ink-2)}
-.addon-grid b{display:block;color:var(--ink);font-weight:700}
-.addon-grid small{display:block;margin-top:2px;font-size:.71rem;color:var(--muted);line-height:1.45}
-.addon-price{flex:none;font-weight:800;color:var(--brand-ink);white-space:nowrap;font-size:.84rem}
+.contact .contact-note{margin-top:14px;color:#a9b6d9}
 
 /* ===== 의뢰서 폼 ===== */
 .req-card{max-width:680px;margin-top:20px;padding:clamp(18px,3.2vw,28px);border-radius:var(--radius);background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.28);scroll-margin-top:76px}
@@ -500,17 +494,26 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 .req-result-head b{font-size:.85rem;letter-spacing:-.01em}
 .req-summary{margin:0;padding:12px;border-radius:10px;background:#fff;border:1px solid var(--line);font:inherit;font-size:.8rem;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
 .req-copy-msg{margin:6px 0 0;font-size:.76rem;font-weight:600;color:var(--ok);min-height:1em}
-.contact .contact-note{margin-top:14px;color:#a9b6d9}
 @media (max-width:859px){
   .req-card{scroll-margin-top:108px}
 }
+
+/* ===== 푸터 ===== */
+.footer{background:#050912;border-top:1px solid rgba(255,255,255,.08);padding:24px 0;color:#8d9ab8;font-size:.75rem;line-height:1.65}
+.footer-in{display:flex;flex-direction:column;gap:9px}
+.footer-brand{display:flex;align-items:center;gap:8px;color:#e6ecff;font-weight:800;font-size:.88rem}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.footer-links a{color:#c3cfea;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-note{color:#7e8cab;margin:0}
 
 /* 작은 화면 보정 */
 @media (max-width:400px){
   .section-title{font-size:1.42rem}
   .hero-title{font-size:1.9rem}
-  .pcard-body{padding:2px 14px 16px}
-  .pcard-sum{padding:14px}
+  .pcard-body{padding:14px 14px 16px}
+  .pcard-head{padding:14px}
+  .cmp-list > div{grid-template-columns:84px 1fr}
 }
 </style>
 </head>
@@ -525,8 +528,8 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#method">설계 방식</a>
       <a href="#platforms">플랫폼별 맞춤</a>
-      <a href="#pricing">3단계 혜택</a>
       <a href="#portfolio">포트폴리오</a>
+      <a href="#pricing">3단계 혜택</a>
       <a href="#request">의뢰하기</a>
     </nav>
     <a class="btn btn-sm btn-primary topbar-cta" href="#request">의뢰하기</a>
@@ -534,8 +537,8 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
   <nav class="nav-mobile" aria-label="주요 메뉴 (모바일)">
     <a href="#method">설계 방식</a>
     <a href="#platforms">플랫폼별 맞춤</a>
-    <a href="#pricing">3단계 혜택</a>
     <a href="#portfolio">포트폴리오</a>
+    <a href="#pricing">3단계 혜택</a>
     <a href="#request">의뢰하기</a>
   </nav>
 </header>
@@ -552,7 +555,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
     </ul>
     <p class="eyebrow eyebrow-light">한페이지 · HANPAGE — 플랫폼별 맞춤 상세페이지 스튜디오</p>
     <h1 class="hero-title">플랫폼마다 상세페이지는<br><span class="grad">따로 설계</span>해야 합니다.</h1>
-    <p class="hero-lead">스마트스토어 · 쿠팡 · 자사몰 · 와디즈 —<br>판매처 규격과 검색 구조에 맞게 각각 맞춤 설계합니다.</p>
+    <p class="hero-lead">스마트스토어 · 쿠팡 · 자사몰 · 와디즈 —<br>아마존 · 쇼피파이 · 큐텐·쇼피까지, 판매처 규격과 검색 구조에 맞게 각각 맞춤 설계합니다.</p>
     <p class="hero-sub">한페이지(HANPAGE)는 <b>B=MAP 행동과학 설득 엔진</b>으로 설계합니다. 산업군별 동기(M)를 자극하고, 플랫폼별 능력(A)을 보완하고, 결정적 신호(P)를 배치해 소비자 저항은 낮추고 구매 전환을 높입니다. 여기에 전환 6단계 아키텍처와 AI 검색(GEO) 텍스트 레이어를 더합니다.</p>
 
     <div class="hero-cta">
@@ -567,62 +570,17 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       <li>노출 보장 없음 · 구조로 설계</li>
     </ul>
 
-    <div class="hero-platforms" aria-label="4대 플랫폼 맞춤 설계 미리보기">
-      <article class="mini" style="--pc:#3dd68c;--pc-soft:#e7f8ef;">
-        <div class="mini-top">
-          <span class="mini-tag">스마트스토어</span>
-          <span class="mini-meta">스마트에디터 ONE 문단 · 표</span>
-        </div>
-        <div class="mini-page" aria-hidden="true">
-          <span class="mp-line w80"></span>
-          <span class="mp-line w60"></span>
-          <span class="mp-block"></span>
-          <span class="mp-table"><i></i><i></i><i></i><i></i></span>
-          <span class="mp-line w70"></span>
-        </div>
-      </article>
-
-      <article class="mini" style="--pc:#ff8a5c;--pc-soft:#fff0e8;">
-        <div class="mini-top">
-          <span class="mini-tag">쿠팡</span>
-          <span class="mini-meta">첫 3초 훅 · 필수표기정보</span>
-        </div>
-        <div class="mini-page" aria-hidden="true">
-          <span class="mp-line w70"></span>
-          <span class="mp-chips"><i></i><i></i><i></i></span>
-          <span class="mp-block"></span>
-          <span class="mp-line w80"></span>
-          <span class="mp-line w60"></span>
-        </div>
-      </article>
-
-      <article class="mini" style="--pc:#93a5ff;--pc-soft:#eef1ff;">
-        <div class="mini-top">
-          <span class="mini-tag">자사몰</span>
-          <span class="mini-meta">HTML · JSON-LD · alt</span>
-        </div>
-        <div class="mini-page" aria-hidden="true">
-          <span class="mp-line w80"></span>
-          <span class="mp-code-mini">&lt;script type="application/ld+json"&gt;…</span>
-          <span class="mp-line w70"></span>
-          <span class="mp-line w60"></span>
-          <span class="mp-q"><i></i><i></i></span>
-        </div>
-      </article>
-
-      <article class="mini" style="--pc:#ff7fb4;--pc-soft:#fdeef5;">
-        <div class="mini-top">
-          <span class="mini-tag">와디즈</span>
-          <span class="mini-meta">스토리 · 리워드 · 리스크 고지</span>
-        </div>
-        <div class="mini-page" aria-hidden="true">
-          <span class="mp-block tall"></span>
-          <span class="mp-line w80"></span>
-          <span class="mp-line w70"></span>
-          <span class="mp-chips"><i></i><i></i></span>
-          <span class="mp-line w60"></span>
-        </div>
-      </article>
+    <div class="hero-platforms" aria-label="맞춤 설계 플랫폼 7곳">
+      <span class="hp-label">국내 4</span>
+      <span class="hp" style="--pc:#3dd68c">스마트스토어</span>
+      <span class="hp" style="--pc:#ff8a5c">쿠팡</span>
+      <span class="hp" style="--pc:#93a5ff">자사몰</span>
+      <span class="hp" style="--pc:#ff7fb4">와디즈</span>
+      <span class="hp-gap" aria-hidden="true"></span>
+      <span class="hp-label">글로벌 3</span>
+      <span class="hp" style="--pc:#ffb454">아마존</span>
+      <span class="hp" style="--pc:#7fd894">쇼피파이</span>
+      <span class="hp" style="--pc:#ff8a6b">큐텐 재팬 · 쇼피</span>
     </div>
   </div>
 </section>
@@ -637,516 +595,867 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
     </div>
 
     <ul class="fit-list">
-      <li><span class="fit-check" aria-hidden="true">✓</span><span>스마트스토어 · 쿠팡 · 자사몰 · 와디즈 중 2곳 이상에 상품을 올리는데, 같은 상세페이지 이미지를 그대로 복사해 올리고 있다.</span></li>
-      <li><span class="fit-check" aria-hidden="true">✓</span><span>상세페이지는 예쁜데 "왜 안 팔리는지" 모르겠다. 고객이 어디서 망설이는지 짚어 주는 기획이 필요하다.</span></li>
+      <li><span class="fit-check" aria-hidden="true">✓</span><span>스마트스토어 · 쿠팡 · 자사몰 · 와디즈, 또는 아마존 · 쇼피파이에 상품을 올리는데, 같은 상세페이지 이미지를 그대로 복사해 올리고 있다.</span></li>
+      <li><span class="fit-check" aria-hidden="true">✓</span><span>상세페이지는 예쁜데 “왜 안 팔리는지” 모르겠다. 고객이 어디서 망설이는지 짚어 주는 기획이 필요하다.</span></li>
       <li><span class="fit-check" aria-hidden="true">✓</span><span>통이미지 1장으로만 되어 있어, 검색과 AI가 읽을 텍스트가 페이지 안에 없다.</span></li>
-      <li><span class="fit-check" aria-hidden="true">✓</span><span>플랫폼마다 규격이 달라(스마트에디터 · 쿠팡 필수표기정보 · 자사몰 HTML · 와디즈 리워드) 어디를 어떻게 맞춰야 할지 막막하다.</span></li>
-      <li><span class="fit-check" aria-hidden="true">✓</span><span>와디즈 펀딩 · 신제품 런칭을 앞두고 스토리텔링과 리워드 설득 구조가 필요하다.</span></li>
-      <li><span class="fit-check" aria-hidden="true">✓</span><span>외주를 맡겼는데 결과물이 "예쁜 이미지"에서 끝나고, 업로드 후 무엇을 어떻게 고칠지 안내가 없었다.</span></li>
+      <li><span class="fit-check" aria-hidden="true">✓</span><span>플랫폼마다 규격이 달라(스마트에디터 · 쿠팡 필수표기정보 · 자사몰 HTML · 와디즈 리워드 · 아마존 불릿/A+) 어디를 어떻게 맞춰야 할지 막막하다.</span></li>
+      <li><span class="fit-check" aria-hidden="true">✓</span><span>와디즈 펀딩 · 신제품 런칭, 또는 해외 판매(아마존 · 쇼피파이 · 큐텐 · 쇼피)를 앞두고 스토리와 현지어 설득 구조가 필요하다.</span></li>
+      <li><span class="fit-check" aria-hidden="true">✓</span><span>외주를 맡겼는데 결과물이 “예쁜 이미지”에서 끝나고, 업로드 후 무엇을 어떻게 고칠지 안내가 없었다.</span></li>
     </ul>
 
-    <div class="notfit">
-      <h3>이런 분께는 맞지 않습니다</h3>
+    <details class="notfit">
+      <summary>이런 분께는 맞지 않습니다<span class="chev" aria-hidden="true"></span></summary>
       <ul>
         <li>매출 · 전환율 · 노출 순위를 보장받고 싶은 분 — 보장하지 않습니다.</li>
         <li>없는 후기 · 사용담 · 수치를 만들어 넣길 바라는 분 — 실제 자료에 근거해서만 씁니다.</li>
         <li>전문 모델 · 스튜디오 촬영이 필요한 분 — 촬영은 포함되지 않습니다(제공 사진 · 상업용 소스 기준).</li>
         <li>스토어 계정 로그인 · 업로드 대행이 필요한 분 — 업로드 가이드를 드리고, 계정 비밀번호는 받지 않습니다.</li>
       </ul>
-    </div>
+    </details>
   </div>
 </section>
 
-<!-- ===== 3. 차별점: 전환 6단계 + AI 검색(GEO) 대응 ===== -->
+<!-- ===== 3. 설계 방식 (3탭) ===== -->
 <section class="section section-white" id="method">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">설계 방식 · B=MAP 행동과학 설득 엔진</p>
       <h2 class="section-title">감이 아니라,<br>행동과학으로 설계합니다.</h2>
-      <p class="section-lead">한페이지(HANPAGE)는 구매 행동이 일어나는 구조를 설계합니다 — ① B=MAP 행동과학 설득 엔진 ② 전환 6단계 아키텍처 ③ AI 검색(GEO) 텍스트 레이어. 여기에 4대 플랫폼의 실제 규격 적용까지 더합니다.</p>
+      <p class="section-lead">한페이지(HANPAGE)는 구매 행동이 일어나는 구조를 설계합니다. 아래 탭을 눌러 ① B=MAP 행동과학 설득 엔진 ② 전환 6단계 아키텍처 ③ AI 검색(GEO) 텍스트 레이어를 하나씩 확인해 보세요.</p>
     </div>
 
-    <div class="diff-block">
-      <div class="diff-head">
-        <span class="diff-num">00</span>
-        <div>
-          <h3>B=MAP 행동과학 설득 엔진</h3>
-          <p>사람이 행동하는 순간은 동기 · 능력 · 신호가 한 시점에 겹칠 때입니다. 상세페이지도 이 셋을 의도적으로 설계합니다.</p>
-        </div>
+    <div class="tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="설계 방식 보기">
+        <button type="button" class="tab" role="tab" id="mtab-bmap" aria-controls="mpanel-bmap" aria-selected="true">B=MAP 엔진</button>
+        <button type="button" class="tab" role="tab" id="mtab-six" aria-controls="mpanel-six" aria-selected="false" tabindex="-1">전환 6단계</button>
+        <button type="button" class="tab" role="tab" id="mtab-geo" aria-controls="mpanel-geo" aria-selected="false" tabindex="-1">AI 검색(GEO)</button>
       </div>
-      <div class="bmap-formula" role="img" aria-label="B = M × A × P, 행동 = 동기 × 능력 × 결정적 신호">
-        <span class="bmap-eq"><span>B</span> = <span>M</span> × <span>A</span> × <span>P</span><small>Behavior = Motivation × Ability × Prompt</small></span>
-      </div>
-      <ul class="bmap-grid">
-        <li class="bmap-card">
-          <span class="bmap-k" aria-hidden="true">M</span>
-          <h4>Motivation · 동기</h4>
-          <p>산업군별로 다른 구매 이유를 자극합니다. “왜 사야 하는지”를 타깃 고객의 말로 먼저 꺼냅니다.</p>
-        </li>
-        <li class="bmap-card">
-          <span class="bmap-k" aria-hidden="true">A</span>
-          <h4>Ability · 능력</h4>
-          <p>인지부하를 최소화합니다. 플랫폼별 형식과 읽는 흐름에 맞춰 정보를 짧게, 비교하기 쉽게 보완합니다.</p>
-        </li>
-        <li class="bmap-card">
-          <span class="bmap-k" aria-hidden="true">P</span>
-          <h4>Prompt · 결정적 신호</h4>
-          <p>구매 직전의 결정적 순간에 신호를 배치합니다. 대표 썸네일 · 비교표 · 리워드 · FAQ로 행동을 이끕니다.</p>
-        </li>
-      </ul>
-      <p class="bmap-note">목표: 소비자 저항 0 · 인지부하 최소화 · 구매 전환 극대화. 한페이지는 이 엔진을 전환 6단계 아키텍처와 AI 검색(GEO) 텍스트 레이어로 구체화합니다.</p>
-    </div>
 
-    <div class="diff-block">
-      <div class="diff-head">
-        <span class="diff-num">01</span>
-        <div>
-          <h3>전환 6단계 표준 아키텍처</h3>
-          <p>첫 3초부터 마지막 고지까지, 고객이 구매를 결정하는 순서 그대로 섹션을 짭니다.</p>
+      <div class="tabpanel" role="tabpanel" id="mpanel-bmap" aria-labelledby="mtab-bmap" data-panel>
+        <h3 class="panel-title">B=MAP 행동과학 설득 엔진</h3>
+        <p class="panel-lead">사람이 행동하는 순간은 동기 · 능력 · 신호가 한 시점에 겹칠 때입니다. 상세페이지도 이 셋을 의도적으로 설계합니다.</p>
+        <div class="bmap-formula" role="img" aria-label="B = M × A × P, 행동 = 동기 × 능력 × 결정적 신호">
+          <span class="bmap-eq"><span>B</span> = <span>M</span> × <span>A</span> × <span>P</span><small>Behavior = Motivation × Ability × Prompt</small></span>
         </div>
+        <ul class="bmap-grid">
+          <li class="bmap-card">
+            <span class="bmap-k" aria-hidden="true">M</span>
+            <h4>Motivation · 동기</h4>
+            <p>산업군별로 다른 구매 이유를 자극합니다. “왜 사야 하는지”를 타깃 고객의 말로 먼저 꺼냅니다.</p>
+          </li>
+          <li class="bmap-card">
+            <span class="bmap-k" aria-hidden="true">A</span>
+            <h4>Ability · 능력</h4>
+            <p>인지부하를 최소화합니다. 플랫폼별 형식과 읽는 흐름에 맞춰 정보를 짧게, 비교하기 쉽게 보완합니다.</p>
+          </li>
+          <li class="bmap-card">
+            <span class="bmap-k" aria-hidden="true">P</span>
+            <h4>Prompt · 결정적 신호</h4>
+            <p>구매 직전의 결정적 순간에 신호를 배치합니다. 대표 썸네일 · 비교표 · 리워드 · FAQ로 행동을 이끕니다.</p>
+          </li>
+        </ul>
+        <p class="bmap-note">목표: 소비자 저항 0 · 인지부하 최소화 · 구매 전환 극대화. 한페이지는 이 엔진을 전환 6단계 아키텍처와 AI 검색(GEO) 텍스트 레이어로 구체화합니다.</p>
       </div>
-      <ol class="six-grid">
-        <li><span class="six-k">SECTION 1</span><b>3초 훅</b><p>첫 화면에서 "누구를 위한 무엇인지"를 한 줄 + 한 컷으로 보여줍니다.</p></li>
-        <li><span class="six-k">SECTION 2</span><b>문제 진단 &amp; 타사 대비</b><p>기존 방식의 한계와 본 제품의 결정적 차이를 비교표로 정리합니다.</p></li>
-        <li><span class="six-k">SECTION 3</span><b>핵심 메커니즘 증명</b><p>원리 다이어그램 · 수치 · 테스트 데이터로 "정말 되는지"를 증명합니다.</p></li>
-        <li><span class="six-k">SECTION 4</span><b>3단계 사용 시나리오</b><p>실제 생활 · 업무 환경에서의 사용 흐름을 세 단계로 보여줍니다.</p></li>
-        <li><span class="six-k">SECTION 5</span><b>반론 방어 &amp; 가격 정당성</b><p>흔한 의심을 FAQ로 먼저 풀고, 비용 환산 · 옵션 선택 가이드로 가격을 납득시킵니다.</p></li>
-        <li><span class="six-k">SECTION 6</span><b>신뢰 · 고지 분리</b><p>인증 · A/S · 스펙 체크리스트와 법적 필수 표기 블록을 깔끔하게 분리합니다.</p></li>
-      </ol>
-    </div>
 
-    <div class="diff-block">
-      <div class="diff-head">
-        <span class="diff-num">02</span>
-        <div>
-          <h3>AI 검색(GEO) 대응 — AI가 읽는 텍스트 레이어</h3>
-          <p>통이미지만 올리지 않습니다. 기존 사진 · 이미지 자산은 살리고, 플랫폼별 규격에 맞춰 HTML 텍스트 · 스펙 표 · FAQ · JSON-LD를 함께 설계합니다.</p>
-        </div>
+      <div class="tabpanel" role="tabpanel" id="mpanel-six" aria-labelledby="mtab-six" data-panel hidden>
+        <h3 class="panel-title">전환 6단계 표준 아키텍처</h3>
+        <p class="panel-lead">첫 3초부터 마지막 고지까지, 고객이 구매를 결정하는 순서 그대로 섹션을 짭니다.</p>
+        <ol class="six-grid">
+          <li><span class="six-k">SECTION 1</span><b>3초 훅</b><p>첫 화면에서 “누구를 위한 무엇인지”를 한 줄 + 한 컷으로 보여줍니다.</p></li>
+          <li><span class="six-k">SECTION 2</span><b>문제 진단 &amp; 타사 대비</b><p>기존 방식의 한계와 본 제품의 결정적 차이를 비교표로 정리합니다.</p></li>
+          <li><span class="six-k">SECTION 3</span><b>핵심 메커니즘 증명</b><p>원리 다이어그램 · 수치 · 테스트 데이터로 “정말 되는지”를 증명합니다.</p></li>
+          <li><span class="six-k">SECTION 4</span><b>3단계 사용 시나리오</b><p>실제 생활 · 업무 환경에서의 사용 흐름을 세 단계로 보여줍니다.</p></li>
+          <li><span class="six-k">SECTION 5</span><b>반론 방어 &amp; 가격 정당성</b><p>흔한 의심을 FAQ로 먼저 풀고, 비용 환산 · 옵션 선택 가이드로 가격을 납득시킵니다.</p></li>
+          <li><span class="six-k">SECTION 6</span><b>신뢰 · 고지 분리</b><p>인증 · A/S · 스펙 체크리스트와 법적 필수 표기 블록을 깔끔하게 분리합니다.</p></li>
+        </ol>
       </div>
-      <ol class="layer-rows">
-        <li>
-          <span class="ly-n">L1</span>
-          <div><b>통이미지 분해</b><p>성분/효능 · 임상 · 사용법 · 주의사항 단위로 자릅니다. 이미지와 디자인 자산은 그대로 활용합니다.</p></div>
-          <span class="ly-tag">모든 플랫폼</span>
-        </li>
-        <li>
-          <span class="ly-n">L2</span>
-          <div><b>HTML 텍스트 블록 + 스펙 표</b><p>잘린 이미지 사이마다 소구점 문장과 용량 · 성분 · 사용법 표를 넣습니다. 스마트에디터 문단 · 표, 상세설명 HTML 등 플랫폼 입력 방식에 맞춰 넣습니다.</p></div>
-          <span class="ly-tag">모든 플랫폼</span>
-        </li>
-        <li>
-          <span class="ly-n">L3</span>
-          <div><b>FAQ</b><p>고객이 AI에게 물을 법한 질문 5~8개와 답변을 페이지 안에 넣습니다.</p></div>
-          <span class="ly-tag">모든 플랫폼</span>
-        </li>
-        <li>
-          <span class="ly-n">L4</span>
-          <div><b>JSON-LD 스키마</b><p>구조화 데이터를 넣을 수 있는 플랫폼이면 상품(Product) · FAQ(FAQPage) 스키마를 삽입합니다.</p></div>
-          <span class="ly-tag">자사몰 등 가능한 플랫폼</span>
-        </li>
-        <li>
-          <span class="ly-n">L5</span>
-          <div><b>이미지 alt + 상품명</b><p>이미지마다 내용을 설명하는 대체 텍스트를 달고, 상품명을 자연어로 다듬습니다.</p></div>
-          <span class="ly-tag">모든 플랫폼</span>
-        </li>
-      </ol>
-      <div class="callout">
-        <b>왜 중요한가 —</b>
-        <p>한국 쇼핑몰 상세페이지 대부분은 통이미지라 AI 크롤러가 글자를 읽지 못해 핵심 소구점이 0자로 보입니다. AI 추천에는 공식 상세페이지 대신 블로그 · 리셀러 글이 인용되기 쉽습니다. 텍스트 레이어는 ChatGPT · Claude · Perplexity · 네이버 AI가 읽고 인용할 수 있는 재료가 됩니다.</p>
+
+      <div class="tabpanel" role="tabpanel" id="mpanel-geo" aria-labelledby="mtab-geo" data-panel hidden>
+        <h3 class="panel-title">AI 검색(GEO) 대응 — AI가 읽는 텍스트 레이어</h3>
+        <p class="panel-lead">통이미지만 올리지 않습니다. 기존 사진 · 이미지 자산은 살리고, 플랫폼별 규격에 맞춰 HTML 텍스트 · 스펙 표 · FAQ · JSON-LD를 함께 설계합니다.</p>
+        <ol class="layer-rows">
+          <li>
+            <span class="ly-n">L1</span>
+            <div><b>통이미지 분해</b><p>성분/효능 · 임상 · 사용법 · 주의사항 단위로 자릅니다. 이미지와 디자인 자산은 그대로 활용합니다.</p></div>
+            <span class="ly-tag">모든 플랫폼</span>
+          </li>
+          <li>
+            <span class="ly-n">L2</span>
+            <div><b>HTML 텍스트 블록 + 스펙 표</b><p>잘린 이미지 사이마다 소구점 문장과 용량 · 성분 · 사용법 표를 넣습니다. 스마트에디터 문단 · 표, 상세설명 HTML 등 플랫폼 입력 방식에 맞춰 넣습니다.</p></div>
+            <span class="ly-tag">모든 플랫폼</span>
+          </li>
+          <li>
+            <span class="ly-n">L3</span>
+            <div><b>FAQ</b><p>고객이 AI에게 물을 법한 질문 5~8개와 답변을 페이지 안에 넣습니다.</p></div>
+            <span class="ly-tag">모든 플랫폼</span>
+          </li>
+          <li>
+            <span class="ly-n">L4</span>
+            <div><b>JSON-LD 스키마</b><p>구조화 데이터를 넣을 수 있는 플랫폼이면 상품(Product) · FAQ(FAQPage) 스키마를 삽입합니다.</p></div>
+            <span class="ly-tag">자사몰 · 쇼피파이 등 가능한 플랫폼</span>
+          </li>
+          <li>
+            <span class="ly-n">L5</span>
+            <div><b>이미지 alt + 상품명</b><p>이미지마다 내용을 설명하는 대체 텍스트를 달고, 상품명을 자연어로 다듬습니다.</p></div>
+            <span class="ly-tag">모든 플랫폼</span>
+          </li>
+        </ol>
+        <div class="callout">
+          <b>왜 중요한가 —</b>
+          <p>한국 쇼핑몰 상세페이지 대부분은 통이미지라 AI 크롤러가 글자를 읽지 못해 핵심 소구점이 0자로 보입니다. AI 추천에는 공식 상세페이지 대신 블로그 · 리셀러 글이 인용되기 쉽습니다. 텍스트 레이어는 ChatGPT · Claude · Perplexity · 네이버 AI가 읽고 인용할 수 있는 재료가 됩니다.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 4. 핵심: 4대 플랫폼별 맞춤 설계 & 실제 적용 방식 ===== -->
+<!-- ===== 4. 플랫폼별 맞춤 설계 (국내 4 · 글로벌 3) ===== -->
 <section class="section" id="platforms">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">핵심 · 4대 플랫폼별 맞춤 설계 &amp; 실제 적용 방식</p>
-      <h2 class="section-title">4대 플랫폼별 맞춤 설계 &amp;<br>실제 적용 방식</h2>
-      <p class="section-lead">스마트스토어 · 쿠팡 · 자사몰 · 와디즈. 같은 제품이라도 규격 · 노출 구조 · 검색 봇 동작이 달라, 구성 · 순서 · 문장과 이미지 · 텍스트 배분을 각각 다르게 설계합니다.</p>
+      <p class="eyebrow">핵심 · 플랫폼별 맞춤 설계 &amp; 실제 적용 방식</p>
+      <h2 class="section-title">국내 4대 플랫폼, 글로벌 3대 플랫폼<br>마다 다르게 설계합니다.</h2>
+      <p class="section-lead">스마트스토어 · 쿠팡 · 자사몰 · 와디즈와 아마존 · 쇼피파이 · 큐텐 재팬·쇼피. 같은 제품이라도 규격 · 노출 구조 · 검색 봇 동작이 달라, 구성 · 순서 · 문장과 이미지 · 텍스트 배분을 각각 다르게 설계합니다.</p>
       <p class="legend" aria-label="AI 봇 읽기 범례">
         <span class="yes">● 읽을 수 있음</span>
         <span class="part">△ 제한적(경유 · 별도)</span>
         <span class="no">✕ 차단</span>
       </p>
-      <p class="footnote">AI · 검색 봇 상태는 2026-12-23 각 사이트 robots.txt 직접 확인 기준입니다. AI 서비스 정책과 플랫폼 사정에 따라 달라질 수 있으며, 접근 가능이 인용 · 노출을 보장하지는 않습니다. 카드를 누르면 접거나 펼칠 수 있습니다.</p>
+      <p class="footnote">AI · 검색 봇 상태(국내 4대 플랫폼)는 2026-12-23 각 사이트 robots.txt 직접 확인 기준입니다. 글로벌 플랫폼은 판매자 설정 · 플랫폼 정책에 따라 달라 진행 시점에 다시 확인합니다. AI 서비스 정책과 플랫폼 사정에 따라 달라질 수 있으며, 접근 가능이 인용 · 노출을 보장하지는 않습니다.</p>
     </div>
 
-    <div class="pcards">
+    <div class="tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="플랫폼 그룹">
+        <button type="button" class="tab" role="tab" id="pfg-domestic-tab" aria-controls="pfg-domestic" aria-selected="true">국내 4대 플랫폼</button>
+        <button type="button" class="tab" role="tab" id="pfg-global-tab" aria-controls="pfg-global" aria-selected="false" tabindex="-1">글로벌 3대 플랫폼</button>
+      </div>
 
-      <!-- 01 네이버 스마트스토어 -->
-      <details class="pcard pt-ss" open>
-        <summary class="pcard-sum">
-          <span class="pcard-idx">01</span>
-          <span class="pcard-heading">
-            <span class="pcard-name">네이버 스마트스토어</span>
-            <span class="pcard-tagline">네이버 검색 · AI 쇼핑 · 쇼핑검색 최적화 — 스마트에디터 ONE 기준</span>
-          </span>
-          <span class="pcard-pill">스마트에디터 ONE · 문단·표·FAQ · 상품정보제공고시</span>
-          <span class="chev" aria-hidden="true"></span>
-        </summary>
-        <div class="pcard-body">
-          <section class="pblock">
-            <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
-            <ul class="bullets">
-              <li><b>규격</b> — 스마트에디터 ONE으로 조립하는 상세 설명(섹션 분할 이미지 + 텍스트 문단 · 표 · FAQ)과 상품정보제공고시. 모바일 860px 폭 가독성이 기준이고, 페이지 HTML 자유 편집은 불가합니다.</li>
-              <li><b>노출 구조</b> — 네이버 검색 · 쇼핑검색 · AI 쇼핑이 기본 무대. 상품명 · 상품 정보 · 상세 설명의 텍스트가 검색과 AI 영역의 재료가 됩니다.</li>
-              <li><b>유입 방식</b> — 네이버 검색 · 쇼핑 내 비교 → 스마트스토어 상품 → 구매. 상품명과 첫 문단에서 "무엇인지"가 바로 읽혀야 합니다.</li>
-              <li><b>AI · 검색 봇 상태</b> — ChatGPT · Claude · Perplexity 봇, Google-Extended 등은 차단, Googlebot만 허용(robots.txt 확인). 네이버 블로그도 같은 외부 AI 봇을 차단합니다. 외부 AI에는 봇이 열린 채널을 함께 써야 합니다.</li>
-            </ul>
-            <div class="readers-wrap">
-              <span class="readers-label">누가 읽나</span>
-              <ul class="readers">
-                <li class="no">ChatGPT</li>
-                <li class="no">Claude</li>
-                <li class="no">Perplexity</li>
-                <li class="part">Gemini</li>
-                <li class="part">네이버 AI 브리핑</li>
-              </ul>
-              <p class="readers-note">Googlebot은 허용 — 구글 검색에는 읽힙니다. Gemini는 구글 인덱스(Googlebot)를 경유합니다. 네이버 검색 · AI 쇼핑 영역은 네이버 서비스 내부 데이터 기준으로, 외부 크롤러 차단과 별개입니다.</p>
-            </div>
-          </section>
-          <section class="pblock">
-            <h4><span class="pdot"></span>실제 적용 방식 — 스마트에디터 ONE</h4>
-            <ol class="design-steps">
-              <li><b>이미지 분할</b> — 통이미지를 성분/효능 · 임상 · 사용법 · 주의사항 등 섹션 단위로 잘라 860px 폭에 맞춰 재배치합니다(스마트에디터 ONE 섹션 분할 이미지).</li>
-              <li><b>첫 문단 요약</b> — 누구에게 무엇이 좋은지 3~4줄. 스마트에디터 텍스트 문단으로 먼저 읽히게 합니다.</li>
-              <li><b>텍스트 문단</b> — 잘린 이미지 사이마다 소구점 문장을 넣어 이미지와 텍스트가 같은 말을 하게 합니다.</li>
-              <li><b>표</b> — 스마트에디터 표로 스펙 표(용량 · 전성분 · 피부 타입 · 사용법 · 보관법)를 넣습니다.</li>
-              <li><b>FAQ</b> — Q/A 문단 5~8개를 본문에 넣습니다.</li>
-              <li><b>상품명 · 상품정보제공고시</b> — 상품명을 자연어로 수식(브랜드 · 제품명 · 성분 · 용량 · 효능 순), 상품정보제공고시 항목은 빠짐없이 정확하게 입력합니다.</li>
-              <li><b>외부 AI 병행 세트</b> — JSON-LD · alt 직접 삽입은 불가하므로, 같은 정보를 자사몰 · 티스토리 · 유튜브 등 봇이 열린 채널에 옮겨 쓸 텍스트 세트로 함께 제공합니다.</li>
-            </ol>
-          </section>
-          <div class="pcard-foot">
-            <div class="output">
-              <span class="out-label">제공 산출물</span>
-              <p><b>스마트스토어용 상세페이지 1종</b> — 860px 분할 이미지 세트 + 스마트에디터 조립용 텍스트 문단 · 표 · FAQ 원고 + 상품명 · 상품정보제공고시 초안 + 업로드 가이드</p>
-            </div>
-            <div class="outcome">
-              <span class="out-label">그래서 뭐가 달라지나</span>
-              <p>네이버 검색과 구글(Googlebot)이 읽을 수 있는 텍스트가 상세페이지 안에 생기고, 외부 AI에는 같은 내용을 봇이 열린 채널로 이어 줄 수 있습니다.</p>
-            </div>
+      <!-- 국내 4대 -->
+      <div class="tabpanel" role="tabpanel" id="pfg-domestic" aria-labelledby="pfg-domestic-tab" data-panel>
+        <div class="tabs" data-tabs>
+          <div class="pillbar" role="tablist" aria-label="국내 플랫폼 선택">
+            <button type="button" class="pill pt-ss" role="tab" id="pf-tab-ss" aria-controls="pf-ss" aria-selected="true">스마트스토어</button>
+            <button type="button" class="pill pt-cp" role="tab" id="pf-tab-cp" aria-controls="pf-cp" aria-selected="false" tabindex="-1">쿠팡</button>
+            <button type="button" class="pill pt-own" role="tab" id="pf-tab-own" aria-controls="pf-own" aria-selected="false" tabindex="-1">자사몰</button>
+            <button type="button" class="pill pt-wz" role="tab" id="pf-tab-wz" aria-controls="pf-wz" aria-selected="false" tabindex="-1">와디즈</button>
+          </div>
+
+          <!-- 01 네이버 스마트스토어 -->
+          <div class="tabpanel" role="tabpanel" id="pf-ss" aria-labelledby="pf-tab-ss" data-panel>
+            <article class="pcard pt-ss">
+              <header class="pcard-head">
+                <span class="pcard-idx">01</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">네이버 스마트스토어</h3>
+                  <p class="pcard-tagline">네이버 검색 · AI 쇼핑 · 쇼핑검색 최적화 — 스마트에디터 ONE 기준</p>
+                </div>
+                <span class="pcard-pill">스마트에디터 ONE · 문단·표·FAQ · 상품정보제공고시</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 스마트에디터 ONE으로 조립하는 상세 설명(섹션 분할 이미지 + 텍스트 문단 · 표 · FAQ)과 상품정보제공고시. 모바일 860px 폭 가독성이 기준이고, 페이지 HTML 자유 편집은 불가합니다.</li>
+                    <li><b>노출 구조</b> — 네이버 검색 · 쇼핑검색 · AI 쇼핑이 기본 무대. 상품명 · 상품 정보 · 상세 설명의 텍스트가 검색과 AI 영역의 재료가 됩니다.</li>
+                    <li><b>유입 방식</b> — 네이버 검색 · 쇼핑 내 비교 → 스마트스토어 상품 → 구매. 상품명과 첫 문단에서 “무엇인지”가 바로 읽혀야 합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — ChatGPT · Claude · Perplexity 봇, Google-Extended 등은 차단, Googlebot만 허용(robots.txt 확인). 네이버 블로그도 같은 외부 AI 봇을 차단합니다. 외부 AI에는 봇이 열린 채널을 함께 써야 합니다.</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="no">ChatGPT</li>
+                      <li class="no">Claude</li>
+                      <li class="no">Perplexity</li>
+                      <li class="part">Gemini</li>
+                      <li class="part">네이버 AI 브리핑</li>
+                    </ul>
+                    <p class="readers-note">Googlebot은 허용 — 구글 검색에는 읽힙니다. Gemini는 구글 인덱스(Googlebot)를 경유합니다. 네이버 검색 · AI 쇼핑 영역은 네이버 서비스 내부 데이터 기준으로, 외부 크롤러 차단과 별개입니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 스마트에디터 ONE</h4>
+                  <ol class="design-steps">
+                    <li><b>이미지 분할</b> — 통이미지를 성분/효능 · 임상 · 사용법 · 주의사항 등 섹션 단위로 잘라 860px 폭에 맞춰 재배치합니다(스마트에디터 ONE 섹션 분할 이미지).</li>
+                    <li><b>첫 문단 요약</b> — 누구에게 무엇이 좋은지 3~4줄. 스마트에디터 텍스트 문단으로 먼저 읽히게 합니다.</li>
+                    <li><b>텍스트 문단</b> — 잘린 이미지 사이마다 소구점 문장을 넣어 이미지와 텍스트가 같은 말을 하게 합니다.</li>
+                    <li><b>표</b> — 스마트에디터 표로 스펙 표(용량 · 전성분 · 피부 타입 · 사용법 · 보관법)를 넣습니다.</li>
+                    <li><b>FAQ</b> — Q/A 문단 5~8개를 본문에 넣습니다.</li>
+                    <li><b>상품명 · 상품정보제공고시</b> — 상품명을 자연어로 수식(브랜드 · 제품명 · 성분 · 용량 · 효능 순), 상품정보제공고시 항목은 빠짐없이 정확하게 입력합니다.</li>
+                    <li><b>외부 AI 병행 세트</b> — JSON-LD · alt 직접 삽입은 불가하므로, 같은 정보를 자사몰 · 티스토리 · 유튜브 등 봇이 열린 채널에 옮겨 쓸 텍스트 세트로 함께 제공합니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>스마트스토어용 상세페이지 1종</b> — 860px 분할 이미지 세트 + 스마트에디터 조립용 텍스트 문단 · 표 · FAQ 원고 + 상품명 · 상품정보제공고시 초안 + 업로드 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>네이버 검색과 구글(Googlebot)이 읽을 수 있는 텍스트가 상세페이지 안에 생기고, 외부 AI에는 같은 내용을 봇이 열린 채널로 이어 줄 수 있습니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 02 쿠팡 -->
+          <div class="tabpanel" role="tabpanel" id="pf-cp" aria-labelledby="pf-tab-cp" data-panel hidden>
+            <article class="pcard pt-cp">
+              <header class="pcard-head">
+                <span class="pcard-idx">02</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">쿠팡</h3>
+                  <p class="pcard-tagline">로켓 · 가격비교 · 모바일 스크롤 즉각 이탈 방어 — 첫 3초 후킹</p>
+                </div>
+                <span class="pcard-pill">첫 3초 훅 · 핵심 스펙 비교표 · 필수표기정보</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 상품명, 필수표기정보(상품 필수 정보), 상세설명 텍스트 영역. 판매자 화면 · 상품 양식에 따라 편집 가능한 범위가 다릅니다.</li>
+                    <li><b>노출 구조</b> — 쿠팡 내 검색과 구글 검색(Googlebot 허용)이 기본. 상품명과 필수 정보가 먼저 읽히고, 상세설명은 구매 직전 설득 구간입니다.</li>
+                    <li><b>유입 방식</b> — 쿠팡 내 검색 · 랭킹 · 가격비교에서 모바일 스크롤로 빠르게 이탈합니다. 첫 3초에 “나한테 필요한 이유”를 보여줘야 합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — GPTBot · ChatGPT-User · OAI-SearchBot · ClaudeBot · PerplexityBot 등은 차단, Googlebot · 네이버 · 다음 검색 봇만 허용(coupang.com/robots.txt 확인).</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="no">ChatGPT</li>
+                      <li class="no">Claude</li>
+                      <li class="no">Perplexity</li>
+                      <li class="part">Gemini</li>
+                      <li class="part">네이버 AI 브리핑</li>
+                    </ul>
+                    <p class="readers-note">Googlebot · 네이버 · 다음 검색 봇은 허용 — 검색에는 읽힙니다. Gemini는 구글 인덱스(Googlebot)를 경유합니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 상품명 · 상세설명 HTML</h4>
+                  <ol class="design-steps">
+                    <li><b>첫 3초 후킹</b> — 첫 이미지 1컷에 핵심 소구점(성분 · 수치 · 결과)을 직격으로. 상품명에도 성분 · 용량 · 효능을 읽히는 순서로 넣습니다.</li>
+                    <li><b>핵심 스펙 비교표</b> — 잘린 이미지 사이에 타사 · 기존 방식 대비 비교표와 스펙 표를 배치합니다.</li>
+                    <li><b>필수표기정보 정비</b> — 상품 필수 정보 항목을 빠짐없이, 정확하게 입력합니다.</li>
+                    <li><b>상세설명 HTML 텍스트</b> — 편집 가능한 텍스트 영역에 효능 · 임상 · 사용법 · 주의사항 문단, FAQ 5~8개를 넣습니다(편집 범위는 진단 시 먼저 확인).</li>
+                    <li><b>이미지 분할 · alt</b> — 단위별로 자른 이미지를 배치하고, 가능한 범위에서 이미지 대체 텍스트를 넣습니다.</li>
+                    <li><b>외부 AI 병행 세트</b> — 쿠팡 페이지는 외부 AI가 직접 읽지 못하므로 자사몰 · 티스토리 · 유튜브용 텍스트 세트를 함께 설계합니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>쿠팡용 상세페이지 1종</b> — 3초 후킹 첫 컷 + 핵심 스펙 비교표 + 상세설명 HTML 텍스트(문단 · 표 · FAQ) + 상품명 · 필수표기정보 초안 + 분할 이미지 세트 + 업로드 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>모바일에서 첫 3초에 “나한테 필요한 이유”가 보이고, 쿠팡 안에서 읽히는 텍스트와 구글 검색 정보가 정리됩니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 03 자사몰 -->
+          <div class="tabpanel" role="tabpanel" id="pf-own" aria-labelledby="pf-tab-own" data-panel hidden>
+            <article class="pcard pt-own">
+              <header class="pcard-head">
+                <span class="pcard-idx">03</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">자사몰 (카페24 · 아임웹 · 고도몰)</h3>
+                  <p class="pcard-tagline">브랜드 스토리 + 전환 구조 + 외부 AI 검색 직접 유입</p>
+                </div>
+                <span class="pcard-pill">HTML 전부 제어 · JSON-LD · alt · FAQ 자유</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — HTML · CSS · 스키마를 직접 설계할 수 있는 채널. 테마 · 스킨 편집 권한이 필요하고 플랫폼 · 테마마다 편집 범위가 다릅니다.</li>
+                    <li><b>노출 구조</b> — 구글 검색과 외부 AI(ChatGPT · Perplexity · Google 등)가 직접 읽을 수 있는 공식 출처. 브랜드 스토리를 담을 수 있는 공간입니다.</li>
+                    <li><b>유입 방식</b> — 검색 · AI 답변 → 브랜드 공식 페이지 → 브랜드 신뢰와 구매.</li>
+                    <li><b>AI · 검색 봇 상태</b> — 직접 제어 가능. robots.txt에서 GPTBot · ClaudeBot · OAI-SearchBot · Claude-SearchBot · PerplexityBot · Google-Extended 허용 여부를 설정합니다.</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="yes">ChatGPT</li>
+                      <li class="yes">Claude</li>
+                      <li class="yes">Perplexity</li>
+                      <li class="yes">Gemini</li>
+                      <li class="part">네이버 AI 브리핑</li>
+                    </ul>
+                    <p class="readers-note">robots.txt를 직접 설정할 수 있어 허용하면 읽습니다. 네이버 AI 브리핑은 네이버 블로그 · 카페 등 자체 콘텐츠 위주입니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 시맨틱 HTML · 코드</h4>
+                  <ol class="design-steps">
+                    <li><b>브랜드 스토리 + 전환 구조</b> — 브랜드가 왜 이 제품을 만들었는지, 경쟁사와 무엇이 다른지를 전환 6단계로 배치합니다.</li>
+                    <li><b>이미지 분할 + HTML 텍스트 블록</b> — 잘린 이미지 사이마다 시맨틱 HTML 텍스트(H2/H3 · 문단)를 넣습니다.</li>
+                    <li><b>스펙 표 + FAQ</b> — 용량 · 전성분 · 피부 타입 · 사용법 표, Q/A 5~8개.</li>
+                    <li><b>JSON-LD 스키마</b> — 상품(Product) · FAQ(FAQPage) 구조화 데이터를 삽입합니다.</li>
+                    <li><b>이미지 alt 태그</b> — 모든 이미지에 내용이 읽히는 alt를 답니다.</li>
+                    <li><b>상품명 자연어 수식 + robots.txt · llms.txt 점검</b> — AI 봇 허용 설정을 확인합니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>자사몰용 상세페이지 1종</b> — HTML 섹션(텍스트 · 표 · FAQ), Product · FAQPage JSON-LD 스키마, alt 목록, 분할 이미지 세트, 테마별 적용 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>전환 구조와 5개 텍스트 레이어를 모두 적용할 수 있어, AI가 읽고 인용할 공식 출처가 우리 사이트에 생깁니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 04 와디즈 -->
+          <div class="tabpanel" role="tabpanel" id="pf-wz" aria-labelledby="pf-tab-wz" data-panel hidden>
+            <article class="pcard pt-wz">
+              <header class="pcard-head">
+                <span class="pcard-idx">04</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">와디즈 (크라우드 펀딩)</h3>
+                  <p class="pcard-tagline">스토리텔링 · 문제 공감 · 리워드 설득 · 펀딩 리스크 · 일정 · 메이커 신뢰 고지</p>
+                </div>
+                <span class="pcard-pill">긴 호흡 서사 구조 · 리워드 · 리스크 고지</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 펀딩 프로젝트 페이지(스토리 · 리워드 구성 · 메이커 정보 · 일정 · FAQ)를 플랫폼 양식 안에서 구성합니다. 이미지 · 텍스트 섹션의 규격과 편집 범위는 진단 시 확인합니다.</li>
+                    <li><b>노출 구조</b> — 와디즈 내 검색 · 추천 · 카테고리, 오픈 전 알림신청과 커뮤니티가 핵심. “왜 이 제품이 필요한지” 서사가 읽히고 공유되어야 합니다.</li>
+                    <li><b>유입 방식</b> — 문제 공감 → 스토리 → 리워드 선택 → 펀딩 참여. 구매 버튼이 아니라 ‘함께 만들어 가는 프로젝트’의 설득 구조가 필요합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — robots.txt에 일반 크롤러 전체 허용(Allow: /, 검색 · 결제 · 마이페이지 등 일부 경로 제외)이고 GPTBot · ClaudeBot · PerplexityBot 등 AI 봇 차단 규칙이 없습니다(2026-12-23 wadiz.kr/robots.txt 확인). 외부 AI 봇 접근이 가능한 편입니다.</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="yes">ChatGPT</li>
+                      <li class="yes">Claude</li>
+                      <li class="yes">Perplexity</li>
+                      <li class="yes">Gemini</li>
+                      <li class="part">네이버 AI 브리핑</li>
+                    </ul>
+                    <p class="readers-note">robots.txt Allow: / (검색 · 결제 · 마이페이지 등 일부 경로 제외) — AI 봇 차단 규칙이 없습니다. 네이버 AI 브리핑은 네이버 검색 · 콘텐츠를 재료로 합니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 스토리 · 리워드 · 고지</h4>
+                  <ol class="design-steps">
+                    <li><b>문제 공감 스토리</b> — “왜 이 제품을 만들었나”로 시작하는 긴 호흡 서사. 창업 계기 · 개발 과정 · 사용자 반응을 배치합니다.</li>
+                    <li><b>핵심 메커니즘 · 검증 데이터</b> — 원리 다이어그램 · 수치 · 테스트 데이터로 “정말 되는지”를 증명합니다.</li>
+                    <li><b>3단계 사용 시나리오</b> — 실제 생활에서의 사용 흐름을 세 단계로 보여줍니다.</li>
+                    <li><b>리워드 구성 설득</b> — 리워드 표 + 옵션 선택 가이드 + 비용 환산 등 가격 정당성. “왜 이 구성이 합리적인지”를 설계합니다.</li>
+                    <li><b>반론 방어 FAQ</b> — 배송 일정 · A/S · 환불 · 펀딩 리스크 고지.</li>
+                    <li><b>메이커 신뢰 · 고지 분리</b> — 팀 · 이력 · 생산 계획 · 일정 · 법적 고지를 분리 배치합니다. 와디즈 페이지는 이미지 + 텍스트 섹션 구조이므로 분할 이미지와 텍스트 블록을 함께 배치하며, HTML · 스키마 직접 제어 가능 여부는 플랫폼 양식 확인 후 진행합니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>와디즈용 상세페이지 1종</b> — 스토리텔링 섹션 구성안(전환 6단계), 분할 이미지 세트, 리워드 구성 · 가격 정당성 표, FAQ · 펀딩 리스크 고지 초안, 메이커 소개 초안</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>“예쁜 제품 소개”가 아니라 “왜 이 프로젝트에 참여해야 하는지”를 긴 호흡으로 설득합니다. AI 검색이 읽을 수 있는 텍스트 블록을 함께 배치합니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </details>
+      </div>
 
-      <!-- 02 쿠팡 -->
-      <details class="pcard pt-cp" open>
-        <summary class="pcard-sum">
-          <span class="pcard-idx">02</span>
-          <span class="pcard-heading">
-            <span class="pcard-name">쿠팡</span>
-            <span class="pcard-tagline">로켓 · 가격비교 · 모바일 스크롤 즉각 이탈 방어 — 첫 3초 후킹</span>
-          </span>
-          <span class="pcard-pill">첫 3초 훅 · 핵심 스펙 비교표 · 필수표기정보</span>
-          <span class="chev" aria-hidden="true"></span>
-        </summary>
-        <div class="pcard-body">
-          <section class="pblock">
-            <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
-            <ul class="bullets">
-              <li><b>규격</b> — 상품명, 필수표기정보(상품 필수 정보), 상세설명 텍스트 영역. 판매자 화면 · 상품 양식에 따라 편집 가능한 범위가 다릅니다.</li>
-              <li><b>노출 구조</b> — 쿠팡 내 검색과 구글 검색(Googlebot 허용)이 기본. 상품명과 필수 정보가 먼저 읽히고, 상세설명은 구매 직전 설득 구간입니다.</li>
-              <li><b>유입 방식</b> — 쿠팡 내 검색 · 랭킹 · 가격비교에서 모바일 스크롤로 빠르게 이탈합니다. 첫 3초에 "나한테 필요한 이유"를 보여줘야 합니다.</li>
-              <li><b>AI · 검색 봇 상태</b> — GPTBot · ChatGPT-User · OAI-SearchBot · ClaudeBot · PerplexityBot 등은 차단, Googlebot · 네이버 · 다음 검색 봇만 허용(coupang.com/robots.txt 확인).</li>
-            </ul>
-            <div class="readers-wrap">
-              <span class="readers-label">누가 읽나</span>
-              <ul class="readers">
-                <li class="no">ChatGPT</li>
-                <li class="no">Claude</li>
-                <li class="no">Perplexity</li>
-                <li class="part">Gemini</li>
-                <li class="part">네이버 AI 브리핑</li>
-              </ul>
-              <p class="readers-note">Googlebot · 네이버 · 다음 검색 봇은 허용 — 검색에는 읽힙니다. Gemini는 구글 인덱스(Googlebot)를 경유합니다.</p>
-            </div>
-          </section>
-          <section class="pblock">
-            <h4><span class="pdot"></span>실제 적용 방식 — 상품명 · 상세설명 HTML</h4>
-            <ol class="design-steps">
-              <li><b>첫 3초 후킹</b> — 첫 이미지 1컷에 핵심 소구점(성분 · 수치 · 결과)을 직격으로. 상품명에도 성분 · 용량 · 효능을 읽히는 순서로 넣습니다.</li>
-              <li><b>핵심 스펙 비교표</b> — 잘린 이미지 사이에 타사 · 기존 방식 대비 비교표와 스펙 표를 배치합니다.</li>
-              <li><b>필수표기정보 정비</b> — 상품 필수 정보 항목을 빠짐없이, 정확하게 입력합니다.</li>
-              <li><b>상세설명 HTML 텍스트</b> — 편집 가능한 텍스트 영역에 효능 · 임상 · 사용법 · 주의사항 문단, FAQ 5~8개를 넣습니다(편집 범위는 진단 시 먼저 확인).</li>
-              <li><b>이미지 분할 · alt</b> — 단위별로 자른 이미지를 배치하고, 가능한 범위에서 이미지 대체 텍스트를 넣습니다.</li>
-              <li><b>외부 AI 병행 세트</b> — 쿠팡 페이지는 외부 AI가 직접 읽지 못하므로 자사몰 · 티스토리 · 유튜브용 텍스트 세트를 함께 설계합니다.</li>
-            </ol>
-          </section>
-          <div class="pcard-foot">
-            <div class="output">
-              <span class="out-label">제공 산출물</span>
-              <p><b>쿠팡용 상세페이지 1종</b> — 3초 후킹 첫 컷 + 핵심 스펙 비교표 + 상세설명 HTML 텍스트(문단 · 표 · FAQ) + 상품명 · 필수표기정보 초안 + 분할 이미지 세트 + 업로드 가이드</p>
-            </div>
-            <div class="outcome">
-              <span class="out-label">그래서 뭐가 달라지나</span>
-              <p>모바일에서 첫 3초에 "나한테 필요한 이유"가 보이고, 쿠팡 안에서 읽히는 텍스트와 구글 검색 정보가 정리됩니다.</p>
-            </div>
+      <!-- 글로벌 3대 -->
+      <div class="tabpanel" role="tabpanel" id="pfg-global" aria-labelledby="pfg-global-tab" data-panel hidden>
+        <div class="tabs" data-tabs>
+          <div class="pillbar" role="tablist" aria-label="글로벌 플랫폼 선택">
+            <button type="button" class="pill pt-amz" role="tab" id="pf-tab-amz" aria-controls="pf-amz" aria-selected="true">아마존 (Amazon US/Global)</button>
+            <button type="button" class="pill pt-shp" role="tab" id="pf-tab-shp" aria-controls="pf-shp" aria-selected="false" tabindex="-1">쇼피파이 (Shopify)</button>
+            <button type="button" class="pill pt-qs" role="tab" id="pf-tab-qs" aria-controls="pf-qs" aria-selected="false" tabindex="-1">큐텐 재팬 · 쇼피</button>
+          </div>
+
+          <!-- G1 아마존 -->
+          <div class="tabpanel" role="tabpanel" id="pf-amz" aria-labelledby="pf-tab-amz" data-panel>
+            <article class="pcard pt-amz">
+              <header class="pcard-head">
+                <span class="pcard-idx">G1</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">아마존 (Amazon US · Global)</h3>
+                  <p class="pcard-tagline">A+ Content 모듈형 설계 · 불릿 포인트 5줄 · 백엔드 키워드 · Rufus AI 대응 스펙/Q&amp;A 구조</p>
+                </div>
+                <span class="pcard-pill">A+ Content · 불릿 5줄 · 백엔드 키워드 · Rufus 대응</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 상품 제목, 불릿 포인트 5줄, 상품 설명, A+ Content(브랜드 스토리 · 비교차트 등 모듈형 이미지 + 텍스트). A+ Content는 브랜드 등록(Brand Registry) 여부에 따라 사용 범위가 다릅니다.</li>
+                    <li><b>노출 구조</b> — 아마존 검색과 AI 쇼핑 어시스턴트 Rufus가 상품 데이터(제목 · 불릿 · A+ · Q&amp;A)를 읽고 답합니다. 검색 키워드는 제목 · 불릿 · 백엔드 검색어에 나눠 배치합니다.</li>
+                    <li><b>유입 방식</b> — 검색 결과 → 상품 페이지 → 불릿과 A+로 구매 결정. 메인 이미지 · 제목 · 불릿 상단에서 “무엇인지 · 왜 필요한지”가 3초 안에 읽혀야 합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — Rufus 등 아마존 내부 AI는 아마존 상품 데이터를 기준으로 동작합니다. 아마존 밖 검색 · AI의 접근은 아마존 robots.txt 정책에 따르므로 진행 시점에 다시 확인합니다.</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="yes">아마존 검색</li>
+                      <li class="yes">Rufus AI</li>
+                      <li class="part">Google</li>
+                      <li class="part">ChatGPT</li>
+                      <li class="part">Perplexity</li>
+                    </ul>
+                    <p class="readers-note">아마존 내부 검색과 Rufus는 상품 데이터를 직접 읽습니다. 외부 검색 · AI는 아마존 robots.txt 정책에 따라 달라 진행 전 확인합니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 아마존 리스팅 구조</h4>
+                  <ol class="design-steps">
+                    <li><b>불릿 포인트 5줄</b> — 핵심 효능 → 차별점 → 사용법 → 스펙 → 구성 · 주의 순서. 각 줄 첫 구문에 짧은 헤드를 둬 빠르게 훑을 수 있게 합니다.</li>
+                    <li><b>제목 정리</b> — 브랜드 · 제품명 · 핵심 스펙 · 용량 · 타깃 키워드 순. 카테고리별 글자 수 규정을 확인해 맞춥니다.</li>
+                    <li><b>백엔드 키워드</b> — 제목 · 불릿에 넣지 못한 동의어 · 오타 · 현지어 변형을 중복 없이 배치합니다.</li>
+                    <li><b>A+ Content 모듈</b> — 비교표 모듈 · 이미지 + 텍스트 모듈 · FAQ 성격의 Q&amp;A 블록으로 구성합니다. (브랜드 등록 여부 확인)</li>
+                    <li><b>스펙 표 + Q&amp;A 구조</b> — Rufus와 구매자가 묻는 질문(성분 · 용량 · 사용법 · 호환성)을 상품 설명 · Q&amp;A에 구조화해 둡니다.</li>
+                    <li><b>이미지 분할 · alt</b> — 메인 이미지는 아마존 규정(배경 등)을 따르고, A+ · 보조 이미지에 내용이 읽히는 대체 텍스트를 답니다.</li>
+                    <li><b>언어 · 단위 현지화</b> — 판매 마켓(미국 · 일본 등)에 맞춰 현지어 카피와 단위(ml · oz)를 맞춥니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>아마존용 리스팅 1종</b> — 제목 · 불릿 포인트 5줄 · 상품 설명 원고 + 백엔드 키워드 리스트 + A+ Content 모듈 구성안(분할 이미지 세트 · 비교표) + 스펙 · Q&amp;A 구조 + 현지화 카피 초안 + 업로드 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>검색 키워드가 제목 · 불릿 · 백엔드에 나뉘어 배치되고, Rufus와 구매자가 바로 확인하는 불릿 · A+ · Q&amp;A에 스펙과 사용법이 구조화됩니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- G2 쇼피파이 -->
+          <div class="tabpanel" role="tabpanel" id="pf-shp" aria-labelledby="pf-tab-shp" data-panel hidden>
+            <article class="pcard pt-shp">
+              <header class="pcard-head">
+                <span class="pcard-idx">G2</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">쇼피파이 (Shopify Global D2C)</h3>
+                  <p class="pcard-tagline">다국어 · 현지 통화 대응 · JSON-LD Product/FAQ 스키마 · ChatGPT · Perplexity 쇼핑 검색(GEO)</p>
+                </div>
+                <span class="pcard-pill">다국어 · 현지 통화 · JSON-LD · GEO</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 브랜드가 직접 운영하는 글로벌 D2C 스토어. 테마 · 앱에 따라 편집 범위가 다르지만 상품 페이지의 텍스트 · 스키마를 직접 설계할 수 있습니다.</li>
+                    <li><b>노출 구조</b> — 다국어 · 현지 통화(Shopify Markets)와 Product · FAQPage JSON-LD를 넣으면 Google과 ChatGPT · Perplexity 같은 AI 쇼핑 검색(GEO)이 읽을 공식 출처가 됩니다.</li>
+                    <li><b>유입 방식</b> — 검색 · AI 답변 → 브랜드 공식 스토어 → 구매. 브랜드 스토리와 신뢰가 함께 읽혀야 합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — 스토어의 robots.txt를 직접 설정할 수 있어 GPTBot · ClaudeBot · PerplexityBot · OAI-SearchBot 등 허용 여부를 브랜드가 정합니다(기본 설정은 진행 전 확인).</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="yes">ChatGPT</li>
+                      <li class="yes">Claude</li>
+                      <li class="yes">Perplexity</li>
+                      <li class="yes">Gemini</li>
+                      <li class="yes">Google 쇼핑</li>
+                    </ul>
+                    <p class="readers-note">robots.txt를 직접 설정할 수 있어 허용하면 읽습니다. 읽힌다고 해서 인용 · 노출이 보장되지는 않습니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 글로벌 D2C · 시맨틱 HTML</h4>
+                  <ol class="design-steps">
+                    <li><b>다국어 · 현지 통화</b> — 번역만 돌리지 않고, 판매 국가별 헤드 카피 · 단위 · 통화 표기 · 배송 안내를 현지어로 다시 씁니다.</li>
+                    <li><b>3초 훅 + 브랜드 스토리</b> — 첫 화면에 브랜드가 왜 이 제품을 만들었는지 한 문장, 이어서 전환 6단계 구조.</li>
+                    <li><b>HTML 텍스트 블록 + 스펙 표</b> — 시맨틱 H2/H3 · 문단 · 스펙 표 · FAQ 5~8개를 넣습니다.</li>
+                    <li><b>JSON-LD 스키마</b> — Product(가격 · 통화 · 재고 · 이미지 · url) + FAQPage. 실제 리뷰가 없으면 aggregateRating은 넣지 않습니다.</li>
+                    <li><b>이미지 alt + 상품명</b> — 모든 이미지에 내용이 읽히는 alt, 상품명은 자연어로 다듬습니다.</li>
+                    <li><b>robots.txt · llms.txt 점검</b> — AI 봇 허용 설정을 확인합니다.</li>
+                    <li><b>테마 적용 가이드</b> — Shopify 테마에서 어디를 편집하는지 단계별로 안내합니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>쇼피파이용 상세페이지 1종</b> — HTML 섹션(텍스트 · 표 · FAQ), Product · FAQPage JSON-LD, alt 목록, 다국어 카피 초안(영어 · 현지어), 분할 이미지 세트, 테마 적용 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>브랜드 공식 스토어가 Google · ChatGPT · Perplexity 쇼핑 검색이 읽고 인용할 수 있는 공식 출처가 됩니다(노출 보장 없음).</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- G3 큐텐 재팬 · 쇼피 -->
+          <div class="tabpanel" role="tabpanel" id="pf-qs" aria-labelledby="pf-tab-qs" data-panel hidden>
+            <article class="pcard pt-qs">
+              <header class="pcard-head">
+                <span class="pcard-idx">G3</span>
+                <div class="pcard-heading">
+                  <h3 class="pcard-name">큐텐 재팬 · 쇼피 (Qoo10 Japan · Shopee)</h3>
+                  <p class="pcard-tagline">K-뷰티 · 생활용품 아시아 크로스보더 최적화 — 모바일 세로형 1초 훅 · 현지화 카피 · 리뷰/인증 배지</p>
+                </div>
+                <span class="pcard-pill">모바일 1초 훅 · 현지어 카피 · 크로스보더</span>
+              </header>
+              <div class="pcard-body">
+                <section class="pblock">
+                  <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
+                  <ul class="bullets">
+                    <li><b>규격</b> — 큐텐 재팬은 상품 이미지와 상세 설명을 세로로 길게 쓰는 모바일 중심 UI, 쇼피는 국가별 앱(쇼피 SG · MY · TH · ID 등)으로 이미지 + 짧은 설명 중심입니다. 플랫폼 · 국가별 입력 양식이 다릅니다.</li>
+                    <li><b>노출 구조</b> — 모바일 앱 검색 · 추천이 기본 무대. 첫 이미지와 제목에 검색 키워드(일본어 · 현지어)를, 상세에는 모바일에서 바로 읽히는 짧은 블록을 배치합니다.</li>
+                    <li><b>유입 방식</b> — 앱 검색 · 광고 · 쿠폰 → 상품 페이지 → 구매. 스크롤 속도가 빨라 첫 1초에 “무엇인지”가 보여야 합니다.</li>
+                    <li><b>AI · 검색 봇 상태</b> — 외부 검색 · AI 노출은 각 플랫폼 정책과 앱 구조에 따라 제한됩니다. 접근 가능 여부는 진행 시점에 확인합니다.</li>
+                  </ul>
+                  <div class="readers-wrap">
+                    <span class="readers-label">누가 읽나</span>
+                    <ul class="readers">
+                      <li class="yes">큐텐 · 쇼피 앱 검색</li>
+                      <li class="part">Google</li>
+                      <li class="part">ChatGPT</li>
+                      <li class="part">Perplexity</li>
+                    </ul>
+                    <p class="readers-note">앱 내 검색 · 추천이 기본 무대입니다. 외부 검색 · AI 노출은 플랫폼 정책에 따라 달라 진행 전 확인합니다.</p>
+                  </div>
+                </section>
+                <section class="pblock">
+                  <h4><span class="pdot"></span>실제 적용 방식 — 아시아 크로스보더</h4>
+                  <ol class="design-steps">
+                    <li><b>모바일 세로형 1초 훅</b> — 첫 이미지 1컷에 핵심 소구점(성분 · 수치 · 결과)과 짧은 현지어 카피. 긴 문장은 넣지 않습니다.</li>
+                    <li><b>현지화 카피</b> — 일본어(큐텐) · 현지어(쇼피)로 직역이 아닌 현지 표현. 단위 · 가격 표기 · 배송 문구를 확인합니다.</li>
+                    <li><b>이미지 구성</b> — 860px 기준 세로 분할, 스크롤 한 화면에 한 메시지. 자막형 텍스트는 에디터 텍스트 영역에 병행 배치합니다.</li>
+                    <li><b>리뷰 · 인증 배지 배치</b> — 인증 · 수상 · 리뷰 별점은 실제 자료가 있을 때만 배치합니다. 없는 배지는 만들지 않습니다.</li>
+                    <li><b>특징 표 + FAQ</b> — 현지 소비자가 묻는 질문(배송 기간 · 관세 · 환불 · 성분)을 FAQ로 정리합니다.</li>
+                    <li><b>가격 · 프로모션 정합성</b> — 쿠폰 · 타임세일과 상세페이지 가격 표기가 어긋나지 않게 맞춥니다.</li>
+                  </ol>
+                </section>
+                <div class="pcard-foot">
+                  <div class="output">
+                    <span class="out-label">제공 산출물</span>
+                    <p><b>큐텐 재팬 · 쇼피용 상세페이지 1종</b> — 모바일 세로형 분할 이미지 세트 + 현지화 카피(일본어 · 현지어) 초안 + 특징 표 · FAQ + 인증 · 리뷰 배지 배치안(실제 자료 기반) + 업로드 가이드</p>
+                  </div>
+                  <div class="outcome">
+                    <span class="out-label">그래서 뭐가 달라지나</span>
+                    <p>모바일 앱 검색에서 첫 1초에 보이고, 현지 소비자가 바로 이해하는 언어와 인증 · 리뷰 배치로 구매 결정을 돕습니다.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-      </details>
-
-      <!-- 03 자사몰 -->
-      <details class="pcard pt-own" open>
-        <summary class="pcard-sum">
-          <span class="pcard-idx">03</span>
-          <span class="pcard-heading">
-            <span class="pcard-name">자사몰 (카페24 · 아임웹 · 고도몰)</span>
-            <span class="pcard-tagline">브랜드 스토리 + 전환 구조 + 외부 AI 검색 직접 유입</span>
-          </span>
-          <span class="pcard-pill">HTML 전부 제어 · JSON-LD · alt · FAQ 자유</span>
-          <span class="chev" aria-hidden="true"></span>
-        </summary>
-        <div class="pcard-body">
-          <section class="pblock">
-            <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
-            <ul class="bullets">
-              <li><b>규격</b> — HTML · CSS · 스키마를 직접 설계할 수 있는 채널. 테마 · 스킨 편집 권한이 필요하고 플랫폼 · 테마마다 편집 범위가 다릅니다.</li>
-              <li><b>노출 구조</b> — 구글 검색과 외부 AI(ChatGPT · Perplexity · Google 등)가 직접 읽을 수 있는 공식 출처. 브랜드 스토리를 담을 수 있는 공간입니다.</li>
-              <li><b>유입 방식</b> — 검색 · AI 답변 → 브랜드 공식 페이지 → 브랜드 신뢰와 구매.</li>
-              <li><b>AI · 검색 봇 상태</b> — 직접 제어 가능. robots.txt에서 GPTBot · ClaudeBot · OAI-SearchBot · Claude-SearchBot · PerplexityBot · Google-Extended 허용 여부를 설정합니다.</li>
-            </ul>
-            <div class="readers-wrap">
-              <span class="readers-label">누가 읽나</span>
-              <ul class="readers">
-                <li class="yes">ChatGPT</li>
-                <li class="yes">Claude</li>
-                <li class="yes">Perplexity</li>
-                <li class="yes">Gemini</li>
-                <li class="part">네이버 AI 브리핑</li>
-              </ul>
-              <p class="readers-note">robots.txt를 직접 설정할 수 있어 허용하면 읽습니다. 네이버 AI 브리핑은 네이버 블로그 · 카페 등 자체 콘텐츠 위주입니다.</p>
-            </div>
-          </section>
-          <section class="pblock">
-            <h4><span class="pdot"></span>실제 적용 방식 — 시맨틱 HTML · 코드</h4>
-            <ol class="design-steps">
-              <li><b>브랜드 스토리 + 전환 구조</b> — 브랜드가 왜 이 제품을 만들었는지, 경쟁사와 무엇이 다른지를 전환 6단계로 배치합니다.</li>
-              <li><b>이미지 분할 + HTML 텍스트 블록</b> — 잘린 이미지 사이마다 시맨틱 HTML 텍스트(H2/H3 · 문단)를 넣습니다.</li>
-              <li><b>스펙 표 + FAQ</b> — 용량 · 전성분 · 피부 타입 · 사용법 표, Q/A 5~8개.</li>
-              <li><b>JSON-LD 스키마</b> — 상품(Product) · FAQ(FAQPage) 구조화 데이터를 삽입합니다.</li>
-              <li><b>이미지 alt 태그</b> — 모든 이미지에 내용이 읽히는 alt를 답니다.</li>
-              <li><b>상품명 자연어 수식 + robots.txt · llms.txt 점검</b> — AI 봇 허용 설정을 확인합니다.</li>
-            </ol>
-          </section>
-          <div class="pcard-foot">
-            <div class="output">
-              <span class="out-label">제공 산출물</span>
-              <p><b>자사몰용 상세페이지 1종</b> — HTML 섹션(텍스트 · 표 · FAQ), Product · FAQPage JSON-LD 스키마, alt 목록, 분할 이미지 세트, 테마별 적용 가이드</p>
-            </div>
-            <div class="outcome">
-              <span class="out-label">그래서 뭐가 달라지나</span>
-              <p>전환 구조와 5개 텍스트 레이어를 모두 적용할 수 있어, AI가 읽고 인용할 공식 출처가 우리 사이트에 생깁니다.</p>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- 04 와디즈 -->
-      <details class="pcard pt-wz" open>
-        <summary class="pcard-sum">
-          <span class="pcard-idx">04</span>
-          <span class="pcard-heading">
-            <span class="pcard-name">와디즈 (크라우드 펀딩)</span>
-            <span class="pcard-tagline">스토리텔링 · 문제 공감 · 리워드 설득 · 펀딩 리스크 · 일정 · 메이커 신뢰 고지</span>
-          </span>
-          <span class="pcard-pill">긴 호흡 서사 구조 · 리워드 · 리스크 고지</span>
-          <span class="chev" aria-hidden="true"></span>
-        </summary>
-        <div class="pcard-body">
-          <section class="pblock">
-            <h4><span class="pdot"></span>이 플랫폼은 이렇게 다릅니다</h4>
-            <ul class="bullets">
-              <li><b>규격</b> — 펀딩 프로젝트 페이지(스토리 · 리워드 구성 · 메이커 정보 · 일정 · FAQ)를 플랫폼 양식 안에서 구성합니다. 이미지 · 텍스트 섹션의 규격과 편집 범위는 진단 시 확인합니다.</li>
-              <li><b>노출 구조</b> — 와디즈 내 검색 · 추천 · 카테고리, 오픈 전 알림신청과 커뮤니티가 핵심. "왜 이 제품이 필요한지" 서사가 읽히고 공유되어야 합니다.</li>
-              <li><b>유입 방식</b> — 문제 공감 → 스토리 → 리워드 선택 → 펀딩 참여. 구매 버튼이 아니라 '함께 만들어 가는 프로젝트'의 설득 구조가 필요합니다.</li>
-              <li><b>AI · 검색 봇 상태</b> — robots.txt에 일반 크롤러 전체 허용(Allow: /, 검색 · 결제 · 마이페이지 등 일부 경로 제외)이고 GPTBot · ClaudeBot · PerplexityBot 등 AI 봇 차단 규칙이 없습니다(2026-12-23 wadiz.kr/robots.txt 확인). 외부 AI 봇 접근이 가능한 편입니다.</li>
-            </ul>
-            <div class="readers-wrap">
-              <span class="readers-label">누가 읽나</span>
-              <ul class="readers">
-                <li class="yes">ChatGPT</li>
-                <li class="yes">Claude</li>
-                <li class="yes">Perplexity</li>
-                <li class="yes">Gemini</li>
-                <li class="part">네이버 AI 브리핑</li>
-              </ul>
-              <p class="readers-note">robots.txt Allow: / (검색 · 결제 · 마이페이지 등 일부 경로 제외) — AI 봇 차단 규칙이 없습니다. 네이버 AI 브리핑은 네이버 검색 · 콘텐츠를 재료로 합니다.</p>
-            </div>
-          </section>
-          <section class="pblock">
-            <h4><span class="pdot"></span>실제 적용 방식 — 스토리 · 리워드 · 고지</h4>
-            <ol class="design-steps">
-              <li><b>문제 공감 스토리</b> — "왜 이 제품을 만들었나"로 시작하는 긴 호흡 서사. 창업 계기 · 개발 과정 · 사용자 반응을 배치합니다.</li>
-              <li><b>핵심 메커니즘 · 검증 데이터</b> — 원리 다이어그램 · 수치 · 테스트 데이터로 "정말 되는지"를 증명합니다.</li>
-              <li><b>3단계 사용 시나리오</b> — 실제 생활에서의 사용 흐름을 세 단계로 보여줍니다.</li>
-              <li><b>리워드 구성 설득</b> — 리워드 표 + 옵션 선택 가이드 + 비용 환산 등 가격 정당성. "왜 이 구성이 합리적인지"를 설계합니다.</li>
-              <li><b>반론 방어 FAQ</b> — 배송 일정 · A/S · 환불 · 펀딩 리스크 고지.</li>
-              <li><b>메이커 신뢰 · 고지 분리</b> — 팀 · 이력 · 생산 계획 · 일정 · 법적 고지를 분리 배치합니다. 와디즈 페이지는 이미지 + 텍스트 섹션 구조이므로 분할 이미지와 텍스트 블록을 함께 배치하며, HTML · 스키마 직접 제어 가능 여부는 플랫폼 양식 확인 후 진행합니다.</li>
-            </ol>
-          </section>
-          <div class="pcard-foot">
-            <div class="output">
-              <span class="out-label">제공 산출물</span>
-              <p><b>와디즈용 상세페이지 1종</b> — 스토리텔링 섹션 구성안(전환 6단계), 분할 이미지 세트, 리워드 구성 · 가격 정당성 표, FAQ · 펀딩 리스크 고지 초안, 메이커 소개 초안</p>
-            </div>
-            <div class="outcome">
-              <span class="out-label">그래서 뭐가 달라지나</span>
-              <p>"예쁜 제품 소개"가 아니라 "왜 이 프로젝트에 참여해야 하는지"를 긴 호흡으로 설득합니다. AI 검색이 읽을 수 있는 텍스트 블록을 함께 배치합니다.</p>
-            </div>
-          </div>
-        </div>
-      </details>
-
+      </div>
     </div>
 
     <!-- 플랫폼별 실제 적용 체크리스트 -->
-    <div class="checklist">
-      <h3>플랫폼별 실제 적용 체크리스트</h3>
-      <ul class="cl-list">
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>스마트에디터 ONE 텍스트 문단으로 핵심 소구점 요약</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>표 블록으로 스펙 표 + Q/A FAQ 문단</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>상품명 자연어 수식 + 상품정보제공고시 정비</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>외부 AI용 콘텐츠는 자사몰 · 티스토리 · 유튜브에 병행</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>첫 3초 후킹 첫 컷 + 핵심 스펙 비교표</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>상품명 · 필수표기정보 모든 항목 정확하게 입력</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>상세설명 HTML 텍스트에 문단 · 표 · FAQ 배치</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>브랜드 스토리 + 전환 6단계 구조</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>HTML 텍스트 + 스펙 표 + FAQ + Product · FAQPage JSON-LD + alt</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>robots.txt · llms.txt 점검</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-wz">와디즈</span><span>문제 공감 스토리 + 핵심 메커니즘 · 검증 데이터</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-wz">와디즈</span><span>리워드 구성 · 가격 정당성 + 리스크 · 일정 고지 + 메이커 신뢰</span></li>
-        <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">공통</span><span>통이미지 글자를 텍스트로 옮기고, 이미지와 텍스트가 같은 말을 하게</span></li>
-      </ul>
-    </div>
+    <details class="checklist">
+      <summary>플랫폼별 실제 적용 체크리스트 보기<span class="chev" aria-hidden="true"></span></summary>
+      <div class="cl-wrap">
+        <ul class="cl-list">
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>스마트에디터 ONE 텍스트 문단으로 핵심 소구점 요약</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>표 블록으로 스펙 표 + Q/A FAQ 문단</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>상품명 자연어 수식 + 상품정보제공고시 정비</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-ss">스마트스토어</span><span>외부 AI용 콘텐츠는 자사몰 · 티스토리 · 유튜브에 병행</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>첫 3초 후킹 첫 컷 + 핵심 스펙 비교표</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>상품명 · 필수표기정보 모든 항목 정확하게 입력</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-cp">쿠팡</span><span>상세설명 HTML 텍스트에 문단 · 표 · FAQ 배치</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>브랜드 스토리 + 전환 6단계 구조</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>HTML 텍스트 + 스펙 표 + FAQ + Product · FAQPage JSON-LD + alt</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">자사몰</span><span>robots.txt · llms.txt 점검</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-wz">와디즈</span><span>문제 공감 스토리 + 핵심 메커니즘 · 검증 데이터</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-wz">와디즈</span><span>리워드 구성 · 가격 정당성 + 리스크 · 일정 고지 + 메이커 신뢰</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-amz">아마존</span><span>불릿 포인트 5줄 + 백엔드 키워드 + A+ Content 모듈 + Q&amp;A 스펙 구조</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-shp">쇼피파이</span><span>Product · FAQPage JSON-LD + 다국어 · 현지 통화 + alt + robots.txt 점검</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-qs">큐텐·쇼피</span><span>모바일 세로형 1초 훅 + 현지어 카피 + 인증 · 리뷰 배지(실제 자료만)</span></li>
+          <li><span class="cl-box" aria-hidden="true"></span><span class="cl-tag pt-own">공통</span><span>통이미지 글자를 텍스트로 옮기고, 이미지와 텍스트가 같은 말을 하게</span></li>
+        </ul>
+      </div>
+    </details>
 
     <p class="addon-line">
       <span class="addon-badge">선택 옵션</span>
-      <b>숏폼 · 공구 유입 연계(네이버 클립 · 인스타)</b> — 4대 플랫폼 맞춤 설계에 더해, 같은 메시지로 숏폼과 공동구매 유입까지 연계하고 싶다면 <a href="#pricing" style="color:var(--brand-ink);font-weight:700">추가 옵션</a>의 15초 AI 숏폼(+150,000원)을 더할 수 있습니다.
+      <b>숏폼 · 공구 유입 연계(네이버 클립 · 인스타)</b> — 플랫폼 맞춤 설계에 더해, 같은 메시지로 숏폼과 공동구매 유입까지 연계하고 싶다면 <a href="#pricing" style="color:var(--brand-ink);font-weight:700">추가 옵션</a>의 15초 AI 숏폼(+150,000원)을 더할 수 있습니다.
     </p>
   </div>
 </section>
 
-<!-- ===== 5. 가상 예시 데모 ===== -->
+<!-- ===== 5. 포트폴리오 (2탭: 샘플 8종 갤러리 / 1제품 플랫폼별 비교) ===== -->
 <section class="section section-white" id="portfolio">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">포트폴리오 · 가상 예시(Concept Work)</p>
-      <h2 class="section-title">같은 제품, 플랫폼마다<br>상세페이지가 이렇게 달라집니다</h2>
-      <p class="section-lead">가상의 뷰티 제품(루미엔 글로우 세럼)으로 만든 포트폴리오용 가상 예시입니다. 제품 · 브랜드 · 수치 · 가격은 모두 허구이며 실제 고객사 사례 · 후기가 아닙니다.</p>
+      <h2 class="section-title">샘플 8종, 그리고<br>1제품 × 플랫폼별 차별화 비교</h2>
+      <p class="section-lead">가상의 제품으로 만든 포트폴리오용 예시입니다. 제품 · 브랜드 · 수치 · 가격은 모두 허구이며 실제 고객사 사례 · 후기가 아닙니다.</p>
     </div>
 
-    <div class="demo-flow">
-      <div class="demo-before">
-        <div class="mock-head">
-          <span class="mock-label">BEFORE</span>
-          <span class="mock-title">어디에나 같은 통이미지 1장</span>
-          <span class="fiction">가상 예시</span>
-        </div>
-        <div class="mock-image" role="img" aria-label="가상 예시 통이미지: 루미엔 글로우 세럼, 3일 만에 광채, 나이아신아마이드 5%, 임상 8주">
-          <span class="mi-brand">LUMIEN</span>
-          <span class="mi-name">루미엔 글로우 세럼</span>
-          <span class="mi-copy">3일 만에 광채</span>
-          <span class="mi-meta">나이아신아마이드 5% · 임상 8주</span>
-        </div>
-        <div class="crawl-result bad">
-          <span>AI 크롤러가 읽은 텍스트</span>
-          <b>0자</b>
-        </div>
+    <div class="tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="포트폴리오 보기">
+        <button type="button" class="tab" role="tab" id="ptab-gallery" aria-controls="ppanel-gallery" aria-selected="true">샘플 8종 갤러리</button>
+        <button type="button" class="tab" role="tab" id="ptab-compare" aria-controls="ppanel-compare" aria-selected="false" tabindex="-1">1제품 플랫폼별 비교</button>
       </div>
 
-      <div class="demo-after">
-        <span class="demo-arrow">→ &nbsp;4대 플랫폼별 맞춤 설계</span>
-        <div class="demo-grid">
+      <!-- 탭 1: 샘플 8종 갤러리 -->
+      <div class="tabpanel" role="tabpanel" id="ppanel-gallery" aria-labelledby="ptab-gallery" data-panel>
+        <p class="gallery-note"><b>샘플 상세페이지 8종 슬롯</b> — 8종 제품 각각의 860px 상세페이지 이미지를 바로 갈아 끼울 수 있는 전용 자리입니다. 이미지는 <code>samples/</code> 폴더의 <code>01~08</code> 파일을 같은 이름으로 교체하면 바로 표시됩니다. 지금 보이는 그림은 자리 표시용입니다.</p>
 
-          <article class="dcard pt-ss">
-            <div class="dcard-head">
-              <h3>스마트스토어용</h3>
-              <span class="fiction">가상 예시</span>
+        <div class="slot-grid">
+          <!-- 01 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">01</span><span class="slot-w">860px</span>
+              <img src="samples/01-lumier-aero-steam-pro.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 01 — 루미어 에어로 스팀 프로 (쿠팡) 860px 상세페이지 이미지 자리">
             </div>
-            <div class="dcard-body">
-              <p class="mp-name">루미엔 글로우 세럼 30ml 나이아신아마이드 5% 광채 세럼</p>
-              <p class="mp-p">나이아신아마이드 5%와 히알루론산을 담은 광채 세럼. 8주 임상에서 피부 광채 개선이 확인되었습니다.</p>
-              <dl class="mp-tbl">
-                <div><dt>용량</dt><dd>30ml</dd></div>
-                <div><dt>주요 성분</dt><dd>나이아신아마이드 5%, 히알루론산</dd></div>
-                <div><dt>사용법</dt><dd>세안 후 2~3방울</dd></div>
-              </dl>
-              <div class="mp-faq"><b>Q.</b> 민감성 피부도 사용할 수 있나요?<br><b>A.</b> 토너 다음 단계에서 소량부터 사용해 보세요.</div>
-              <div class="mp-info">상품정보제공고시 · 전성분 · 사용 시 주의사항</div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">생활·주방가전</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">루미어(LUMIER) 에어로 스팀 프로</h3>
+              <p class="slot-hook">세제 찌꺼기 남는 물티슈 대신, 110℃ 고압 스팀으로 기름때를 3초 만에</p>
+              <p class="slot-spec">129,000원 · 15초 예열 · 680g · 110℃ · 3.5bar</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
             </div>
-            <div class="dcard-foot">산출물 · <b>스마트스토어용 상세페이지 1종</b></div>
           </article>
 
-          <article class="dcard pt-cp">
-            <div class="dcard-head">
-              <h3>쿠팡용</h3>
-              <span class="fiction">가상 예시</span>
+          <!-- 02 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">02</span><span class="slot-w">860px</span>
+              <img src="samples/02-deepclock-night-reset-shot.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 02 — 딥클락 나이트 리셋 샷 (스마트스토어) 860px 상세페이지 이미지 자리">
             </div>
-            <div class="dcard-body">
-              <p class="mp-name">루미엔 글로우 세럼 30ml (나이아신아마이드 5%)</p>
-              <div class="mp-chips">
-                <span>용량 30ml</span><span>제조국 대한민국</span><span>사용기한 별도 표기</span>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">건강기능식품</span><span class="pbadge pt-ss">스마트스토어</span></div>
+              <h3 class="slot-name">딥클락(DEEPCLOCK) 나이트 리셋 샷</h3>
+              <p class="slot-hook">누워도 머릿속이 멈추지 않는 밤, 잠들기 30분 전</p>
+              <p class="slot-spec">68,000원(30병) · 마그네슘 300mg · L-테아닌 200mg · 당류 0g</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 건기식 표시광고 주의</p>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">03</span><span class="slot-w">860px</span>
+              <img src="samples/03-nodepack-24h-transit-bag.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 03 — 노드팩 24H 트랜짓 백 (자사몰) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">패션잡화·테크</span><span class="pbadge pt-own">자사몰</span></div>
+              <h3 class="slot-name">노드팩(NODEPACK) 24H 트랜짓 백</h3>
+              <p class="slot-hook">노트북·충전기·1박 옷가지까지 넣어도 어깨가 꺾이지 않는 24시간 이동 가방</p>
+              <p class="slot-spec">148,000원 · 890g · 20/28L · 3중 아머</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">04</span><span class="slot-w">860px</span>
+              <img src="samples/04-barrierlab-ectoin72-serum.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 04 — 베리어랩 엑토인 72 리페어 세럼 (스마트스토어) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">기능성 스킨케어</span><span class="pbadge pt-ss">스마트스토어</span></div>
+              <h3 class="slot-name">베리어랩(BARRIERLAB) 엑토인 72 리페어 세럼</h3>
+              <p class="slot-hook">바르는 순간 따가운 고기능 앰플 대신, 무너진 장벽부터 잠그는 엑토인 2% 수분 방패</p>
+              <p class="slot-spec">54,000원(50ml) · 엑토인 2%(20,000ppm) · 5중 세라마이드 · 72h</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">05</span><span class="slot-w">860px</span>
+              <img src="samples/05-pawmotion-waterless-bubble-spa.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 05 — 포우모션 저자극 워터리스 버블 스파 (스마트스토어·와디즈) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">프리미엄 반려동물</span><span class="pbadge pt-ss">스마트스토어</span><span class="pbadge pt-wz">와디즈</span></div>
+              <h3 class="slot-name">포우모션(PAWMOTION) 저자극 워터리스 버블 스파</h3>
+              <p class="slot-hook">산책 후 매일 물목욕 시킬 필요 없이, 펌핑 한 번으로</p>
+              <p class="slot-spec">39,000원(200ml) · 180모 · 무향 · 약 250회</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">06</span><span class="slot-w">860px</span>
+              <img src="samples/06-arcdesk-dual-tension-monitor-arm.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 06 — 아크데스크 듀얼 텐션 모니터암 Pro (쿠팡·자사몰) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">홈오피스·인체공학</span><span class="pbadge pt-cp">쿠팡</span><span class="pbadge pt-own">자사몰</span></div>
+              <h3 class="slot-name">아크데스크(ARCDESK) 듀얼 텐션 모니터암 Pro</h3>
+              <p class="slot-hook">49인치 울트라와이드 모니터도 1mm 처짐 없이</p>
+              <p class="slot-spec">115,000원 · 3–18kg · 5만 회 · 3분 설치</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">07</span><span class="slot-w">860px</span>
+              <img src="samples/07-driveair-hepa14-cupholder-purifier.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 07 — 드라이브에어 헤파14 컵홀더 청정기 (쿠팡) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">차량용 라이프스타일</span><span class="pbadge pt-cp">쿠팡</span></div>
+              <h3 class="slot-name">드라이브에어(DRIVEAIR) 헤파14 컵홀더 청정기</h3>
+              <p class="slot-hook">시동 켠 줄도 모를 28dB 도서관급 정숙함</p>
+              <p class="slot-spec">89,000원 · H14 · 28dB · 4분</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="slot-card">
+            <div class="slot-media">
+              <span class="slot-num">08</span><span class="slot-w">860px</span>
+              <img src="samples/08-originmeal-wholegrain-shake.png" width="860" height="1080" loading="lazy" alt="샘플 슬롯 08 — 오리진밀 저속노화 통곡물 셰이크 팩 (와디즈) 860px 상세페이지 이미지 자리">
+            </div>
+            <div class="slot-body">
+              <div class="slot-meta"><span class="slot-cat">슬로우에이징·푸드</span><span class="pbadge pt-wz">와디즈</span><span class="pbadge pt-ss">스마트스토어</span></div>
+              <h3 class="slot-name">오리진밀(ORIGINMEAL) 저속노화 통곡물 셰이크 팩</h3>
+              <p class="slot-hook">혈당 올리는 달달한 선식 대신, 식후 4시간까지 든든한</p>
+              <p class="slot-spec">49,000원(14팩) · 단백질 24g · 당류 1.8g · 식이섬유 9g</p>
+              <p class="slot-tag">가상 제품 · Concept Work · 수치는 가상 시험 데이터</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="footnote">※ 8종 제품 · 브랜드 · 수치 · 가격은 모두 가상의 Concept Work 예시이며 실제 고객사 사례 · 판매 실적 · 후기가 아닙니다.</p>
+      </div>
+
+      <!-- 탭 2: 1제품 플랫폼별 차별화 비교 -->
+      <div class="tabpanel" role="tabpanel" id="ppanel-compare" aria-labelledby="ptab-compare" data-panel hidden>
+        <p class="cmp-intro">같은 제품 <b>베리어랩 엑토인 72 리페어 세럼</b>(50ml · 54,000원, 가상 제품) 하나를 <b>스마트스토어 / 쿠팡 / 자사몰</b>에 맞춰 어떻게 다르게 설계했는지 비교합니다. 탭을 눌러 플랫폼별 차이를 확인해 보세요.</p>
+
+        <div class="cmp-flow">
+          <div class="cmp-ba bad">
+            <small>BEFORE</small>
+            <b>어디에나 같은 통이미지 1장 — AI가 읽은 텍스트 0자</b>
+          </div>
+          <span class="cmp-ba-arrow" aria-hidden="true">→</span>
+          <div class="cmp-ba good">
+            <small>AFTER</small>
+            <b>같은 제품을 3개 플랫폼 규격에 맞춰 각각 설계</b>
+          </div>
+        </div>
+
+        <div class="tabs" data-tabs>
+          <div class="pillbar" role="tablist" aria-label="1제품 비교 플랫폼 선택">
+            <button type="button" class="pill pt-ss" role="tab" id="cmptab-ss" aria-controls="cmppanel-ss" aria-selected="true">스마트스토어</button>
+            <button type="button" class="pill pt-cp" role="tab" id="cmptab-cp" aria-controls="cmppanel-cp" aria-selected="false" tabindex="-1">쿠팡</button>
+            <button type="button" class="pill pt-own" role="tab" id="cmptab-own" aria-controls="cmppanel-own" aria-selected="false" tabindex="-1">자사몰</button>
+          </div>
+
+          <!-- 스마트스토어 -->
+          <div class="tabpanel" role="tabpanel" id="cmppanel-ss" aria-labelledby="cmptab-ss" data-panel>
+            <article class="cmp-card pt-ss">
+              <div class="cmp-top">
+                <span class="cmp-idx">A</span>
+                <h4>스마트스토어용 설계</h4>
+                <span class="cmp-plat">스마트에디터 ONE</span>
               </div>
-              <p class="mp-p">8주 임상에서 광채 개선이 확인된 고보습 광채 세럼.</p>
-              <dl class="mp-tbl">
-                <div><dt>주요 성분</dt><dd>나이아신아마이드 5%</dd></div>
-                <div><dt>사용법</dt><dd>세안 후 2~3방울</dd></div>
+              <div class="cmp-hook">
+                <span class="cmp-k">3초 훅 · 첫 문단</span>
+                <p>“바르는 순간 따가운 고기능 앰플 대신, 무너진 장벽부터 잠그는 엑토인 2% 수분 방패”</p>
+              </div>
+              <dl class="cmp-list">
+                <div><dt>이미지 구성</dt><dd>860px 6섹션 분할 이미지 — 성분/효능 · 임상 · 사용법 · 주의사항 단위로 잘라 재배치</dd></div>
+                <div><dt>비교표</dt><dd>스마트에디터 <b>표 블록</b>으로 스펙 표(용량 · 전성분 · 피부 타입 · 사용법) + 타사 비교표</dd></div>
+                <div><dt>텍스트 레이어</dt><dd>스마트에디터 ONE <b>문단 · 표 · FAQ 5~8개</b> · 상품명 · 상품정보제공고시 초안 (HTML · JSON-LD 직접 삽입 불가 → 외부 AI용 병행 세트)</dd></div>
+                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 72 리페어 세럼 50ml 민감성 장벽 보습 세럼</dd></div>
+                <div><dt>AI · 검색</dt><dd>네이버 검색 · Googlebot이 읽음 · 외부 AI 봇은 차단이라 병행 세트로 연결</dd></div>
               </dl>
-              <div class="mp-info">필수표기정보 · 상세설명 HTML 텍스트</div>
-            </div>
-            <div class="dcard-foot">산출물 · <b>쿠팡용 상세페이지 1종</b></div>
-          </article>
+              <p class="cmp-note">핵심 — 상품명과 첫 문단에서 “무엇인지”가 바로 읽히게. 검색 · AI 쇼핑 영역은 네이버 내부 데이터 기준.</p>
+            </article>
+          </div>
 
-          <article class="dcard pt-own">
-            <div class="dcard-head">
-              <h3>자사몰용</h3>
-              <span class="fiction">가상 예시</span>
-            </div>
-            <div class="dcard-body">
-              <p class="mp-name">루미엔 글로우 세럼 30ml</p>
-              <p class="mp-p">나이아신아마이드 5%와 히알루론산을 담은 광채 세럼. 8주 임상에서 피부 광채 개선이 확인되었습니다.</p>
-              <pre class="mp-code">&lt;script type="application/ld+json"&gt;
-{"@type":"Product","name":"루미엔 글로우 세럼 30ml","brand":"LUMIEN","offers":{"@type":"Offer","price":"29000","priceCurrency":"KRW"}}
-&lt;/script&gt;</pre>
-              <pre class="mp-code">&lt;img src="serum.jpg" alt="루미엔 글로우 세럼 나이아신아마이드 5% 임상 8주 광채"&gt;</pre>
-              <div class="mp-faq"><b>Q.</b> 민감성 피부도 사용할 수 있나요?<br><b>A.</b> 소량부터 테스트해 보세요.</div>
-            </div>
-            <div class="dcard-foot">산출물 · <b>자사몰용 상세페이지 1종</b></div>
-          </article>
-
-          <article class="dcard pt-wz">
-            <div class="dcard-head">
-              <h3>와디즈용</h3>
-              <span class="fiction">가상 예시</span>
-            </div>
-            <div class="dcard-body">
-              <p class="mp-name">루미엔 글로우 세럼 — 펀딩 스토리</p>
-              <p class="mp-sect">왜 만들었나</p>
-              <p class="mp-p">매일 쓰는 세럼이 왜 이렇게 비싼지 고민했습니다. 나이아신아마이드 5%를 담고도 부담 없는 가격을 만들기 위해 직접 제조했습니다.</p>
-              <p class="mp-sect">핵심 메커니즘</p>
-              <p class="mp-p">8주 임상에서 피부 광채 개선 확인 (가상 예시).</p>
-              <p class="mp-sect">리워드</p>
-              <dl class="mp-tbl">
-                <div><dt>1개</dt><dd>29,000원</dd></div>
-                <div><dt>2개</dt><dd>52,000원</dd></div>
+          <!-- 쿠팡 -->
+          <div class="tabpanel" role="tabpanel" id="cmppanel-cp" aria-labelledby="cmptab-cp" data-panel hidden>
+            <article class="cmp-card pt-cp">
+              <div class="cmp-top">
+                <span class="cmp-idx">B</span>
+                <h4>쿠팡용 설계</h4>
+                <span class="cmp-plat">첫 3초 후킹 · 필수표기정보</span>
+              </div>
+              <div class="cmp-hook">
+                <span class="cmp-k">3초 훅 · 첫 1컷</span>
+                <p>“보습 72시간 · 엑토인 2% — 따갑지 않은 장벽 세럼”<br>(짧은 수치형 카피, 가상 시험 데이터 기준)</p>
+              </div>
+              <dl class="cmp-list">
+                <div><dt>이미지 구성</dt><dd>780px 기준 — 첫 1컷에 핵심 소구점 직격, 문제 진단 컷을 상단에, 비교표 컷을 앞쪽에 배치해 스크롤 이탈을 방어</dd></div>
+                <div><dt>비교표</dt><dd><b>핵심 스펙 비교표</b>를 상단에 배치 + 상품 필수 정보(필수표기정보) 항목을 빠짐없이 별도 정리</dd></div>
+                <div><dt>텍스트 레이어</dt><dd>상세설명 HTML 텍스트(편집 가능 범위 확인) — 효능 · 임상 · 사용법 · 주의사항 문단, FAQ 5~8개, 가능한 범위의 alt</dd></div>
+                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 세럼 50ml (엑토인 2%)</dd></div>
+                <div><dt>AI · 검색</dt><dd>Googlebot · 네이버 · 다음만 허용 · 외부 AI 봇 차단이라 병행 세트로 연결</dd></div>
               </dl>
-              <div class="mp-info">일정 · 펀딩 리스크 · 메이커 신뢰 고지</div>
-            </div>
-            <div class="dcard-foot">산출물 · <b>와디즈용 상세페이지 1종</b></div>
-          </article>
+              <p class="cmp-note">핵심 — 모바일 스크롤 즉각 이탈 방어. 첫 3초에 “나한테 필요한 이유”를 보여 주는 구성.</p>
+            </article>
+          </div>
 
+          <!-- 자사몰 -->
+          <div class="tabpanel" role="tabpanel" id="cmppanel-own" aria-labelledby="cmptab-own" data-panel hidden>
+            <article class="cmp-card pt-own">
+              <div class="cmp-top">
+                <span class="cmp-idx">C</span>
+                <h4>자사몰용 설계</h4>
+                <span class="cmp-plat">HTML · JSON-LD · alt</span>
+              </div>
+              <div class="cmp-hook">
+                <span class="cmp-k">3초 훅 · 브랜드 스토리</span>
+                <p>“무너진 장벽부터 잠그는 세럼 — 베리어랩의 장벽 설계.”<br>(브랜드가 왜 이 제품을 만들었는지 한 문장으로 시작)</p>
+              </div>
+              <dl class="cmp-list">
+                <div><dt>이미지 구성</dt><dd>860px / 390px 반응형 — HTML 위에 분할 이미지 배치, 브랜드 스토리 섹션 포함</dd></div>
+                <div><dt>비교표</dt><dd>HTML <b>시맨틱 표</b>로 스펙 표 + 타사 비교표를 자유롭게 설계</dd></div>
+                <div><dt>텍스트 레이어</dt><dd>HTML 텍스트 블록(H2/H3) + 스펙 표 + FAQ 5~8개 + <b>Product · FAQPage JSON-LD</b> + 이미지 alt + 상품명 자연어 (5개 레이어 전부)</dd></div>
+                <div><dt>상품명 예시</dt><dd>베리어랩 엑토인 72 리페어 세럼 50ml — 엑토인 2% · 세라마이드 5중</dd></div>
+                <div><dt>AI · 검색</dt><dd>robots.txt를 허용하면 Google · ChatGPT · Claude · Perplexity · Gemini가 직접 읽음</dd></div>
+              </dl>
+              <p class="cmp-note">핵심 — 전환 구조와 5개 텍스트 레이어를 모두 적용할 수 있어, AI가 읽고 인용할 공식 출처가 브랜드 사이트에 생깁니다.</p>
+            </article>
+          </div>
         </div>
+
+        <!-- 한눈에 비교하는 표 -->
+        <div class="table-wrap" style="margin-top:22px">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="1제품 플랫폼별 차별화 비교표">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">스마트스토어</th>
+                  <th scope="col">쿠팡</th>
+                  <th scope="col">자사몰</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">3초 훅</th><td>첫 문단 3~4줄 + 첫 이미지 — “무너진 장벽부터 잠그는…”</td><td>첫 1컷 + 짧은 수치형 — “보습 72시간 · 엑토인 2%”</td><td>브랜드 원리 한 문장 + 스토리 — “장벽 설계”</td></tr>
+                <tr><th scope="row">이미지 구성</th><td>860px 6섹션 분할</td><td>780px · 첫 컷 훅 · 문제 진단 컷 상단</td><td>860/390 반응형 · 브랜드 스토리 섹션</td></tr>
+                <tr><th scope="row">비교표</th><td>스마트에디터 표 (스펙 · 타사 비교)</td><td>핵심 스펙 비교표 상단 + 필수표기정보</td><td>HTML 시맨틱 표 자유 설계</td></tr>
+                <tr><th scope="row">텍스트 레이어</th><td>문단 · 표 · FAQ 5~8개</td><td>상세설명 HTML 텍스트 · FAQ</td><td>HTML + FAQ + Product·FAQPage JSON-LD + alt</td></tr>
+                <tr><th scope="row">상품명 예시</th><td>베리어랩 엑토인 72 리페어 세럼 50ml 민감성 장벽 보습 세럼</td><td>베리어랩 엑토인 세럼 50ml (엑토인 2%)</td><td>베리어랩 엑토인 72 리페어 세럼 50ml — 엑토인 2% · 세라마이드 5중</td></tr>
+                <tr><th scope="row">AI · 검색 읽기</th><td>네이버 검색 · Googlebot (외부 AI는 병행 세트)</td><td>Googlebot · 네이버 · 다음 (외부 AI는 병행 세트)</td><td>Google · ChatGPT · Claude · Perplexity 직접 (봇 허용 시)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">← 좌우로 밀어서 3개 플랫폼을 비교할 수 있습니다.</p>
+        </div>
+
+        <p class="footnote">※ 위 예시의 브랜드 · 제품 · 수치 · 가격은 설명을 위한 가상 예시이며 실제 효과나 성과를 의미하지 않습니다. 본 예시는 전환 기획 · 디자인 역량 시연을 위한 가상의 컨셉 프로젝트(Concept Work)입니다. 실제 고객사 사례 · 후기가 아닙니다.</p>
       </div>
     </div>
-
-    <p class="footnote">※ 위 예시의 브랜드 · 제품 · 수치 · 가격은 설명을 위한 가상 예시이며 실제 효과나 성과를 의미하지 않습니다. 본 예시는 전환 기획 · 디자인 역량 시연을 위한 가상의 컨셉 프로젝트(Concept Work)입니다. 실제 고객사 사례 · 후기가 아닙니다.</p>
   </div>
 </section>
 
-<!-- ===== 6. 3단계 패키지 혜택 (제안 A) ===== -->
+<!-- ===== 6. 3단계 패키지 혜택 (3탭: 패키지 카드 / 상세 비교표 / 추가 옵션) ===== -->
 <section class="section" id="pricing">
   <div class="wrap">
     <div class="section-head">
@@ -1155,190 +1464,203 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       <p class="section-lead">필요한 만큼만 단계별로 담았습니다. 가격 · 작업 기간 · 수정 횟수 · 시안 수를 모두 미리 밝혀 둡니다. 정확한 견적은 무료 3줄 진단 후 확정합니다.</p>
     </div>
 
-    <div class="price-grid">
-      <article class="price-card">
-        <span class="pc-tier">STANDARD</span>
-        <h3 class="pc-name">1곳 규격 압축 설계</h3>
-        <p class="pc-desc">재료를 주시면 1곳에 깔끔하게</p>
-        <!-- [가격] window.PDP_GEO_PRICING 값으로 전체 반영됩니다. -->
-        <p class="pc-price"><span data-price="standard">79,000원</span></p>
-        <p class="pc-note">3일 · 수정 1회 · 시안 1개 · 5섹션</p>
-        <ul class="pc-list">
-          <li>대상 플랫폼 1곳 — 스마트스토어 또는 쿠팡 (860px / 780px 규격)</li>
-          <li>5섹션 압축 디자인</li>
-          <li>카피 정리 · 기본 텍스트 원고</li>
-          <li>분할 이미지 (JPG/PNG)</li>
-          <li>작업 기간 3일 · 무료 수정 1회 · 시안 1개</li>
-        </ul>
-        <p class="pc-miss"><b>불포함</b> — 타사 비교표 · 대표 썸네일 · 상품명/상품정보제공고시 초안 · 멀티 플랫폼 · HTML 텍스트 레이어</p>
-        <a class="btn btn-outline btn-block" href="#request" data-pkg="STANDARD">STANDARD로 의뢰하기</a>
-      </article>
-
-      <article class="price-card featured">
-        <span class="pc-tier">DELUXE<span class="pc-badge">주력</span></span>
-        <h3 class="pc-name">전환 6단계 풀기획</h3>
-        <p class="pc-desc">팔리는 설득 구조 + 썸네일·상품명까지</p>
-        <p class="pc-price"><span data-price="deluxe">159,000원</span></p>
-        <p class="pc-note">5일 · 수정 2회 · 시안 1개 · 6~8섹션</p>
-        <ul class="pc-list">
-          <li>대상 플랫폼 1곳 — 스마트스토어 · 쿠팡 · 자사몰 · 와디즈 중 선택</li>
-          <li>전환 6단계 풀기획 (6~8섹션)</li>
-          <li>타사 비교표</li>
-          <li>대표 썸네일 1종</li>
-          <li>상품명 · 상품정보제공고시 초안</li>
-          <li>분할 이미지 + 텍스트 원고</li>
-          <li>작업 기간 5일 · 무료 수정 2회 · 시안 1개</li>
-        </ul>
-        <a class="btn btn-primary btn-block" href="#request" data-pkg="DELUXE">DELUXE로 의뢰하기</a>
-      </article>
-
-      <article class="price-card">
-        <span class="pc-tier">PREMIUM</span>
-        <h3 class="pc-name">2곳 동시 맞춤 + GEO</h3>
-        <p class="pc-desc">2개 플랫폼과 AI 검색 대응까지</p>
-        <p class="pc-price"><span data-price="premium">259,000원</span></p>
-        <p class="pc-note">7일 · 수정 3회 · 시안 2개 · 6~8섹션 × 2곳</p>
-        <ul class="pc-list">
-          <li>플랫폼 2곳 동시 맞춤 (스마트스토어+쿠팡, 또는 자사몰 포함)</li>
-          <li>DELUXE 전체 포함 (전환 6단계 · 비교표 · 썸네일 · 상품명·고시 초안)</li>
-          <li>HTML 텍스트 레이어 + FAQ</li>
-          <li>대표 썸네일 2종</li>
-          <li>플랫폼별 업로드 가이드</li>
-          <li>작업 기간 7일 · 무료 수정 3회 · 시안 2개</li>
-        </ul>
-        <a class="btn btn-outline btn-block" href="#request" data-pkg="PREMIUM">PREMIUM으로 의뢰하기</a>
-      </article>
-    </div>
-
-    <!-- 비교표 -->
-    <div class="table-wrap">
-      <div class="table-scroll" tabindex="0" role="region" aria-label="3단계 패키지 비교표">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th scope="col">구분</th>
-              <th scope="col">STANDARD<small>1곳 규격 압축 설계</small></th>
-              <th scope="col" class="is-featured">DELUXE<small>전환 6단계 풀기획 · 주력</small></th>
-              <th scope="col">PREMIUM<small>2곳 동시 맞춤 + GEO</small></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">가격</th>
-              <td><span class="price-val" data-price="standard">79,000원</span></td>
-              <td><span class="price-val" data-price="deluxe">159,000원</span></td>
-              <td><span class="price-val" data-price="premium">259,000원</span></td>
-            </tr>
-            <tr>
-              <th scope="row">대상 플랫폼</th>
-              <td>1곳 (스마트스토어 or 쿠팡)</td>
-              <td>1곳 (4대 플랫폼 중 선택)</td>
-              <td><strong>2곳 동시 맞춤</strong> (자사몰 포함 가능)</td>
-            </tr>
-            <tr>
-              <th scope="row">섹션 수</th>
-              <td>5섹션</td>
-              <td>6~8섹션</td>
-              <td>6~8섹션 × 2곳</td>
-            </tr>
-            <tr>
-              <th scope="row">전환 6단계 기획</th>
-              <td>기본 카피 정리</td>
-              <td><strong>풀기획 포함</strong></td>
-              <td><strong>풀기획 포함</strong></td>
-            </tr>
-            <tr>
-              <th scope="row">타사 비교표</th>
-              <td><span class="na">—</span></td>
-              <td>포함</td>
-              <td>포함</td>
-            </tr>
-            <tr>
-              <th scope="row">대표 썸네일</th>
-              <td><span class="na">—</span></td>
-              <td>1종</td>
-              <td>2종</td>
-            </tr>
-            <tr>
-              <th scope="row">상품명 · 상품정보제공고시 초안</th>
-              <td><span class="na">—</span></td>
-              <td>포함</td>
-              <td>포함</td>
-            </tr>
-            <tr>
-              <th scope="row">HTML 텍스트 레이어 + FAQ</th>
-              <td><span class="na">—</span></td>
-              <td><span class="na">—</span></td>
-              <td><strong>포함</strong></td>
-            </tr>
-            <tr>
-              <th scope="row">분할 이미지</th>
-              <td>포함</td>
-              <td>포함</td>
-              <td>포함</td>
-            </tr>
-            <tr>
-              <th scope="row">텍스트 원고</th>
-              <td>기본 원고</td>
-              <td>포함</td>
-              <td>포함</td>
-            </tr>
-            <tr>
-              <th scope="row">플랫폼별 업로드 가이드</th>
-              <td><span class="na">—</span></td>
-              <td><span class="na">—</span></td>
-              <td>포함</td>
-            </tr>
-            <tr>
-              <th scope="row">작업 기간</th>
-              <td>3일</td>
-              <td>5일</td>
-              <td>7일</td>
-            </tr>
-            <tr>
-              <th scope="row">수정 횟수</th>
-              <td>1회</td>
-              <td>2회</td>
-              <td>3회</td>
-            </tr>
-            <tr>
-              <th scope="row">시안(구성안)</th>
-              <td>1개</td>
-              <td>1개</td>
-              <td>2개</td>
-            </tr>
-            <tr>
-              <th scope="row">상업적 이용</th>
-              <td>가능</td>
-              <td>가능</td>
-              <td>가능</td>
-            </tr>
-            <tr>
-              <th scope="row">사진 촬영</th>
-              <td>불포함(별도 협의)</td>
-              <td>불포함(별도 협의)</td>
-              <td>불포함(별도 협의)</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="패키지 정보 보기">
+        <button type="button" class="tab" role="tab" id="prtab-cards" aria-controls="prpanel-cards" aria-selected="true">패키지 카드</button>
+        <button type="button" class="tab" role="tab" id="prtab-table" aria-controls="prpanel-table" aria-selected="false" tabindex="-1">상세 비교표</button>
+        <button type="button" class="tab" role="tab" id="prtab-addon" aria-controls="prpanel-addon" aria-selected="false" tabindex="-1">추가 옵션</button>
       </div>
-      <p class="scroll-hint">← 좌우로 밀어서 3개 패키지를 비교할 수 있습니다.</p>
-    </div>
 
-    <div class="addon-head">
-      <h3>➕ 추가 옵션</h3>
-      <p>패키지에 더하거나 단독으로 추가할 수 있습니다.</p>
+      <div class="tabpanel" role="tabpanel" id="prpanel-cards" aria-labelledby="prtab-cards" data-panel>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="pc-tier">STANDARD</span>
+            <h3 class="pc-name">1곳 규격 압축 설계</h3>
+            <p class="pc-desc">재료를 주시면 1곳에 깔끔하게</p>
+            <!-- [가격] window.PDP_GEO_PRICING 값으로 전체 반영됩니다. -->
+            <p class="pc-price"><span data-price="standard">79,000원</span></p>
+            <p class="pc-note">3일 · 수정 1회 · 시안 1개 · 5섹션</p>
+            <ul class="pc-list">
+              <li>대상 플랫폼 1곳 — 스마트스토어 또는 쿠팡 (860px / 780px 규격)</li>
+              <li>5섹션 압축 디자인</li>
+              <li>카피 정리 · 기본 텍스트 원고</li>
+              <li>분할 이미지 (JPG/PNG)</li>
+              <li>작업 기간 3일 · 무료 수정 1회 · 시안 1개</li>
+            </ul>
+            <p class="pc-miss"><b>불포함</b> — 타사 비교표 · 대표 썸네일 · 상품명/상품정보제공고시 초안 · 멀티 플랫폼 · HTML 텍스트 레이어</p>
+            <a class="btn btn-outline btn-block" href="#request" data-pkg="STANDARD">STANDARD로 의뢰하기</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="pc-tier">DELUXE<span class="pc-badge">주력</span></span>
+            <h3 class="pc-name">전환 6단계 풀기획</h3>
+            <p class="pc-desc">팔리는 설득 구조 + 썸네일·상품명까지</p>
+            <p class="pc-price"><span data-price="deluxe">159,000원</span></p>
+            <p class="pc-note">5일 · 수정 2회 · 시안 1개 · 6~8섹션</p>
+            <ul class="pc-list">
+              <li>대상 플랫폼 1곳 — 스마트스토어 · 쿠팡 · 자사몰 · 와디즈 · 글로벌(아마존 · 쇼피파이 · 큐텐·쇼피) 중 선택</li>
+              <li>전환 6단계 풀기획 (6~8섹션)</li>
+              <li>타사 비교표</li>
+              <li>대표 썸네일 1종</li>
+              <li>상품명 · 상품정보제공고시 초안</li>
+              <li>분할 이미지 + 텍스트 원고</li>
+              <li>작업 기간 5일 · 무료 수정 2회 · 시안 1개</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#request" data-pkg="DELUXE">DELUXE로 의뢰하기</a>
+          </article>
+
+          <article class="price-card">
+            <span class="pc-tier">PREMIUM</span>
+            <h3 class="pc-name">2곳 동시 맞춤 + GEO</h3>
+            <p class="pc-desc">2개 플랫폼과 AI 검색 대응까지</p>
+            <p class="pc-price"><span data-price="premium">259,000원</span></p>
+            <p class="pc-note">7일 · 수정 3회 · 시안 2개 · 6~8섹션 × 2곳</p>
+            <ul class="pc-list">
+              <li>플랫폼 2곳 동시 맞춤 (스마트스토어+쿠팡, 자사몰 포함, 글로벌 조합 가능)</li>
+              <li>DELUXE 전체 포함 (전환 6단계 · 비교표 · 썸네일 · 상품명·고시 초안)</li>
+              <li>HTML 텍스트 레이어 + FAQ</li>
+              <li>대표 썸네일 2종</li>
+              <li>플랫폼별 업로드 가이드</li>
+              <li>작업 기간 7일 · 무료 수정 3회 · 시안 2개</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="#request" data-pkg="PREMIUM">PREMIUM으로 의뢰하기</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="prpanel-table" aria-labelledby="prtab-table" data-panel hidden>
+        <div class="table-wrap">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="3단계 패키지 비교표">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">STANDARD<small>1곳 규격 압축 설계</small></th>
+                  <th scope="col" class="is-featured">DELUXE<small>전환 6단계 풀기획 · 주력</small></th>
+                  <th scope="col">PREMIUM<small>2곳 동시 맞춤 + GEO</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">가격</th>
+                  <td><span class="price-val" data-price="standard">79,000원</span></td>
+                  <td><span class="price-val" data-price="deluxe">159,000원</span></td>
+                  <td><span class="price-val" data-price="premium">259,000원</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">대상 플랫폼</th>
+                  <td>1곳 (스마트스토어 or 쿠팡)</td>
+                  <td>1곳 (국내 4대 · 글로벌 3대 중 선택)</td>
+                  <td><strong>2곳 동시 맞춤</strong> (자사몰 · 글로벌 포함 가능)</td>
+                </tr>
+                <tr>
+                  <th scope="row">섹션 수</th>
+                  <td>5섹션</td>
+                  <td>6~8섹션</td>
+                  <td>6~8섹션 × 2곳</td>
+                </tr>
+                <tr>
+                  <th scope="row">전환 6단계 기획</th>
+                  <td>기본 카피 정리</td>
+                  <td><strong>풀기획 포함</strong></td>
+                  <td><strong>풀기획 포함</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">타사 비교표</th>
+                  <td><span class="na">—</span></td>
+                  <td>포함</td>
+                  <td>포함</td>
+                </tr>
+                <tr>
+                  <th scope="row">대표 썸네일</th>
+                  <td><span class="na">—</span></td>
+                  <td>1종</td>
+                  <td>2종</td>
+                </tr>
+                <tr>
+                  <th scope="row">상품명 · 상품정보제공고시 초안</th>
+                  <td><span class="na">—</span></td>
+                  <td>포함</td>
+                  <td>포함</td>
+                </tr>
+                <tr>
+                  <th scope="row">HTML 텍스트 레이어 + FAQ</th>
+                  <td><span class="na">—</span></td>
+                  <td><span class="na">—</span></td>
+                  <td><strong>포함</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">분할 이미지</th>
+                  <td>포함</td>
+                  <td>포함</td>
+                  <td>포함</td>
+                </tr>
+                <tr>
+                  <th scope="row">텍스트 원고</th>
+                  <td>기본 원고</td>
+                  <td>포함</td>
+                  <td>포함</td>
+                </tr>
+                <tr>
+                  <th scope="row">플랫폼별 업로드 가이드</th>
+                  <td><span class="na">—</span></td>
+                  <td><span class="na">—</span></td>
+                  <td>포함</td>
+                </tr>
+                <tr>
+                  <th scope="row">작업 기간</th>
+                  <td>3일</td>
+                  <td>5일</td>
+                  <td>7일</td>
+                </tr>
+                <tr>
+                  <th scope="row">수정 횟수</th>
+                  <td>1회</td>
+                  <td>2회</td>
+                  <td>3회</td>
+                </tr>
+                <tr>
+                  <th scope="row">시안(구성안)</th>
+                  <td>1개</td>
+                  <td>1개</td>
+                  <td>2개</td>
+                </tr>
+                <tr>
+                  <th scope="row">상업적 이용</th>
+                  <td>가능</td>
+                  <td>가능</td>
+                  <td>가능</td>
+                </tr>
+                <tr>
+                  <th scope="row">사진 촬영</th>
+                  <td>불포함(별도 협의)</td>
+                  <td>불포함(별도 협의)</td>
+                  <td>불포함(별도 협의)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="scroll-hint">← 좌우로 밀어서 3개 패키지를 비교할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="prpanel-addon" aria-labelledby="prtab-addon" data-panel hidden>
+        <div class="addon-head">
+          <h3>➕ 추가 옵션</h3>
+          <p>패키지에 더하거나 단독으로 추가할 수 있습니다.</p>
+        </div>
+        <ul class="addon-grid">
+          <li><span><b>추가 플랫폼 1곳 맞춤</b><small>국내 ↔ 글로벌 포함 · +2일</small></span><span class="addon-price">+80,000원</span></li>
+          <li><span><b>자사몰 · 쇼피파이 HTML · JSON-LD · alt 세트</b><small>+2일</small></span><span class="addon-price">+100,000원</span></li>
+          <li><span><b>15초 AI 숏폼 1편</b><small>제품 사진 기반 · +3일</small></span><span class="addon-price">+150,000원</span></li>
+          <li><span><b>기존 상세 GEO 진단</b><small>A–F 0–10점 + 개선안 · +2일</small></span><span class="addon-price">+49,000원</span></li>
+          <li><span><b>빠른 작업</b><small>3일 단축</small></span><span class="addon-price">+40,000원</span></li>
+          <li><span><b>추가 수정 1회</b><small>+1일</small></span><span class="addon-price">+30,000원</span></li>
+          <li><span><b>썸네일 2종 추가</b><small>+1일</small></span><span class="addon-price">+30,000원</span></li>
+          <li><span><b>원본 HTML · 편집 가능 파일</b><small>+1일</small></span><span class="addon-price">+50,000원</span></li>
+        </ul>
+      </div>
     </div>
-    <ul class="addon-grid">
-      <li><span><b>추가 플랫폼 1곳 맞춤</b><small>스마트스토어 ↔ 쿠팡 ↔ 자사몰 · +2일</small></span><span class="addon-price">+80,000원</span></li>
-      <li><span><b>자사몰 HTML · JSON-LD · alt 세트</b><small>+2일</small></span><span class="addon-price">+100,000원</span></li>
-      <li><span><b>15초 AI 숏폼 1편</b><small>제품 사진 기반 · +3일</small></span><span class="addon-price">+150,000원</span></li>
-      <li><span><b>기존 상세 GEO 진단</b><small>A–F 0–10점 + 개선안 · +2일</small></span><span class="addon-price">+49,000원</span></li>
-      <li><span><b>빠른 작업</b><small>3일 단축</small></span><span class="addon-price">+40,000원</span></li>
-      <li><span><b>추가 수정 1회</b><small>+1일</small></span><span class="addon-price">+30,000원</span></li>
-      <li><span><b>썸네일 2종 추가</b><small>+1일</small></span><span class="addon-price">+30,000원</span></li>
-      <li><span><b>원본 HTML · 편집 가능 파일</b><small>+1일</small></span><span class="addon-price">+50,000원</span></li>
-    </ul>
 
     <div class="price-foot">
       <p>※ 표시된 금액 · 기간 · 횟수는 <b>제안 A(진입가)</b> 기준이며, 플랫폼 조합 · 페이지 수 · 이미지 제작량에 따라 조정됩니다. 정확한 견적은 무료 3줄 진단 후 확정합니다.</p>
@@ -1396,7 +1718,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
   </div>
 </section>
 
-<!-- ===== 8. 의뢰 전 준비사항 & 수정/환불 안내 ===== -->
+<!-- ===== 8. 의뢰 전 준비사항 & 수정/환불 안내 (2탭) ===== -->
 <section class="section" id="guide">
   <div class="wrap">
     <div class="section-head">
@@ -1404,30 +1726,40 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       <h2 class="section-title">준비사항 &amp;<br>수정 · 환불 안내</h2>
     </div>
 
-    <div class="guide-grid">
-      <article class="guide-card">
-        <h3><span class="g-ico">1</span>의뢰 전 준비해 주세요</h3>
-        <ul class="guide-list">
-          <li><b>브랜드 · 제품 정보</b> — 성분, 스펙, 용량 · 가격, 판매 채널(스마트스토어 · 쿠팡 · 자사몰 · 와디즈)</li>
-          <li><b>제품 사진 · 로고 원본</b> — 없으면 상업용 소스 · AI 연출컷은 별도 협의</li>
-          <li><b>꼭 들어갈 내용</b> — 핵심 장점 1~3줄, 자주 받는 질문 3개, 필수 고지 문구(식품 · 화장품 표시사항 등)</li>
-          <li><b>참고 상세페이지 · 레퍼런스 1~3개</b></li>
-          <li><b>경쟁사 · 유사 상품 링크</b> (선택)</li>
-          <li><b>타깃 고객과 대표 상황, 원하는 톤</b> (선택)</li>
-          <li><b>와디즈라면</b> — 리워드 구성 · 펀딩 일정 · 메이커 소개 자료</li>
-        </ul>
-      </article>
+    <div class="tabs" data-tabs>
+      <div class="tabbar" role="tablist" aria-label="의뢰 전 확인 항목">
+        <button type="button" class="tab" role="tab" id="gtab-ready" aria-controls="gpanel-ready" aria-selected="true">의뢰 전 준비사항</button>
+        <button type="button" class="tab" role="tab" id="gtab-refund" aria-controls="gpanel-refund" aria-selected="false" tabindex="-1">수정 · 환불 안내</button>
+      </div>
 
-      <article class="guide-card">
-        <h3><span class="g-ico">2</span>수정 · 환불 안내</h3>
-        <ul class="guide-list">
-          <li><b>수정 범위</b> — 확정된 구성 안에서 문구 · 이미지 위치 · 색상 · 표 표현 조정. 컨셉 변경 · 분량 대폭 추가는 재작업으로 추가 비용 협의.</li>
-          <li><b>수정 횟수</b> — STANDARD 1회 / DELUXE 2회 / PREMIUM 3회. 제작 오류 · 오탈자 수정은 횟수 차감 없음. 추가 수정은 1회 +30,000원.</li>
-          <li><b>취소 · 환불</b> — 크몽의 취소 및 환불 규정을 따릅니다. 작업 착수 전 전액 환불, 착수 후에는 진행 단계에 따라 조정됩니다. 크몽 안전결제(에스크로)로 진행합니다.</li>
-          <li><b>일정</b> — STANDARD 3일 / DELUXE 5일 / PREMIUM 7일(자료 확정 후 기준, 시안). 자료가 늦어지면 그만큼 순연됩니다. 빠른 작업(3일 단축)은 +40,000원입니다.</li>
-          <li><b>불포함 범위</b> — 실사 촬영 · 모델 섭외, 스토어 계정 로그인 · 업로드 대행(가이드 제공), 결제 · 회원 기능 개발, 상품 사진 촬영.</li>
-        </ul>
-      </article>
+      <div class="tabpanel" role="tabpanel" id="gpanel-ready" aria-labelledby="gtab-ready" data-panel>
+        <article class="guide-card">
+          <h3><span class="g-ico">1</span>의뢰 전 준비해 주세요</h3>
+          <ul class="guide-list">
+            <li><b>브랜드 · 제품 정보</b> — 성분, 스펙, 용량 · 가격, 판매 채널(스마트스토어 · 쿠팡 · 자사몰 · 와디즈 · 아마존 · 쇼피파이 · 큐텐·쇼피)</li>
+            <li><b>제품 사진 · 로고 원본</b> — 없으면 상업용 소스 · AI 연출컷은 별도 협의</li>
+            <li><b>꼭 들어갈 내용</b> — 핵심 장점 1~3줄, 자주 받는 질문 3개, 필수 고지 문구(식품 · 화장품 표시사항 등)</li>
+            <li><b>참고 상세페이지 · 레퍼런스 1~3개</b></li>
+            <li><b>경쟁사 · 유사 상품 링크</b> (선택)</li>
+            <li><b>타깃 고객과 대표 상황, 원하는 톤</b> (선택)</li>
+            <li><b>와디즈라면</b> — 리워드 구성 · 펀딩 일정 · 메이커 소개 자료</li>
+            <li><b>글로벌 판매라면</b> — 판매 국가 · 언어, 인증 · 리뷰 등 실제로 쓸 수 있는 자료</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="gpanel-refund" aria-labelledby="gtab-refund" data-panel hidden>
+        <article class="guide-card">
+          <h3><span class="g-ico">2</span>수정 · 환불 안내</h3>
+          <ul class="guide-list">
+            <li><b>수정 범위</b> — 확정된 구성 안에서 문구 · 이미지 위치 · 색상 · 표 표현 조정. 컨셉 변경 · 분량 대폭 추가는 재작업으로 추가 비용 협의.</li>
+            <li><b>수정 횟수</b> — STANDARD 1회 / DELUXE 2회 / PREMIUM 3회. 제작 오류 · 오탈자 수정은 횟수 차감 없음. 추가 수정은 1회 +30,000원.</li>
+            <li><b>취소 · 환불</b> — 크몽의 취소 및 환불 규정을 따릅니다. 작업 착수 전 전액 환불, 착수 후에는 진행 단계에 따라 조정됩니다. 크몽 안전결제(에스크로)로 진행합니다.</li>
+            <li><b>일정</b> — STANDARD 3일 / DELUXE 5일 / PREMIUM 7일(자료 확정 후 기준, 시안). 자료가 늦어지면 그만큼 순연됩니다. 빠른 작업(3일 단축)은 +40,000원입니다.</li>
+            <li><b>불포함 범위</b> — 실사 촬영 · 모델 섭외, 스토어 계정 로그인 · 업로드 대행(가이드 제공), 결제 · 회원 기능 개발, 상품 사진 촬영.</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -1448,7 +1780,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 
       <details class="faq-item">
         <summary><span class="faq-q">Q.</span><span>플랫폼마다 상세페이지를 정말 따로 설계해야 하나요?</span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>네. 스마트스토어는 스마트에디터 ONE의 문단 · 표와 상품정보제공고시, 쿠팡은 상품명 · 필수표기정보 · 상세설명 텍스트, 자사몰은 HTML · JSON-LD · alt까지 자유, 와디즈는 스토리 · 리워드 · 리스크 고지 중심의 긴 호흡 구조입니다. 규격과 검색 구조, AI 봇 상태가 달라 한 장을 복사해 올리면 각 플랫폼이 읽는 자리가 비게 됩니다.</p></div>
+        <div class="faq-a"><p>네. 스마트스토어는 스마트에디터 ONE의 문단 · 표와 상품정보제공고시, 쿠팡은 상품명 · 필수표기정보 · 상세설명 텍스트, 자사몰은 HTML · JSON-LD · alt까지 자유, 와디즈는 스토리 · 리워드 · 리스크 고지 중심의 긴 호흡 구조입니다. 해외 판매는 아마존(불릿 5줄 · A+ Content · 백엔드 키워드), 쇼피파이(다국어 · 현지 통화 · JSON-LD), 큐텐 재팬 · 쇼피(모바일 세로형 1초 훅 · 현지화 카피)로 규격이 또 달라집니다. 규격과 검색 구조, AI 봇 상태가 달라 한 장을 복사해 올리면 각 플랫폼이 읽는 자리가 비게 됩니다.</p></div>
       </details>
 
       <details class="faq-item">
@@ -1459,6 +1791,11 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       <details class="faq-item">
         <summary><span class="faq-q">Q.</span><span>STANDARD · DELUXE · PREMIUM은 뭐가 다른가요?</span><span class="chev" aria-hidden="true"></span></summary>
         <div class="faq-a"><p>STANDARD(79,000원)는 스마트스토어 또는 쿠팡 1곳에 5섹션으로 압축한 기본 제작입니다. DELUXE(159,000원 · 주력)는 전환 6단계 풀기획(6~8섹션)에 타사 비교표, 대표 썸네일 1종, 상품명 · 상품정보제공고시 초안까지 더합니다. PREMIUM(259,000원)은 플랫폼 2곳 동시 맞춤에 HTML 텍스트 레이어 + FAQ, 썸네일 2종, 플랫폼별 업로드 가이드까지 포함합니다.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary><span class="faq-q">Q.</span><span>아마존 · 쇼피파이 같은 해외 플랫폼도 맡길 수 있나요?</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>네. 글로벌 3대 플랫폼 — <b>아마존(Amazon US/Global)</b>, <b>쇼피파이(Shopify Global D2C)</b>, <b>큐텐 재팬 · 쇼피(Qoo10 Japan · Shopee)</b> — 를 플랫폼별 맞춤에 추가했습니다. 아마존은 불릿 포인트 5줄 · 백엔드 키워드 · A+ Content · Rufus 대응 스펙/Q&amp;A 구조, 쇼피파이는 다국어 · 현지 통화 · JSON-LD Product/FAQ 스키마, 큐텐 재팬 · 쇼피는 모바일 세로형 1초 훅 · 현지화 카피 · 리뷰/인증 배지 배치로 설계합니다. 의뢰서에서 ‘글로벌(아마존·쇼피파이 등)’을 선택해 주세요.</p></div>
       </details>
 
       <details class="faq-item">
@@ -1488,7 +1825,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
 
       <details class="faq-item">
         <summary><span class="faq-q">Q.</span><span>어떤 결과물을 받게 되나요?</span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>패키지에 따라 다릅니다. STANDARD는 분할 이미지와 기본 텍스트 원고, DELUXE는 전환 6단계 기획 · 타사 비교표 · 대표 썸네일 1종 · 상품명/상품정보제공고시 초안이 추가되고, PREMIUM은 플랫폼 2곳분 상세페이지에 HTML 텍스트 레이어 + FAQ · 썸네일 2종 · 플랫폼별 업로드 가이드까지 포함됩니다. 상세한 비교는 <a href="#pricing" style="color:var(--brand-ink);font-weight:700">3단계 혜택</a> 표에서 확인하실 수 있습니다.</p></div>
+        <div class="faq-a"><p>패키지에 따라 다릅니다. STANDARD는 분할 이미지와 기본 텍스트 원고, DELUXE는 전환 6단계 기획 · 타사 비교표 · 대표 썸네일 1종 · 상품명/상품정보제공고시 초안이 추가되고, PREMIUM은 플랫폼 2곳분 상세페이지에 HTML 텍스트 레이어 + FAQ · 썸네일 2종 · 플랫폼별 업로드 가이드까지 포함됩니다. 상세한 비교는 <a href="#pricing" style="color:var(--brand-ink);font-weight:700">3단계 혜택</a>에서 확인하실 수 있습니다.</p></div>
       </details>
 
       <details class="faq-item">
@@ -1519,7 +1856,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
         <div class="req-grid">
           <div class="req-field">
             <label for="req-name">성함 / 브랜드명 <span class="req-req" aria-hidden="true">*</span></label>
-            <input id="req-name" name="name" type="text" autocomplete="name" placeholder="예: 한혜선 / 루미엔" required>
+            <input id="req-name" name="name" type="text" autocomplete="name" placeholder="예: 한수아팀장 / 한페이지" required>
           </div>
           <div class="req-field">
             <label for="req-contact">연락처 (이메일 또는 휴대폰) <span class="req-req" aria-hidden="true">*</span></label>
@@ -1534,6 +1871,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
             <label class="req-chip"><input type="checkbox" name="platform" value="쿠팡"><span>쿠팡</span></label>
             <label class="req-chip"><input type="checkbox" name="platform" value="자사몰"><span>자사몰</span></label>
             <label class="req-chip"><input type="checkbox" name="platform" value="와디즈"><span>와디즈</span></label>
+            <label class="req-chip"><input type="checkbox" name="platform" value="글로벌(아마존·쇼피파이 등)"><span>글로벌(아마존·쇼피파이 등)</span></label>
           </div>
         </fieldset>
 
@@ -1601,7 +1939,7 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       <a href="#request">의뢰하기</a>
     </nav>
     <p class="footer-note">한페이지(HANPAGE) — B=MAP 행동과학 설득 엔진 × 전환 6단계 × AI 검색(GEO) 텍스트 레이어.</p>
-    <p class="footer-note">스마트스토어 · 쿠팡 · 카페24 · 아임웹 · 고도몰 · 와디즈 등은 각 사의 상표이며, 본 서비스는 각 플랫폼과 제휴 관계를 나타내지 않습니다.</p>
+    <p class="footer-note">스마트스토어 · 쿠팡 · 카페24 · 아임웹 · 고도몰 · 와디즈 · 아마존 · 쇼피파이 · 큐텐 · 쇼피 등은 각 사의 상표이며, 본 서비스는 각 플랫폼과 제휴 관계를 나타내지 않습니다.</p>
     <p class="footer-note">© 2026 한페이지 (HANPAGE). 노출(인용) · 순위 · 매출을 보장하지 않으며, 실제 자료에 근거해서만 작성합니다.</p>
   </div>
 </footer>
@@ -1620,6 +1958,44 @@ details[open] > summary .chev{transform:rotate(-135deg);margin-bottom:-2px}
       var key = el.getAttribute("data-price");
       if (PRICING[key]) el.textContent = PRICING[key];
     });
+  })();
+
+  /* ===== 탭 전환 (공통 · 중첩 탭 지원) ===== */
+  (function () {
+    function initTabs(root) {
+      var bar = root.querySelector(":scope > .tabbar, :scope > .pillbar");
+      if (!bar) return;
+      var tabs = Array.prototype.slice.call(bar.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+
+      function activate(idx, moveFocus) {
+        tabs.forEach(function (t, i) {
+          var on = i === idx;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          if (panels[i]) panels[i].hidden = !on;
+        });
+        if (moveFocus && tabs[idx]) tabs[idx].focus();
+      }
+
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () { activate(i, false); });
+        t.addEventListener("keydown", function (e) {
+          var next = -1;
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % tabs.length;
+          else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = tabs.length - 1;
+          if (next >= 0) { e.preventDefault(); activate(next, true); }
+        });
+      });
+
+      var initial = 0;
+      tabs.forEach(function (t, i) { if (t.getAttribute("aria-selected") === "true") initial = i; });
+      activate(initial, false);
+    }
+    document.querySelectorAll("[data-tabs]").forEach(initTabs);
   })();
 
   /* ===== 의뢰서 폼: ① mailto 전송 ② 요약 텍스트 생성 · 복사 ===== */
