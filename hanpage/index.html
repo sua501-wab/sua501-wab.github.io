@@ -16,7 +16,7 @@
 
 <!--
   ============================================================================
-  지오 (GEO) · 브랜드 홈페이지 (v8 · 2026-12-27 지오(GEO) 리브랜드 · Signal G SVG 로고 / v7 8종 첫 화면 8색 레이아웃 차별화)
+  지오 (GEO) · 브랜드 홈페이지 (v9 · 2026-12-27 SEO·AEO·GEO 3단 검색 최적화 · 무료 광고비 누수 진단(CSV) 추가 / v8 지오(GEO) 리브랜드 · Signal G SVG 로고 / v7 8종 첫 화면 8색 레이아웃 차별화)
   ----------------------------------------------------------------------------
   · 단일 정적 HTML 파일. 외부 JS 라이브러리 없음 (Pretendard 웹폰트 CDN만 사용).
   · v7 개편(2026-12-26): 8종 첫 화면(Hero)을 단일 골격 복제에서 '카테고리별 서로 다른 8가지
@@ -242,6 +242,27 @@ section[id],div[id]{scroll-margin-top:64px}
 .bmap-card h4{margin:0 0 4px;font-size:.95rem;letter-spacing:-.02em}
 .bmap-card p{margin:0;font-size:.83rem;line-height:1.62;color:var(--ink-2)}
 .bmap-note{margin:12px 0 0;font-size:.78rem;color:var(--muted);line-height:1.6}
+
+/* ===== SEO · AEO · GEO 3단 검색 최적화 ===== */
+.sx-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0 0 14px;font-size:.8rem;font-weight:800;letter-spacing:-.01em}
+.sx-flow b{padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink)}
+.sx-flow i{font-style:normal;color:var(--muted);font-weight:700}
+.sx-grid{list-style:none;display:grid;gap:10px;margin:0 0 16px;padding:0}
+@media (min-width:700px){.sx-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+.sx-card{padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.sx-k{display:inline-block;margin-bottom:8px;padding:2px 8px;border-radius:6px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+.sx-card h4{margin:0 0 4px;font-size:.95rem;letter-spacing:-.02em}
+.sx-card p{margin:0;font-size:.83rem;line-height:1.62;color:var(--ink-2)}
+
+/* ===== 무료 광고 누수 진단 카드 ===== */
+.audit-card{display:grid;gap:10px;margin-top:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(180deg,#fbfcff,#f4f6fb);border:1px solid var(--line);border-left:3px solid var(--brand)}
+.audit-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.audit-top h3{margin:0;font-size:1rem;letter-spacing:-.02em}
+.audit-tag{padding:3px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:.68rem;font-weight:800;white-space:nowrap}
+.audit-card p{margin:0;font-size:.85rem;line-height:1.66;color:var(--ink-2)}
+.audit-card p b{color:var(--ink)}
+.audit-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.audit-list li{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.74rem;font-weight:700;color:var(--ink-2)}
 
 .six-grid{list-style:none;display:grid;gap:10px;margin:0;padding:0}
 @media (min-width:600px){.six-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
@@ -590,12 +611,12 @@ section[id],div[id]{scroll-margin-top:64px}
     <ul class="hero-badges">
       <li class="hbadge">B=MAP 행동과학 설득 엔진</li>
       <li class="hbadge">전환 6단계 아키텍처</li>
-      <li class="hbadge">AI 검색(GEO) 텍스트 레이어</li>
+      <li class="hbadge">SEO · AEO · GEO 검색 최적화</li>
     </ul>
     <p class="eyebrow eyebrow-light">지오 · GEO — 플랫폼별 맞춤 상세페이지 스튜디오</p>
     <h1 class="hero-title">플랫폼마다 상세페이지는<br><span class="grad">따로 설계</span>해야 합니다.</h1>
     <p class="hero-lead">스마트스토어 · 쿠팡 · 자사몰 · 와디즈 —<br>아마존 · 쇼피파이 · 큐텐·쇼피까지, 판매처 규격과 검색 구조에 맞게 각각 맞춤 설계합니다.</p>
-    <p class="hero-sub">지오(GEO)는 <b>B=MAP 행동과학 설득 엔진</b>으로 설계합니다. 산업군별 동기(M)를 자극하고, 플랫폼별 능력(A)을 보완하고, 결정적 신호(P)를 배치해 소비자 저항은 낮추고 구매 전환을 높입니다. 여기에 전환 6단계 아키텍처와 AI 검색(GEO) 텍스트 레이어를 더합니다.</p>
+    <p class="hero-sub">지오(GEO)는 <b>B=MAP 행동과학 설득 엔진</b>으로 설계합니다. 산업군별 동기(M)를 자극하고, 플랫폼별 능력(A)을 보완하고, 결정적 신호(P)를 배치해 소비자 저항은 낮추고 구매 전환을 높입니다. 여기에 전환 6단계 아키텍처와 SEO · AEO · GEO를 한 번에 잡는 검색 최적화를 더합니다.</p>
 
     <div class="hero-cta">
       <a class="btn btn-primary btn-lg" href="#request">무료 3줄 진단 신청</a>
@@ -660,14 +681,14 @@ section[id],div[id]{scroll-margin-top:64px}
     <div class="section-head">
       <p class="eyebrow">설계 방식 · B=MAP 행동과학 설득 엔진</p>
       <h2 class="section-title">감이 아니라,<br>행동과학으로 설계합니다.</h2>
-      <p class="section-lead">지오(GEO)는 구매 행동이 일어나는 구조를 설계합니다. 아래 탭을 눌러 ① B=MAP 행동과학 설득 엔진 ② 전환 6단계 아키텍처 ③ AI 검색(GEO) 텍스트 레이어를 하나씩 확인해 보세요.</p>
+      <p class="section-lead">지오(GEO)는 구매 행동이 일어나는 구조를 설계합니다. 아래 탭을 눌러 ① B=MAP 행동과학 설득 엔진 ② 전환 6단계 아키텍처 ③ 검색 최적화(SEO · AEO · GEO)를 하나씩 확인해 보세요.</p>
     </div>
 
     <div class="tabs" data-tabs>
       <div class="tabbar" role="tablist" aria-label="설계 방식 보기">
         <button type="button" class="tab" role="tab" id="mtab-bmap" aria-controls="mpanel-bmap" aria-selected="true">B=MAP 엔진</button>
         <button type="button" class="tab" role="tab" id="mtab-six" aria-controls="mpanel-six" aria-selected="false" tabindex="-1">전환 6단계</button>
-        <button type="button" class="tab" role="tab" id="mtab-geo" aria-controls="mpanel-geo" aria-selected="false" tabindex="-1">AI 검색(GEO)</button>
+        <button type="button" class="tab" role="tab" id="mtab-geo" aria-controls="mpanel-geo" aria-selected="false" tabindex="-1">SEO·AEO·GEO</button>
       </div>
 
       <div class="tabpanel" role="tabpanel" id="mpanel-bmap" aria-labelledby="mtab-bmap" data-panel>
@@ -710,8 +731,26 @@ section[id],div[id]{scroll-margin-top:64px}
       </div>
 
       <div class="tabpanel" role="tabpanel" id="mpanel-geo" aria-labelledby="mtab-geo" data-panel hidden>
-        <h3 class="panel-title">AI 검색(GEO) 대응 — AI가 읽는 텍스트 레이어</h3>
-        <p class="panel-lead">통이미지만 올리지 않습니다. 기존 사진 · 이미지 자산은 살리고, 플랫폼별 규격에 맞춰 HTML 텍스트 · 스펙 표 · FAQ · JSON-LD를 함께 설계합니다.</p>
+        <h3 class="panel-title">검색 최적화 — 검색 노출부터 AI 추천 인용까지</h3>
+        <p class="panel-lead"><b>검색 노출(SEO) + 질문 답변(AEO) + AI 추천 인용(GEO)을 한 번에 잡는 상세페이지.</b> 통이미지만 올리지 않고, 기존 사진 · 이미지 자산은 살리면서 플랫폼별 규격에 맞춰 HTML 텍스트 · 스펙 표 · FAQ · JSON-LD를 함께 설계합니다.</p>
+        <p class="sx-flow" aria-label="검색 노출에서 AI 추천 인용까지"><b>SEO 검색 노출</b><i aria-hidden="true">→</i><b>AEO 질문 답변</b><i aria-hidden="true">→</i><b>GEO AI 추천 인용</b></p>
+        <ul class="sx-grid">
+          <li class="sx-card">
+            <span class="sx-k">SEO</span>
+            <h4>검색 노출</h4>
+            <p>네이버 · 구글 검색 상위 링크에 노출되도록 키워드 · 제목 · 상품명을 다듬습니다.</p>
+          </li>
+          <li class="sx-card">
+            <span class="sx-k">AEO</span>
+            <h4>질문 답변</h4>
+            <p>네이버 AI 브리핑 · 구글 AI 개요의 요약 답변에 뽑히도록 Q&amp;A · 표 · 두괄식으로 씁니다.</p>
+          </li>
+          <li class="sx-card">
+            <span class="sx-k">GEO</span>
+            <h4>AI 추천 인용</h4>
+            <p>챗GPT · 퍼플렉시티가 “조건에 맞다”고 추천 · 인용하도록 수치 · 비교표 · 구조화 데이터를 넣습니다.</p>
+          </li>
+        </ul>
         <ol class="layer-rows">
           <li>
             <span class="ly-n">L1</span>
@@ -1977,6 +2016,21 @@ section[id],div[id]{scroll-margin-top:64px}
           <li><span><b>썸네일 2종 추가</b><small>+1일</small></span><span class="addon-price">+30,000원</span></li>
           <li><span><b>원본 HTML · 편집 가능 파일</b><small>+1일</small></span><span class="addon-price">+50,000원</span></li>
         </ul>
+
+        <article class="audit-card">
+          <div class="audit-top">
+            <span class="audit-tag">무료 부가 진단 · 0원</span>
+            <h3>광고비 새는 곳 진단 (CSV 기반)</h3>
+          </div>
+          <p><b>광고 계정 연동 없이</b> 광고 보고서 CSV만으로 새는 광고비 5가지를 함께 점검해 드립니다. 상세페이지를 의뢰하시면 무료로 곁들여 확인합니다.</p>
+          <ul class="audit-list">
+            <li>전환 추적 누락</li>
+            <li>구매 의도 없는 검색어</li>
+            <li>제외 키워드 누락</li>
+            <li>예산 배분 오류</li>
+            <li>키워드 중복 · 입찰</li>
+          </ul>
+        </article>
       </div>
     </div>
 
@@ -2000,7 +2054,7 @@ section[id],div[id]{scroll-margin-top:64px}
       <article class="step">
         <span class="step-num">01</span>
         <h3>상담 · 무료 3줄 진단</h3>
-        <p>상품 링크나 제품 설명을 보내주시면, 전환을 막는 포인트 3가지를 정리해 드립니다. 무료입니다.</p>
+        <p>상품 링크나 제품 설명을 보내주시면, 전환을 막는 포인트 3가지를 정리해 드립니다. 광고를 운영 중이면 CSV 보고서로 새는 광고비 5가지도 함께 짚어 드립니다. 무료입니다.</p>
         <span class="eta">1~2일</span>
       </article>
       <article class="step">
@@ -2107,6 +2161,11 @@ section[id],div[id]{scroll-margin-top:64px}
       </details>
 
       <details class="faq-item">
+        <summary><span class="faq-q">Q.</span><span>‘광고비 새는 곳 진단’은 어떻게 받나요?</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>광고 계정 연동 없이 구글 · 메타 · 네이버 광고 보고서 CSV만 받아, 전환 추적 누락 · 불필요 검색어 등 새는 광고비 5가지를 정리해 드립니다. 상세페이지 의뢰 시 무료이며, 의뢰서에서 <b>광고비 새는 곳 진단</b>을 선택해 주세요. 광고 계정을 직접 수정하지는 않습니다.</p></div>
+      </details>
+
+      <details class="faq-item">
         <summary><span class="faq-q">Q.</span><span>STANDARD · DELUXE · PREMIUM은 뭐가 다른가요?</span><span class="chev" aria-hidden="true"></span></summary>
         <div class="faq-a"><p>STANDARD(79,000원)는 스마트스토어 또는 쿠팡 1곳에 5섹션으로 압축한 기본 제작입니다. DELUXE(159,000원 · 주력)는 전환 6단계 풀기획(6~8섹션)에 타사 비교표, 대표 썸네일 1종, 상품명 · 상품정보제공고시 초안까지 더합니다. PREMIUM(259,000원)은 플랫폼 2곳 동시 맞춤에 HTML 텍스트 레이어 + FAQ, 썸네일 2종, 플랫폼별 업로드 가이드까지 포함합니다.</p></div>
       </details>
@@ -2193,11 +2252,19 @@ section[id],div[id]{scroll-margin-top:64px}
           </div>
         </fieldset>
 
+        <fieldset class="req-field req-fieldset">
+          <legend>함께 받을 무료 진단 <span class="req-hint">(선택 · 광고 계정 연동 없음)</span></legend>
+          <div class="req-chips">
+            <label class="req-chip"><input type="checkbox" name="audit" value="광고비 새는 곳 진단 (CSV 보고서 기반)"><span>광고비 새는 곳 진단 (CSV 보고서 기반)</span></label>
+          </div>
+        </fieldset>
+
         <div class="req-grid">
           <div class="req-field">
             <label for="req-package">희망 패키지</label>
             <select id="req-package" name="package">
               <option value="무료 3줄 진단">무료 3줄 진단 (아직 패키지 미정)</option>
+              <option value="광고비 새는 곳 진단 (CSV 기반 · 무료)">광고비 새는 곳 진단만 (CSV 기반 · 무료)</option>
               <option value="STANDARD (79,000원)">STANDARD · 79,000원</option>
               <option value="DELUXE (159,000원)">DELUXE · 159,000원 (주력)</option>
               <option value="PREMIUM (259,000원)">PREMIUM · 259,000원</option>
@@ -2339,10 +2406,13 @@ section[id],div[id]{scroll-margin-top:64px}
     function collect() {
       var platforms = [];
       form.querySelectorAll('input[name="platform"]:checked').forEach(function (c) { platforms.push(c.value); });
+      var audits = [];
+      form.querySelectorAll('input[name="audit"]:checked').forEach(function (c) { audits.push(c.value); });
       return {
         name: nameEl.value.trim(),
         contact: contactEl.value.trim(),
         platforms: platforms,
+        audits: audits,
         pkg: pkgEl.value,
         link: linkEl.value.trim(),
         desc: descEl.value.trim(),
@@ -2363,6 +2433,7 @@ section[id],div[id]{scroll-margin-top:64px}
       lines.push("· 연락처: " + d.contact);
       lines.push("· 판매 플랫폼: " + (d.platforms.length ? d.platforms.join(", ") : "미정"));
       lines.push("· 희망 패키지: " + (d.pkg || "무료 3줄 진단"));
+      if (d.audits.length) lines.push("· 무료 진단: " + d.audits.join(", "));
       if (d.link) lines.push("· 제품 링크: " + d.link);
       if (d.desc) lines.push("· 제품 설명: " + oneLine(d.desc));
       if (d.memo) lines.push("· 요청사항: " + oneLine(d.memo));
