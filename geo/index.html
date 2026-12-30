@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지오 (GEO) | 플랫폼별 맞춤 상세페이지 설계 스튜디오</title>
-<meta name="description" content="지오(GEO) — B=MAP 행동과학 설득 엔진으로 스마트스토어·쿠팡·자사몰·와디즈, 그리고 아마존·쇼피파이·큐텐·쇼피 규격에 맞춰 상세페이지를 설계합니다. STANDARD 79,000원 · DELUXE 159,000원 · PREMIUM 259,000원. 무료 3줄 진단 · 의뢰서 접수.">
+<meta name="description" content="지오(GEO) — B=MAP 행동과학 설득 엔진으로 스마트스토어·쿠팡·자사몰·와디즈, 그리고 아마존·쇼피파이·큐텐·쇼피 규격에 맞춰 상세페이지를 설계합니다. STANDARD 79,000원 · DELUXE 159,000원 · PREMIUM 259,000원. 무료 진단하기(GEO 정밀 진단) · 의뢰서 접수.">
 <meta property="og:title" content="지오 (GEO) | 플랫폼마다 상세페이지는 따로 설계해야 합니다">
 <meta property="og:description" content="B=MAP 행동과학 설득 엔진 × 전환 6단계 × AI 검색(GEO) 텍스트 레이어. 국내 4대 플랫폼과 글로벌 3대 플랫폼(아마존 · 쇼피파이 · 큐텐·쇼피) 규격에 맞춰 상세페이지를 설계합니다.">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 
 <!--
   ============================================================================
-  지오 (GEO) · 브랜드 홈페이지 (v9 · 2026-12-27 SEO·AEO·GEO 3단 검색 최적화 · 무료 광고비 누수 진단(CSV) 추가 / v8 지오(GEO) 리브랜드 · Signal G SVG 로고 / v7 8종 첫 화면 8색 레이아웃 차별화)
+  지오 (GEO) · 브랜드 홈페이지 (v10 · 2026-12-31 무료 진단하기 개편 — 이미지 업로드 · 개선/강점 번호 핀 · 5축 100점 · 개선 포인트 바로 수정하기(Before/After · JPG 저장 · 의뢰서 자동 채우기) / v9 SEO·AEO·GEO 3단 검색 최적화 · 무료 광고비 누수 진단(CSV) / v8 지오(GEO) 리브랜드 · Signal G SVG 로고)
   ----------------------------------------------------------------------------
   · 단일 정적 HTML 파일. 외부 JS 라이브러리 없음 (Pretendard 웹폰트 CDN만 사용).
   · v7 개편(2026-12-26): 8종 첫 화면(Hero)을 단일 골격 복제에서 '카테고리별 서로 다른 8가지
@@ -567,6 +567,188 @@ section[id],div[id]{scroll-margin-top:64px}
 .footer-links a:hover{text-decoration:underline}
 .footer-note{color:#7e8cab;margin:0}
 
+/* ===== 무료 진단하기 (개선·강점 포인트 5축 100점 → 개선 포인트 수정) ===== */
+.diag-steps{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.diag-steps li{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-size:.76rem;font-weight:800;letter-spacing:-.01em}
+.diag-steps li span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--brand);color:#fff;font-size:.66rem;font-weight:800}
+.diag-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;min-width:0}
+@media (min-width:720px){.diag-card{padding:20px 22px}}
+.dg-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1.02rem;letter-spacing:-.02em;line-height:1.35}
+.dg-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:800;flex:none}
+.dg-desc{margin:0 0 12px;font-size:.84rem;color:var(--ink-2);line-height:1.65}
+.dg-desc b{color:var(--ink)}
+.dg-hint{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.dg-note{margin:8px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6}
+.dg-note b{color:var(--ink-2)}
+.dg-sub{display:flex;align-items:center;gap:6px;margin:16px 0 8px;font-size:.88rem;letter-spacing:-.015em;line-height:1.4}
+.dg-sub:first-child{margin-top:0}
+.dg-sub span{font-size:.72rem;font-weight:800;color:var(--muted)}
+.dg-sub .dg-hint-inline{padding:2px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:.64rem}
+.dg-upload{display:grid;gap:10px}
+@media (min-width:640px){.dg-upload{grid-template-columns:1fr 1fr}}
+.dg-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:20px 14px;border-radius:16px;border:1.5px dashed var(--line-2);background:#f8f9fc;text-align:center;font-size:.78rem;color:var(--ink-2);cursor:pointer;line-height:1.55;transition:border-color .15s,background .15s}
+.dg-drop:hover,.dg-drop.is-drag{border-color:var(--brand);background:var(--brand-soft)}
+.dg-drop b{font-size:.9rem;color:var(--ink);letter-spacing:-.01em}
+.dg-drop .dg-ico{font-size:1.4rem;line-height:1.2}
+.dg-drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.dg-sample{border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fbfcff,#f2f5ff);padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.dg-sample p{margin:0;font-size:.79rem;line-height:1.6;color:var(--ink-2)}
+.dg-sample p b{color:var(--ink)}
+.dg-sample .btn{white-space:normal}
+.dg-fileinfo{margin:0;font-size:.72rem;color:var(--ok);font-weight:700;line-height:1.5}
+.dg-guide{margin-top:12px;border-radius:14px;border:1px solid var(--line);background:#fbfcfe;padding:0 14px}
+.dg-guide summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:12px 0;cursor:pointer;list-style:none;font-size:.83rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.dg-guide summary::-webkit-details-marker{display:none}
+.dg-guide summary::after{content:"▾";margin-left:auto;color:var(--muted);font-size:.8rem;transition:transform .2s}
+.dg-guide[open] summary::after{transform:rotate(180deg)}
+.dg-tag{padding:2px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:.64rem;font-weight:800}
+.dg-guide ul{list-style:none;display:grid;gap:7px;margin:0;padding:0 0 14px}
+.dg-guide li{position:relative;padding-left:13px;font-size:.79rem;line-height:1.62;color:var(--ink-2)}
+.dg-guide li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.dg-guide li b{color:var(--ink)}
+.dg-guide a{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* 작업 레이아웃 */
+.dg-layout{display:grid;gap:0 16px;align-items:start}
+@media (min-width:860px){.dg-layout{grid-template-columns:minmax(0,350px) minmax(0,1fr)}.dg-left{position:sticky;top:68px}}
+.dg-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.dg-tool{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font-size:.76rem;font-weight:700;line-height:1.2;transition:border-color .15s,background .15s,color .15s}
+.dg-tool:hover{border-color:var(--brand);color:var(--brand-ink)}
+.dg-tool.is-on{border-color:var(--brand);background:var(--brand);color:#fff}
+.dg-tool[data-pen="red"].is-on{background:#d92d20;border-color:#d92d20}
+.dg-tool[data-pen="blue"].is-on{background:#1d4ed8;border-color:#1d4ed8}
+.dg-stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#eef1f6;user-select:none;-webkit-user-select:none;line-height:0}
+.dg-stage.is-add{cursor:crosshair}
+.dg-stage canvas{display:block;width:100%;height:auto}
+.dg-pins{position:absolute;inset:0}
+.dg-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;font-size:.7rem;font-weight:900;color:#fff;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .12s ease,box-shadow .12s ease;letter-spacing:0}
+.dg-pin.red{background:#e02424}
+.dg-pin.blue{background:#2563eb}
+.dg-pin:hover,.dg-pin.is-sel{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 4px rgba(59,91,255,.4),0 4px 12px rgba(0,0,0,.4);z-index:2}
+.dg-pin.is-off{opacity:.45;text-decoration:line-through}
+.dg-pin.small{position:static;transform:none;width:26px;height:26px;flex:none;box-shadow:none;font-size:.66rem}
+.dg-editor{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid #cfd8ff;background:#f6f8ff}
+.dg-ed-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dg-ed-head b{font-size:.84rem;letter-spacing:-.01em}
+.dg-ed-head .btn{margin-left:auto}
+.dg-ed-field{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.dg-ed-field label{font-size:.72rem;font-weight:800;color:var(--ink-2)}
+.dg-ed-field input,.dg-ed-field select,.dg-ed-field textarea{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line-2);background:#fff;font:inherit;font-size:.82rem;color:var(--ink);line-height:1.5}
+.dg-ed-field textarea{min-height:56px;resize:vertical}
+.dg-ed-field input:focus,.dg-ed-field select:focus,.dg-ed-field textarea:focus{outline:3px solid #b9c5ff;outline-offset:1px;border-color:var(--brand)}
+
+/* 점수 카드 */
+.dg-score-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dg-total{display:flex;align-items:baseline;gap:2px;flex:none}
+.dg-total b{font-size:3rem;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.dg-total span{font-size:.82rem;font-weight:700;color:var(--muted)}
+.dg-score-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.dg-score-meta p{margin:0;font-size:.72rem;color:var(--muted);line-height:1.5}
+.dg-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#eef1f6;color:var(--ink-2);font-size:.72rem;font-weight:800;white-space:nowrap}
+.dg-badge.ok{background:var(--ok-soft);color:var(--ok)}
+.dg-badge.warn{background:var(--warn-soft);color:var(--warn)}
+.dg-axes{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.dg-axis-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dg-axis-name{font-size:.82rem;font-weight:800;letter-spacing:-.01em}
+.dg-axis-num{font-size:.78rem;font-weight:800;color:var(--brand-ink);white-space:nowrap}
+.dg-axis-bar{height:7px;margin:4px 0 3px;border-radius:999px;background:#e9edf5;overflow:hidden}
+.dg-axis-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#4f6bff,#8a5bff);transition:width .35s ease}
+.dg-axis-tip{margin:0;font-size:.7rem;color:var(--muted);line-height:1.5}
+.dg-selfbtns{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.dg-selfbtn{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font-size:.72rem;font-weight:700;line-height:1.2}
+.dg-selfbtn:hover{border-color:var(--brand);color:var(--brand-ink)}
+.dg-selfbtn.is-on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink);box-shadow:inset 0 0 0 1px var(--brand)}
+
+/* 핀 목록 */
+.dg-pinlist{list-style:none;display:grid;gap:7px;margin:0;padding:0}
+.dg-pinitem{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fbfcfe;cursor:pointer;transition:border-color .15s,background .15s}
+.dg-pinitem:hover{border-color:var(--line-2);background:#f4f6fb}
+.dg-pinitem.is-sel{border-color:var(--brand);background:var(--brand-soft)}
+.dg-pinitem b{display:block;font-size:.82rem;line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
+.dg-pinitem p{margin:2px 0 0;font-size:.74rem;line-height:1.55;color:var(--ink-2)}
+.dg-pinitem .dg-pin-after{margin-top:4px;font-size:.73rem;font-weight:700;line-height:1.5;color:var(--ok)}
+.dg-pinitem .dg-pin-after::before{content:"After → ";font-weight:800}
+.dg-pinmini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.64rem;font-weight:900;flex:none;line-height:1}
+.dg-pinmini.red{background:#e02424}
+.dg-pinmini.blue{background:#2563eb}
+.dg-empty{margin:0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2);font-size:.76rem;color:var(--muted);line-height:1.55}
+
+/* 가장 먼저 고칠 3가지 · 고객 질문 */
+.dg-first3{margin:0;padding:0;list-style:none;counter-reset:dg3;display:grid;gap:7px}
+.dg-first3 li{counter-increment:dg3;position:relative;padding:10px 12px 10px 38px;border-radius:12px;background:var(--bad-soft);border:1px solid #f6c9c4}
+.dg-first3 li::before{content:counter(dg3);position:absolute;left:10px;top:10px;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#d92d20;color:#fff;font-size:.68rem;font-weight:800}
+.dg-first3 b{display:block;font-size:.82rem;letter-spacing:-.01em;line-height:1.45;color:#7a1a12}
+.dg-first3 p{margin:2px 0 0;font-size:.75rem;line-height:1.55;color:#7a1a12}
+.dg-qs{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.dg-qs li{position:relative;padding:8px 12px 8px 28px;border-radius:10px;background:#f8f9fc;border:1px solid var(--line);font-size:.79rem;line-height:1.55;color:var(--ink-2)}
+.dg-qs li::before{content:"?";position:absolute;left:10px;top:8px;font-weight:900;color:var(--brand)}
+
+/* 스캐너 */
+.dg-textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line-2);background:#fbfcfe;font:inherit;font-size:.82rem;line-height:1.6;color:var(--ink);min-height:86px;resize:vertical}
+.dg-textarea:focus{outline:3px solid #b9c5ff;outline-offset:1px;border-color:var(--brand);background:#fff}
+.dg-scan-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dg-scan{display:grid;gap:7px;margin-top:10px}
+.dg-scan-row{padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:#f8f9fc}
+.dg-scan-row.hit{border-color:#f6c9c4;background:var(--bad-soft)}
+.dg-scan-row.ok{border-color:#b9e6cd;background:var(--ok-soft)}
+.dg-scan-row.info{border-color:#f1d48f;background:var(--warn-soft)}
+.dg-scan-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dg-scan-k{font-size:.76rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.dg-scan-v{margin-left:auto;font-size:.72rem;font-weight:800;white-space:nowrap}
+.dg-scan-row.hit .dg-scan-v{color:var(--bad)}
+.dg-scan-row.ok .dg-scan-v{color:var(--ok)}
+.dg-scan-tokens{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dg-scan-tokens span{padding:2px 7px;border-radius:6px;background:#fff;border:1px solid #f0b6b0;color:#9b1c13;font-size:.72rem;font-weight:700;line-height:1.4}
+.dg-scan-row p{margin:5px 0 0;font-size:.71rem;line-height:1.55;color:var(--ink-2)}
+
+/* 수정하기 CTA */
+.dg-cta{margin-top:14px}
+.dg-fixbtn{font-size:1rem;padding:16px 20px;white-space:normal;text-align:center;box-shadow:0 10px 26px rgba(59,91,255,.32)}
+.dg-fixbtn[disabled]{opacity:.5;cursor:not-allowed}
+.dg-cta .dg-note{margin-top:8px}
+.dg-msg{margin:10px 0 0;font-size:.78rem;font-weight:700;line-height:1.5;color:var(--ok);min-height:1em}
+
+/* After 패널 */
+.dg-after-card{border:2px solid var(--brand);box-shadow:0 16px 40px rgba(59,91,255,.12)}
+.dg-after-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.dg-delta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+.dg-delta b{font-size:1.9rem;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--muted)}
+.dg-delta b.to{color:var(--brand-ink)}
+.dg-delta .unit{font-size:.8rem;font-weight:700;color:var(--muted)}
+.dg-delta .dg-badge{margin-left:4px;align-self:center}
+.dg-after-acts{display:flex;flex-wrap:wrap;gap:8px}
+.ba-stage{position:relative;width:100%;max-width:420px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#eef1f6;line-height:0;--ba:50%}
+.ba-stage canvas{display:block;width:100%;height:auto}
+.ba-stage .ba-after{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--ba,50%))}
+.ba-divider{position:absolute;top:0;bottom:0;left:var(--ba,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.25),0 0 10px rgba(0,0,0,.3);pointer-events:none;z-index:2}
+.ba-divider::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand-ink);font-size:.9rem;font-weight:800;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ba-tag{position:absolute;top:10px;padding:4px 9px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.03em;line-height:1.2;z-index:3;pointer-events:none}
+.ba-tag.before{left:10px;background:rgba(15,23,42,.78);color:#fff}
+.ba-tag.after{right:10px;background:var(--brand);color:#fff}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;-webkit-appearance:none;appearance:none;background:transparent;touch-action:pan-y}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;cursor:ew-resize}
+.ba-range::-moz-range-thumb{width:44px;height:100%;border:0;cursor:ew-resize}
+.ba-range:focus-visible ~ .ba-divider{outline:3px solid #8ea2ff}
+.dg-ba-legend{margin:6px 0 0;text-align:center;font-size:.7rem;color:var(--muted)}
+.dg-fixlist{list-style:none;display:grid;gap:8px;margin:0;padding:0}
+.dg-fixitem{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#fbfcfe}
+.dg-fixitem.is-off{background:#f4f5f8;border-style:dashed}
+.dg-fixitem.is-off .dg-fix-before{text-decoration:line-through;opacity:.7}
+.dg-fix-name{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.45}
+.dg-fix-name i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e02424;color:#fff;font-size:.62rem;font-weight:800;flex:none}
+.dg-fix-before{margin:4px 0 0;font-size:.74rem;line-height:1.5;color:var(--muted);text-decoration:none}
+.dg-fix-after{margin:2px 0 0;font-size:.75rem;font-weight:700;line-height:1.5;color:var(--ok)}
+.dg-fixitem .btn{white-space:nowrap}
+.dg-report-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dg-report-acts .btn{flex:1 1 220px;white-space:normal;text-align:center}
+.dg-footnote{margin:18px 0 0;font-size:.72rem;color:var(--muted);line-height:1.65}
+.dg-footnote a{color:var(--brand-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:520px){
+  .dg-total b{font-size:2.5rem}
+  .dg-fixitem{grid-template-columns:1fr}
+  .dg-fixitem .btn{justify-self:start}
+}
+
 /* 작은 화면 보정 */
 @media (max-width:400px){
   .section-title{font-size:1.42rem}
@@ -590,15 +772,17 @@ section[id],div[id]{scroll-margin-top:64px}
       <a href="#platforms">플랫폼별 맞춤</a>
       <a href="#portfolio">포트폴리오</a>
       <a href="#pricing">3단계 혜택</a>
+      <a href="#diagnosis">무료 진단</a>
       <a href="#request">의뢰하기</a>
     </nav>
-    <a class="btn btn-sm btn-primary topbar-cta" href="#request">의뢰하기</a>
+    <a class="btn btn-sm btn-primary topbar-cta" href="#diagnosis">무료 진단하기</a>
   </div>
   <nav class="nav-mobile" aria-label="주요 메뉴 (모바일)">
     <a href="#method">설계 방식</a>
     <a href="#platforms">플랫폼별 맞춤</a>
     <a href="#portfolio">포트폴리오</a>
     <a href="#pricing">3단계 혜택</a>
+    <a href="#diagnosis">무료 진단하기</a>
     <a href="#request">의뢰하기</a>
   </nav>
 </header>
@@ -619,7 +803,7 @@ section[id],div[id]{scroll-margin-top:64px}
     <p class="hero-sub">지오(GEO)는 <b>B=MAP 행동과학 설득 엔진</b>으로 설계합니다. 산업군별 동기(M)를 자극하고, 플랫폼별 능력(A)을 보완하고, 결정적 신호(P)를 배치해 소비자 저항은 낮추고 구매 전환을 높입니다. 여기에 전환 6단계 아키텍처와 SEO · AEO · GEO를 한 번에 잡는 검색 최적화를 더합니다.</p>
 
     <div class="hero-cta">
-      <a class="btn btn-primary btn-lg" href="#request">무료 3줄 진단 신청</a>
+      <a class="btn btn-primary btn-lg" href="#diagnosis">무료 진단하기</a>
       <a class="btn btn-ghost btn-lg" href="#platforms">플랫폼별 설계 보기</a>
     </div>
 
@@ -1818,7 +2002,7 @@ section[id],div[id]{scroll-margin-top:64px}
     <div class="section-head">
       <p class="eyebrow">3단계 혜택 · STANDARD / DELUXE / PREMIUM</p>
       <h2 class="section-title">작업 범위에 맞게,<br>3단계로 나눴습니다.</h2>
-      <p class="section-lead">필요한 만큼만 단계별로 담았습니다. 가격 · 작업 기간 · 수정 횟수 · 시안 수를 모두 미리 밝혀 둡니다. 정확한 견적은 무료 3줄 진단 후 확정합니다.</p>
+      <p class="section-lead">필요한 만큼만 단계별로 담았습니다. 가격 · 작업 기간 · 수정 횟수 · 시안 수를 모두 미리 밝혀 둡니다. 정확한 견적은 무료 진단하기 후 확정합니다.</p>
     </div>
 
     <div class="tabs" data-tabs>
@@ -2035,7 +2219,7 @@ section[id],div[id]{scroll-margin-top:64px}
     </div>
 
     <div class="price-foot">
-      <p>※ 표시된 금액 · 기간 · 횟수는 <b>제안 A(진입가)</b> 기준이며, 플랫폼 조합 · 페이지 수 · 이미지 제작량에 따라 조정됩니다. 정확한 견적은 무료 3줄 진단 후 확정합니다.</p>
+      <p>※ 표시된 금액 · 기간 · 횟수는 <b>제안 A(진입가)</b> 기준이며, 플랫폼 조합 · 페이지 수 · 이미지 제작량에 따라 조정됩니다. 정확한 견적은 무료 진단하기 후 확정합니다.</p>
       <p>※ <b>노출 · 순위 · 매출을 보장하지 않습니다.</b> 없는 후기 · 수치 · 실적을 만들어 넣지 않으며, 실제 자료에 근거해서만 씁니다.</p>
     </div>
   </div>
@@ -2047,14 +2231,14 @@ section[id],div[id]{scroll-margin-top:64px}
     <div class="section-head">
       <p class="eyebrow">진행 절차 · 5단계</p>
       <h2 class="section-title">상담부터 최종 납품까지,<br>5단계로 진행합니다.</h2>
-      <p class="section-lead">무료 3줄 진단으로 시작해, 기획 시안을 먼저 확인받은 뒤 제작합니다. 패키지마다 작업 기간과 수정 횟수를 미리 정해 두고 진행합니다.</p>
+      <p class="section-lead">무료 진단하기로 시작해, 기획 시안을 먼저 확인받은 뒤 제작합니다. 패키지마다 작업 기간과 수정 횟수를 미리 정해 두고 진행합니다.</p>
     </div>
 
     <div class="steps-grid">
       <article class="step">
         <span class="step-num">01</span>
-        <h3>상담 · 무료 3줄 진단</h3>
-        <p>상품 링크나 제품 설명을 보내주시면, 전환을 막는 포인트 3가지를 정리해 드립니다. 광고를 운영 중이면 CSV 보고서로 새는 광고비 5가지도 함께 짚어 드립니다. 무료입니다.</p>
+        <h3>상담 · 무료 진단하기</h3>
+        <p><a href="#diagnosis" style="color:var(--brand-ink);font-weight:700">무료 진단하기</a>에서 상세페이지 캡처를 올리면 개선·강점 포인트와 5축 100점 진단을 바로 받고, 의뢰서로 이어집니다. 광고를 운영 중이면 CSV 보고서로 새는 광고비 5가지도 함께 짚어 드립니다. 무료입니다.</p>
         <span class="eta">1~2일</span>
       </article>
       <article class="step">
@@ -2156,8 +2340,8 @@ section[id],div[id]{scroll-margin-top:64px}
       </details>
 
       <details class="faq-item">
-        <summary><span class="faq-q">Q.</span><span>무료 3줄 진단은 어떻게 받나요?</span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>아래 의뢰서의 ‘희망 패키지’에서 <b>무료 3줄 진단</b>을 고르고, 상품 링크나 제품 설명을 적어 보내주시면 됩니다. 전환을 막는 포인트 3가지를 1~2일 안에 정리해 드립니다. 무료이며, 진단만 받고 진행하지 않으셔도 됩니다.</p></div>
+        <summary><span class="faq-q">Q.</span><span>무료 진단하기는 어떻게 받고, 무엇을 알려주나요?</span><span class="chev" aria-hidden="true"></span></summary>
+        <div class="faq-a"><p>위 <b>무료 진단하기</b>에서 상세페이지 캡처를 올리거나 <b>DUOSCALE 샘플로 체험</b>을 누르면 바로 확인할 수 있습니다. 고칠 곳(개선 포인트)에는 빨간 번호 핀, 잘한 곳(강점 포인트)에는 파란 번호 핀을 찍어 <b>5개 영역 20문항 · 100점 만점</b>으로 채점하고, 가장 먼저 고칠 3가지 · 고객이 속으로 던지는 질문 · 고칠 문구를 짚어 드립니다. <b>개선 포인트 바로 수정하기</b>를 누르면 짚은 구간만 바꾼 After를 Before/After로 비교하고 JPG로 저장할 수 있으며, <b>의뢰서 자동 채우기</b>로 결과를 의뢰서에 바로 옮길 수 있습니다. 내 이미지를 올리면 5축 자가 채점과 핀 첨삭을 직접 해 볼 수 있고, 정밀 판독 · 전면 리디자인은 의뢰서 접수 후 진행합니다. 무료이며, 진단만 받고 진행하지 않으셔도 됩니다.</p></div>
       </details>
 
       <details class="faq-item">
@@ -2218,12 +2402,188 @@ section[id],div[id]{scroll-margin-top:64px}
   </div>
 </section>
 
+<!-- ===== 9.5 무료 진단하기 (개선·강점 포인트 5축 100점 → 개선 포인트 수정) ===== -->
+<section class="section" id="diagnosis">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">무료 진단하기 · GEO 정밀 진단</p>
+      <h2 class="section-title">상세페이지 캡처 한 장으로,<br>개선 포인트 · 강점 포인트를<br>번호 핀으로 짚어 드립니다.</h2>
+      <p class="section-lead">상세페이지를 긴 이미지 한 장으로 올리면 고칠 곳에는 빨간 번호 핀, 잘한 곳에는 파란 번호 핀을 찍어 <b>5개 영역 100점 만점</b>으로 채점합니다. 70점 이상이면 판매할 만한 수준. 가장 먼저 고칠 3가지와 고객이 속으로 던지는 질문, 고칠 문구까지 짚어 드립니다.</p>
+      <ol class="diag-steps" aria-label="무료 진단하기 3단계">
+        <li><span>1</span>스크롤캡처 올리기</li>
+        <li><span>2</span>개선 · 강점 포인트 5축 100점</li>
+        <li><span>3</span>개선 포인트만 골라 수정</li>
+      </ol>
+    </div>
+
+    <!-- STEP 1: 이미지 올리기 -->
+    <div class="diag-card" id="dgStep1">
+      <h3 class="dg-title"><span class="dg-n">1</span>상세페이지 이미지 올리기</h3>
+      <p class="dg-desc">긴 상세페이지 캡처 1장(가로 860px · 1.5MB 안팎 권장)을 올려 주세요. 브라우저 안에서 <b>860px · 1.5MB 이하로 자동 경량화</b>합니다. 아직 캡처가 없으면 <b>DUOSCALE 샘플</b>로 먼저 체험해 보세요.</p>
+      <div class="dg-upload">
+        <label class="dg-drop" id="dgDrop" for="dgFile">
+          <span class="dg-ico" aria-hidden="true">🖼️</span>
+          <b>이미지 올리기 (탭 또는 파일 끌어 놓기)</b>
+          <span>스마트스토어 · 쿠팡 상세 캡처 1장 · JPG / PNG / WebP</span>
+          <input id="dgFile" type="file" accept="image/*">
+        </label>
+        <div class="dg-sample">
+          <p><b>캡처가 없다면?</b> 지오(GEO) 샘플 01 두오스케일(860×1280)로 번호 핀 진단 → 개선 포인트 수정 → 저장까지 그대로 체험해 보세요.</p>
+          <button type="button" class="btn btn-primary" id="dgSampleBtn">DUOSCALE 샘플로 체험</button>
+          <p class="dg-fileinfo" id="dgFileInfo" hidden></p>
+        </div>
+      </div>
+
+      <details class="dg-guide">
+        <summary>스마트스토어 · 쿠팡 상세 캡처 잘하는 방법 <span class="dg-tag">이미지 분할 · 압축 캡처</span></summary>
+        <ul>
+          <li><b>상세 영역만 길게 캡처하세요.</b> 리뷰 · 구매 선호도 · Q&amp;A · 고정 헤더 · 플로팅 구매 바는 빼고 상세 설명 영역만 잡으면 진단이 정확하고 빨라집니다.</li>
+          <li>스마트스토어 · 쿠팡은 <b>‘상세정보 펼쳐보기’</b>를 먼저 누른 뒤, 브라우저 스크롤 캡처 확장이나 휴대폰 스크린샷 이어 붙이기로 <b>한 장의 긴 이미지</b>를 만드세요.</li>
+          <li>가로 860px 안팎 · 1.5MB 이하를 권장합니다. 원본이 커도 아래에서 <b>860px · 1.5MB 이하로 자동 경량화</b>합니다.</li>
+          <li>이미지는 브라우저 안에서만 처리되며 서버로 전송하지 않습니다.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- STEP 2: 개선 · 강점 포인트 진단 -->
+    <div id="dgWork" hidden>
+      <div class="dg-layout">
+        <div class="diag-card dg-left">
+          <h3 class="dg-title"><span class="dg-n">2</span>번호 핀으로 개선 · 강점 포인트 표시</h3>
+          <p class="dg-desc" id="dgImgMeta"></p>
+          <div class="dg-tools" role="group" aria-label="핀 종류 선택">
+            <button type="button" class="dg-tool" data-pen="red">🔴 개선 포인트 추가</button>
+            <button type="button" class="dg-tool" data-pen="blue">🔵 강점 포인트 추가</button>
+            <button type="button" class="dg-tool is-on" data-pen="select">✋ 선택 · 보기</button>
+          </div>
+          <div class="dg-stage" id="dgStage">
+            <canvas id="dgCanvas" aria-label="진단할 상세페이지 이미지"></canvas>
+            <div class="dg-pins" id="dgPins"></div>
+          </div>
+          <p class="dg-hint" id="dgHint">핀을 탭하면 아래에서 지적 내용을 고칠 수 있어요. ‘🔴 개선 포인트 추가’나 ‘🔵 강점 포인트 추가’를 누르고 이미지를 탭하면 그 자리에 새 핀이 찍힙니다.</p>
+
+          <div class="dg-editor" id="dgEditor" hidden>
+            <div class="dg-ed-head">
+              <span class="dg-pinmini red" id="dgEdDot">R1</span>
+              <b id="dgEdName">개선 포인트 R1 편집</b>
+              <button type="button" class="btn btn-sm btn-outline" id="dgEdDel">핀 삭제</button>
+            </div>
+            <div class="dg-ed-field">
+              <label for="dgEdTitle">제목</label>
+              <input id="dgEdTitle" type="text" maxlength="90" autocomplete="off">
+            </div>
+            <div class="dg-ed-field" id="dgEdAxisWrap">
+              <label for="dgEdAxis">채점 축</label>
+              <select id="dgEdAxis"></select>
+            </div>
+            <div class="dg-ed-field">
+              <label for="dgEdWhy">왜 문제인가요? / 잘한 이유</label>
+              <textarea id="dgEdWhy" rows="2" maxlength="400"></textarea>
+            </div>
+            <div class="dg-ed-field" id="dgEdFixWrap">
+              <label for="dgEdFix">After 제안 문구 (고칠 문구)</label>
+              <textarea id="dgEdFix" rows="2" maxlength="400" placeholder="예: 첫 화면에 ‘두피 스케일링 앰플 · 50ml · 32,000원’ 한 줄 추가"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="dg-right">
+          <!-- 5축 100점 -->
+          <div class="diag-card">
+            <div class="dg-score-head">
+              <div class="dg-total"><b id="dgTotal">–</b><span>/100</span></div>
+              <div class="dg-score-meta">
+                <span class="dg-badge" id="dgBadge">채점 전</span>
+                <p>5개 영역 20문항 · 100점 만점<br>70점 이상 판매 가능 수준</p>
+              </div>
+            </div>
+            <ul class="dg-axes" id="dgAxes"></ul>
+            <p class="dg-note" id="dgScoreNote"></p>
+          </div>
+
+          <!-- 핀 목록 -->
+          <div class="diag-card">
+            <h4 class="dg-sub">🔴 개선 포인트 — 고칠 곳 <span id="dgRedCount">0</span></h4>
+            <ul class="dg-pinlist" id="dgRedList"></ul>
+            <h4 class="dg-sub">🔵 강점 포인트 — 잘한 곳 <span id="dgBlueCount">0</span></h4>
+            <ul class="dg-pinlist" id="dgBlueList"></ul>
+          </div>
+
+          <!-- 가장 먼저 고칠 3가지 · 고객 질문 (샘플 진단) -->
+          <div class="diag-card" id="dgCurated">
+            <h4 class="dg-sub">가장 먼저 고칠 3가지</h4>
+            <ol class="dg-first3" id="dgFirst3"></ol>
+            <h4 class="dg-sub">고객이 속으로 던지는 질문</h4>
+            <ul class="dg-qs" id="dgQuestions"></ul>
+          </div>
+
+          <!-- 카피 금지표현 스캐너 -->
+          <div class="diag-card">
+            <h4 class="dg-sub">카피 금지표현 스캐너 <span class="dg-hint-inline">실시간</span></h4>
+            <p class="dg-desc">상세페이지 카피를 붙여넣으면 최상급 · 의약품 오인 · 긴급/희소 기법 표현을 찾아 줍니다.</p>
+            <label for="dgCopy" style="position:absolute;left:-9999px">상세페이지 카피 입력</label>
+            <textarea id="dgCopy" class="dg-textarea" rows="4" placeholder="상세페이지 문구를 붙여넣어 보세요. 예: 국내 1위 두피 앰플! 1회 사용으로 각질 100% 제거…"></textarea>
+            <div class="dg-scan-actions">
+              <button type="button" class="btn btn-sm btn-outline" id="dgDemoCopy">예시 문구로 체험</button>
+              <button type="button" class="btn btn-sm btn-outline" id="dgClearCopy">지우기</button>
+            </div>
+            <div class="dg-scan" id="dgScan" aria-live="polite"></div>
+            <p class="dg-note">※ 법률 자문이 아닌 사전 실무 체크리스트입니다. 화장품 · 식품 · 건기식 · 의료기기 등 품목과 판매처 기준에 따라 최종 표현은 별도 확인하세요.</p>
+          </div>
+
+          <!-- 개선 포인트 수정하기 -->
+          <div class="dg-cta">
+            <button type="button" class="btn btn-primary btn-lg btn-block dg-fixbtn" id="dgFixBtn">🔴 개선 포인트 바로 수정하기</button>
+            <p class="dg-note" id="dgFixHint">개선 포인트로 짚은 구간만 바꾼 수정본(After)을 바로 만들어 Before/After로 비교합니다. 나머지 구간은 원본 그대로 둡니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: After -->
+      <div class="diag-card dg-after-card" id="dgAfter" hidden>
+        <h3 class="dg-title"><span class="dg-n">3</span>개선 포인트 수정 결과</h3>
+        <p class="dg-desc" id="dgAfterMeta">개선 포인트로 짚은 구간만 고친 After입니다. 슬라이더를 좌우로 움직여 Before와 비교해 보세요.</p>
+        <div class="dg-after-top">
+          <div class="dg-delta">
+            <b id="dgFrom">–</b><span aria-hidden="true">→</span><b class="to" id="dgTo">–</b><span class="unit">/100</span>
+            <span class="dg-badge ok" id="dgAfterBadge">판매 가능 수준</span>
+          </div>
+          <div class="dg-after-acts">
+            <button type="button" class="btn btn-primary" id="dgDownload">수정본 이미지 저장 (JPG)</button>
+          </div>
+        </div>
+        <div class="ba-stage" id="baStage" style="--ba:50%">
+          <canvas id="baBefore" aria-label="수정 전 상세페이지"></canvas>
+          <canvas id="baAfter" class="ba-after" aria-label="수정 후 상세페이지"></canvas>
+          <div class="ba-divider" aria-hidden="true"></div>
+          <span class="ba-tag before">Before</span>
+          <span class="ba-tag after">After</span>
+          <input type="range" class="ba-range" id="baRange" min="0" max="100" step="1" value="50" aria-label="Before와 After 비교 위치">
+        </div>
+        <p class="dg-ba-legend">← Before · After → 슬라이더를 끌어 비교해 보세요</p>
+
+        <h4 class="dg-sub">수정한 항목 — 개별 되돌리기</h4>
+        <ul class="dg-fixlist" id="dgFixList"></ul>
+
+        <div class="dg-report-acts">
+          <button type="button" class="btn btn-outline" id="dgCopyReport">진단 리포트 전체 복사</button>
+          <button type="button" class="btn btn-primary" id="dgFillForm">이 결과로 지오(GEO) 의뢰서 자동 채우기</button>
+        </div>
+        <p class="dg-msg" id="dgMsg" role="status" aria-live="polite"></p>
+        <p class="dg-note">※ 브라우저 안에서 캔버스로 그린 <b>수정 제안(클라이언트 보정)</b>입니다. 실사 컷 · 레이아웃 전면 AI 리디자인은 <b>의뢰서 접수</b> 후 진행합니다. 샘플의 수치 · 문구는 가상 예시입니다.</p>
+      </div>
+    </div>
+
+    <p class="dg-footnote">진단 기준: 지오(GEO) 자체 5개 영역 20문항 · 100점 만점 · 70점 이상 판매 가능 수준. · 진단과 이미지 경량화는 브라우저 안에서만 처리되며 이미지를 서버로 전송하지 않습니다.</p>
+  </div>
+</section>
+
 <!-- ===== 10. 의뢰서 폼 + 상담 안내 ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="eyebrow eyebrow-light">의뢰하기 · 무료 3줄 진단</p>
+    <p class="eyebrow eyebrow-light">의뢰하기 · 무료 진단하기</p>
     <h2 class="contact-title">우리 상세페이지,<br>전환을 막는 포인트부터 짚어드릴까요?</h2>
-    <p class="contact-lead">상품 링크나 제품 설명을 아래 의뢰서에 적어 주시면, 전환을 막는 포인트 3가지를 무료로 정리해 드립니다. 이미 패키지를 정하셨다면 바로 의뢰하셔도 됩니다.</p>
+    <p class="contact-lead"><a href="#diagnosis" style="color:#c9d4ff;font-weight:700">무료 진단하기</a>에서 받은 결과를 아래 의뢰서에 자동으로 채우거나, 상품 링크 · 제품 설명을 적어 보내주시면 개선 포인트와 강점 포인트를 정리해 드립니다. 이미 패키지를 정하셨다면 바로 의뢰하셔도 됩니다.</p>
 
     <div class="req-card" id="request">
       <h3>의뢰서 작성</h3>
@@ -2263,7 +2623,7 @@ section[id],div[id]{scroll-margin-top:64px}
           <div class="req-field">
             <label for="req-package">희망 패키지</label>
             <select id="req-package" name="package">
-              <option value="무료 3줄 진단">무료 3줄 진단 (아직 패키지 미정)</option>
+              <option value="무료 진단하기">무료 진단하기 (아직 패키지 미정)</option>
               <option value="광고비 새는 곳 진단 (CSV 기반 · 무료)">광고비 새는 곳 진단만 (CSV 기반 · 무료)</option>
               <option value="STANDARD (79,000원)">STANDARD · 79,000원</option>
               <option value="DELUXE (159,000원)">DELUXE · 159,000원 (주력)</option>
@@ -2320,6 +2680,7 @@ section[id],div[id]{scroll-margin-top:64px}
       <a href="#pricing">3단계 혜택</a>
       <a href="#process">진행 절차</a>
       <a href="#guide">준비·환불 안내</a>
+      <a href="#diagnosis">무료 진단하기</a>
       <a href="#faq">FAQ</a>
       <a href="#request">의뢰하기</a>
     </nav>
@@ -2432,7 +2793,7 @@ section[id],div[id]{scroll-margin-top:64px}
       lines.push("· 성함/브랜드명: " + d.name);
       lines.push("· 연락처: " + d.contact);
       lines.push("· 판매 플랫폼: " + (d.platforms.length ? d.platforms.join(", ") : "미정"));
-      lines.push("· 희망 패키지: " + (d.pkg || "무료 3줄 진단"));
+      lines.push("· 희망 패키지: " + (d.pkg || "무료 진단하기"));
       if (d.audits.length) lines.push("· 무료 진단: " + d.audits.join(", "));
       if (d.link) lines.push("· 제품 링크: " + d.link);
       if (d.desc) lines.push("· 제품 설명: " + oneLine(d.desc));
@@ -2461,7 +2822,7 @@ section[id],div[id]{scroll-margin-top:64px}
       var err = validate(d);
       if (err) { setMsg(err, false); return; }
       var summary = buildSummary(d);
-      var subject = "[지오 GEO 의뢰] " + d.name + " · " + (d.pkg || "무료 3줄 진단");
+      var subject = "[지오 GEO 의뢰] " + d.name + " · " + (d.pkg || "무료 진단하기");
       var href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary);
       summaryEl.textContent = summary;
       resultEl.hidden = false;
@@ -2503,6 +2864,822 @@ section[id],div[id]{scroll-margin-top:64px}
       });
     });
   })();
+</script>
+<script>
+/* ===== 무료 진단하기: 개선·강점 포인트 5축 100점 → 개선 포인트 수정 (지오 GEO 자체 구현) ===== */
+(function () {
+  var root = document.getElementById('dgWork');
+  if (!root) return;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function sum(arr) { return arr.reduce(function (a, b) { return a + b; }, 0); }
+  function fmtMB(bytes) { return (bytes / 1024 / 1024).toFixed(2) + 'MB'; }
+  function fmtKB(bytes) { return bytes >= 1024 * 1024 ? fmtMB(bytes) : Math.max(1, Math.round(bytes / 1024)) + 'KB'; }
+
+  var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  function font(w, s) { return w + ' ' + s + 'px ' + FONT; }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapChars(ctx, text, maxW) {
+    var out = [];
+    String(text == null ? '' : text).split(/\n/).forEach(function (par) {
+      var line = '';
+      for (var i = 0; i < par.length; i++) {
+        var ch = par.charAt(i);
+        if (!line && ch === ' ') continue;
+        var t = line + ch;
+        if (ctx.measureText(t).width > maxW && line) { out.push(line.replace(/\s+$/, '')); line = (ch === ' ' ? '' : ch); }
+        else line = t;
+      }
+      out.push(line);
+    });
+    return out;
+  }
+
+  var SAMPLE_SRC = 'samples/01-duoscale-scalp-reset-ampoule.png';
+  var AXES = [
+    { name: '첫 화면 후킹', tip: '스크롤 없이 3초 안에 무엇을 · 왜 사야 하는지 보이는가' },
+    { name: '가독성', tip: '글자 크기 · 대비 · 줄간격 · 여백이 읽기 쉬운가' },
+    { name: '신뢰 근거', tip: '후기 · 시험 조건 · 성분 공개 · 배송·환불 같은 근거가 있는가' },
+    { name: '설득 구조', tip: '문제 → 해결 → 사용법 → 반론 방어 → 구매 버튼 흐름이 이어지는가' },
+    { name: '숫자와 구체성', tip: '수치 · 기간 · 용량 · 조건이 구체적으로 적혀 있는가' }
+  ];
+  var SAMPLE_BASE = [11, 13, 10, 14, 14]; /* 합계 62점 */
+  var SAMPLE_COPY = '어깨 위 각질, 두피 모공에서 시작됩니다. 0.5% 살리실릭애씨드 + 320모 실리콘 브러시. 불리고, 정리하고, 밀어내는 3분입니다. 살리실릭애씨드 0.5% · PHA 3% · pH 5.5. 1회 사용 후 각질 면적 감소 92% (가상 시험 데이터 n=32). 주 2회 · 3분 · 50ml · 32,000원.';
+  var DEMO_SCAN_COPY = '국내 1위 두피 스케일링 앰플! 1회 사용으로 각질 100% 제거, 두피 모낭 재생 효과! 최고급 살리실릭애씨드로 완벽하게 정리! 오늘만 이 가격, 마감 임박!';
+  var SCAN_RULES = [
+    { key: 'best', label: '최상급 · 단정 표현', re: /최고|최상|최강|유일|1위|1등|넘버원|넘버\s*원|no\.?\s*1|100\s*%|완벽|영구|절대|무조건|최저가|최대/g,
+      tip: '‘최고 · 1위 · 100% · 완벽’은 사실대로 입증하지 못하면 표시광고법상 부당표시가 됩니다. 검증 가능한 기간 · 조건 · 수치로 바꿔 주세요.' },
+    { key: 'med', label: '의약품 · 기능성 오인 표현', re: /치료|치유|재생|예방|효능|질환|염증|탈모|아토피|피부과|항암|면역|소염|다이어트|처방/g,
+      tip: '화장품 · 일반식품에 ‘치료 · 재생 · 예방 · 효능’은 의약품 오인 표현이 될 수 있습니다. 기능성화장품은 심사받은 효능만 표시하세요.' },
+    { key: 'urg', label: '긴급 · 희소 기법 (약기법)', re: /오늘만|한정\s*수량|한정판|마감\s*임박|지금\s*안\s*사면|품절\s*임박|서두르세요|단\s*하루|마지막\s*기회|선착순|1\s*\+\s*1/g,
+      tip: '실제 기한 · 수량 근거 없이 ‘오늘만 · 마감 임박 · 1+1’을 쓰면 소비자 기만 · 플랫폼 제재 대상이 될 수 있습니다. 실제 조건을 함께 적으세요.' }
+  ];
+  var NUM_RE = /\d+(?:[.,]\d+)?\s*(?:%|％|배|명|일|주|회|시간|분|ml|mg|g)|n\s*=\s*\d+/g;
+  var SAMPLE_FIRST3 = [
+    { id: 'r3', why: '후기 · 시험 조건이 하나도 없는 상태로 가격을 보여주면 결제 직전에 멈춥니다. 신뢰 근거를 먼저 채우세요.' },
+    { id: 'r1', why: '첫 화면에 제품 카테고리와 결과가 없어 ‘무엇을 파는지’가 늦게 보입니다. 제품명 + 3분을 같이 보여주세요.' },
+    { id: 'r2', why: '92%는 강한 숫자입니다. 시험 조건 한 줄만 더 붙이면 의심 대신 설득력이 됩니다.' }
+  ];
+  var SAMPLE_QUESTIONS = [
+    '“1회 쓰고 92%? 누가, 몇 명한테, 어떤 조건으로 시험한 수치인데?”',
+    '“어깨 각질에 좋다는 건 알겠는데… 이게 샴푸야 앰플이야? 브러시도 포함이야?”',
+    '“후기가 하나도 없는데 환불은 되나? 32,000원 써도 괜찮을까?”',
+    '“주 2회 · 3분이면 한 통으로 몇 번 쓸 수 있지?”'
+  ];
+
+  function samplePins() {
+    return [
+      { id: 'r1', pen: 'red', x: 0.430, y: 0.160, axis: 0, fixKey: 'f1', gain: 5, fixed: true,
+        title: '첫 화면 후킹 — 무엇을 파는지 3초 안에 안 보임',
+        why: '헤드라인이 문제 상황만 말하고, 제품 카테고리 · 용량 · 가격이 없어 스크롤해야 “무엇을 파는지” 알 수 있습니다. 첫 화면에 제품명과 결과(3분)를 같이 보여주세요.',
+        fixText: '두피 스케일링 앰플 · 50ml · 32,000원 한 줄 추가 + 헤드라인을 ‘어깨 위 각질, 두피 모공부터 3분이면 밀어냅니다’로 교체' },
+      { id: 'r2', pen: 'red', x: 0.863, y: 0.625, axis: 4, fixKey: 'f2', gain: 4, fixed: true,
+        title: '숫자와 구체성 — 92%의 시험 조건 · 표본이 없음',
+        why: '“1회 사용 후 각질 면적 감소 92%”는 강한 숫자지만 “가상 시험 데이터(n=32)”만으로는 언제 · 몇 명 · 어떤 조건에서 잰 수치인지 알 수 없습니다. 조건이 붙은 숫자는 의심을 줄입니다.',
+        fixText: '92% · 1회 사용 후 각질 면적 감소 / 가상 시험 데이터(n=32) · 사용 1회 직후 면적 비교 · 개인차 있음' },
+      { id: 'r3', pen: 'red', x: 0.462, y: 0.625, axis: 2, fixKey: 'f3', gain: 5, fixed: true,
+        title: '신뢰 근거 — 후기 · 시험 조건 · 교환 정책이 없음',
+        why: '가격 바로 위까지 왔는데 후기, 시험 조건, 배송 · 교환 · 환불 안내가 하나도 없습니다. 왼쪽 아래가 통째로 비어 있어 신뢰 근거를 넣을 자리도 있습니다.',
+        fixText: '구매 전 확인 카드 — 전성분 · 함량 공개 / 시험 조건 공개(n=32) / 패치 테스트 후 사용 / 교환 · 환불 30일 · 1~2일 배송' },
+      { id: 'r4', pen: 'red', x: 0.884, y: 0.904, axis: 3, fixKey: 'f4', gain: 2, fixed: true,
+        title: '설득 구조 — 구매 버튼에 포함 구성 · 보장 문구가 없음',
+        why: '“구매하기 →” 하나뿐이라 이 가격에 무엇이 포함되는지(브러시 세트), 배송 · 교환은 어떤지 버튼만 보고는 알 수 없습니다.',
+        fixText: '세트 담기 · 32,000원 → / 1~2일 배송 · 30일 교환 · 환불' },
+      { id: 'b1', pen: 'blue', x: 0.453, y: 0.467, axis: 3,
+        title: '잘한 곳 — 3분 루틴이 3단계로 명확',
+        why: '“불리고 → 정리하고 → 밀어낸다”를 3단계 박스로 보여줘, 사용법을 읽지 않고도 순서를 이해할 수 있습니다.' },
+      { id: 'b2', pen: 'blue', x: 0.463, y: 0.366, axis: 4,
+        title: '잘한 곳 — 핵심 성분을 수치로 제시',
+        why: '살리실릭애씨드 0.5% · PHA 3% · pH 5.5를 막대로 보여줘 무엇이 들어 있는지가 한눈에 들어옵니다.' }
+    ];
+  }
+
+  var S = { kind: null, img: null, W: 860, H: 1280, pins: [], sel: null, pen: 'select', after: false, fileName: '', self: [null, null, null, null, null], uid: 0 };
+
+  var dc = $('dgCanvas'), dctx = dc.getContext('2d');
+
+  /* ---------- 유틸 ---------- */
+  function pinLabels() {
+    var map = {}, rc = 0, bc = 0;
+    S.pins.forEach(function (p) {
+      if (p.pen === 'red') { rc++; map[p.id] = 'R' + rc; }
+      else { bc++; map[p.id] = 'B' + bc; }
+    });
+    return map;
+  }
+  function setFileMsg(text, ok) {
+    var e = $('dgFileInfo');
+    e.hidden = false;
+    e.textContent = text;
+    e.style.color = ok === false ? 'var(--bad)' : 'var(--ok)';
+  }
+  function setMsg(text) { $('dgMsg').textContent = text || ''; }
+  function headerH() { var h = document.querySelector('.topbar'); return (h ? h.getBoundingClientRect().height : 56) + 14; }
+
+  /* ---------- 캔버스 그리기 ---------- */
+  function drawDiagCanvas() {
+    dc.width = S.W; dc.height = S.H;
+    dctx.clearRect(0, 0, S.W, S.H);
+    dctx.drawImage(S.img, 0, 0, S.W, S.H);
+  }
+
+  function drawSampleFix(ctx, key) {
+    if (key === 'f1') {
+      ctx.save();
+      ctx.fillStyle = '#f4f0e5'; ctx.fillRect(26, 116, 404, 186);
+      ctx.textBaseline = 'alphabetic';
+      try { ctx.letterSpacing = '0.6px'; } catch (e) {}
+      ctx.fillStyle = '#b07a24'; ctx.font = font(800, 13.5);
+      ctx.fillText('두피 스케일링 앰플 · 50ml · 32,000원', 40, 146);
+      try { ctx.letterSpacing = '-0.5px'; } catch (e) {}
+      ctx.fillStyle = '#10282b'; ctx.font = font(800, 35);
+      ctx.fillText('어깨 위 각질,', 40, 192);
+      ctx.fillText('두피 모공부터', 40, 236);
+      ctx.fillStyle = '#10494a';
+      ctx.fillText('3분이면 밀어냅니다', 40, 280);
+      try { ctx.letterSpacing = '0px'; } catch (e) {}
+      ctx.restore();
+    } else if (key === 'f2') {
+      ctx.save();
+      ctx.fillStyle = '#f4f0e5'; ctx.fillRect(428, 756, 404, 96);
+      ctx.fillStyle = '#10494a'; ctx.font = font(800, 52);
+      ctx.fillText('92%', 436, 824);
+      ctx.fillStyle = '#10282b'; ctx.font = font(700, 14);
+      ctx.fillText('1회 사용 후 각질 면적 감소', 560, 790);
+      ctx.fillStyle = '#33474a'; ctx.font = font(500, 11);
+      ctx.fillText('가상 시험 데이터(n=32) · 사용 1회 직후', 560, 811);
+      ctx.fillStyle = '#607071'; ctx.font = font(500, 11);
+      ctx.fillText('면적 비교 · 개인차 있음', 560, 827);
+      ctx.restore();
+    } else if (key === 'f3') {
+      ctx.save();
+      var x = 36, y = 648, w = 388, h = 286;
+      rr(ctx, x, y, w, h, 12); ctx.fillStyle = '#fffdf7'; ctx.fill();
+      ctx.strokeStyle = '#d8cfb8'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#b07a24'; ctx.fillRect(x, y + 14, 4, h - 28);
+      ctx.fillStyle = '#10282b'; ctx.font = font(800, 16);
+      ctx.fillText('구매 전에 확인하세요', x + 22, y + 34);
+      ctx.fillStyle = '#b07a24'; ctx.fillRect(x + 22, y + 43, 44, 2);
+      var items = [
+        ['전성분 · 함량 공개', '살리실릭애씨드 0.5% · PHA 3% · pH 5.5'],
+        ['시험 조건 공개', 'n=32 · 1회 사용 직후 면적 비교 · 가상 데이터'],
+        ['민감성 두피 배려', '패치 테스트 후 사용 · 주 2회 · 3분'],
+        ['교환 · 환불 30일 · 1~2일 배송', '배송 · 반품 정책을 구매 전에 확인']
+      ];
+      items.forEach(function (it, i) {
+        var ty = y + 74 + i * 46;
+        ctx.beginPath(); ctx.arc(x + 30, ty - 4, 8, 0, Math.PI * 2); ctx.fillStyle = '#10494a'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.beginPath();
+        ctx.moveTo(x + 26.4, ty - 4); ctx.lineTo(x + 29.2, ty - 1.2); ctx.lineTo(x + 34, ty - 7); ctx.stroke();
+        ctx.fillStyle = '#10282b'; ctx.font = font(700, 13.5); ctx.fillText(it[0], x + 46, ty);
+        ctx.fillStyle = '#607071'; ctx.font = font(500, 11); ctx.fillText(it[1], x + 46, ty + 17);
+      });
+      ctx.fillStyle = '#8a8f86'; ctx.font = font(500, 9.5);
+      ctx.fillText('예시 문구 · 실제 후기 수 · 정책으로 교체', x + 22, y + h - 12);
+      ctx.restore();
+    } else if (key === 'f4') {
+      ctx.save();
+      ctx.fillStyle = '#f4f0e5'; ctx.fillRect(546, 1118, 286, 78);
+      rr(ctx, 552, 1124, 274, 66, 9); ctx.fillStyle = '#10494a'; ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff'; ctx.font = font(800, 15.5);
+      ctx.fillText('세트 담기 · 32,000원 →', 552 + 137, 1152);
+      ctx.fillStyle = 'rgba(255,255,255,.84)'; ctx.font = font(500, 11);
+      ctx.fillText('1~2일 배송 · 30일 교환 · 환불', 552 + 137, 1174);
+      ctx.textAlign = 'left';
+      ctx.restore();
+    }
+  }
+
+  function drawGenericCard(ctx, p) {
+    var txt = (p.fixText || '').trim();
+    if (!txt) return;
+    var W = S.W, H = S.H, px = p.x * W, py = p.y * H;
+    var wantW = Math.min(W - 24, Math.max(230, Math.round(W * 0.56)));
+    var onRight = px <= W * 0.5;
+    var room = onRight ? (W - 12 - (px + 18)) : (px - 18 - 12);
+    var cardW = wantW;
+    if (room >= 190) cardW = Math.min(wantW, Math.round(room));
+    var pad = Math.round(cardW * 0.055);
+    var ts = Math.max(15, Math.round(cardW * 0.066));
+    var bs = Math.max(14, Math.round(cardW * 0.054));
+    ctx.save();
+    ctx.font = font(600, bs);
+    var lines = wrapChars(ctx, txt, cardW - pad * 2);
+    var lineH = Math.round(bs * 1.45);
+    var headH = Math.round(ts * 1.6) + pad;
+    var cardH = pad * 0.8 + headH + lines.length * lineH + pad * 0.7;
+    cardH = Math.min(cardH, H - 20);
+    var x = onRight ? px + 18 : px - 18 - cardW;
+    x = clamp(x, 10, Math.max(10, W - cardW - 10));
+    var y = clamp(py - cardH / 2, 10, Math.max(10, H - cardH - 10));
+    ctx.shadowColor = 'rgba(15,23,42,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    rr(ctx, x, y, cardW, cardH, 14); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.lineWidth = Math.max(2, cardW * 0.008); ctx.strokeStyle = '#e02424';
+    rr(ctx, x, y, cardW, cardH, 14); ctx.stroke();
+    ctx.font = font(800, ts);
+    var label = 'After 제안';
+    var pillW = ctx.measureText(label).width + ts * 1.3;
+    rr(ctx, x + pad, y + pad * 0.8, pillW, ts * 1.6, ts * 0.8); ctx.fillStyle = '#e02424'; ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, x + pad + ts * 0.65, y + pad * 0.8 + ts * 0.85);
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#0f172a'; ctx.font = font(600, bs);
+    var ty = y + pad * 0.8 + ts * 1.6 + pad + bs * 0.85;
+    lines.forEach(function (ln) { ctx.fillText(ln, x + pad, ty); ty += lineH; });
+    ctx.restore();
+  }
+
+  /* ---------- 핀 · 편집기 ---------- */
+  function renderPins() {
+    var layer = $('dgPins'); layer.innerHTML = '';
+    var labels = pinLabels();
+    S.pins.forEach(function (p) {
+      var b = el('button', 'dg-pin ' + p.pen, labels[p.id]);
+      b.type = 'button';
+      b.style.left = (p.x * 100) + '%'; b.style.top = (p.y * 100) + '%';
+      b.setAttribute('data-id', p.id);
+      b.setAttribute('aria-label', (p.pen === 'red' ? '개선 포인트 ' : '강점 포인트 ') + labels[p.id] + ' ' + (p.title || ''));
+      if (S.sel === p.id) b.classList.add('is-sel');
+      if (p.pen === 'red' && S.after && p.fixed === false) b.classList.add('is-off');
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); selectPin(p.id); });
+      layer.appendChild(b);
+    });
+    $('dgRedCount').textContent = S.pins.filter(function (p) { return p.pen === 'red'; }).length;
+    $('dgBlueCount').textContent = S.pins.filter(function (p) { return p.pen === 'blue'; }).length;
+  }
+
+  function findPin(id) { for (var i = 0; i < S.pins.length; i++) if (S.pins[i].id === id) return S.pins[i]; return null; }
+
+  function selectPin(id) {
+    S.sel = id;
+    renderPins(); renderEditor(); renderLists();
+  }
+
+  function renderEditor() {
+    var box = $('dgEditor'), p = findPin(S.sel);
+    if (!p) { box.hidden = true; return; }
+    box.hidden = false;
+    var labels = pinLabels();
+    var dot = $('dgEdDot');
+    dot.textContent = labels[p.id];
+    dot.className = 'dg-pinmini ' + p.pen;
+    $('dgEdName').textContent = (p.pen === 'red' ? '개선 포인트 ' : '강점 포인트 ') + labels[p.id] + ' 편집';
+    $('dgEdTitle').value = p.title || '';
+    $('dgEdWhy').value = p.why || '';
+    $('dgEdFix').value = p.fixText || '';
+    var ax = $('dgEdAxis');
+    ax.innerHTML = '';
+    AXES.forEach(function (a, i) { var o = el('option', null, a.name); o.value = String(i); ax.appendChild(o); });
+    ax.value = String(p.axis == null ? 0 : p.axis);
+    $('dgEdAxisWrap').hidden = (p.pen !== 'red');
+    $('dgEdFixWrap').hidden = (p.pen !== 'red');
+  }
+
+  function addPin(pen, x, y) {
+    S.uid++;
+    var p = { id: 'u' + S.uid + '_' + Date.now(), pen: pen, x: x, y: y, axis: pen === 'red' ? 0 : null, fixed: true, custom: true,
+      title: pen === 'red' ? '고칠 곳 — 제목을 적어 주세요' : '잘한 곳 — 제목을 적어 주세요',
+      why: '', fixText: '' };
+    S.pins.push(p);
+    if (S.after) renderAfter();
+    renderAll();
+    selectPin(p.id);
+  }
+
+  /* ---------- 점수 ---------- */
+  function axisScores() {
+    if (S.kind === 'sample') {
+      var cur = SAMPLE_BASE.slice();
+      if (S.after) {
+        S.pins.forEach(function (p) {
+          if (p.pen === 'red' && p.fixKey && p.fixed !== false && p.gain) cur[p.axis] = Math.min(20, cur[p.axis] + p.gain);
+        });
+      }
+      return cur;
+    }
+    return S.self.map(function (v) { return v == null ? 0 : v; });
+  }
+  function selfChosen() { return S.self.filter(function (v) { return v != null; }).length; }
+
+  function renderScore() {
+    var axesEl = $('dgAxes'); axesEl.innerHTML = '';
+    var cur = axisScores(), total = sum(cur), badge = $('dgBadge'), note = $('dgScoreNote');
+    var chosen = selfChosen();
+
+    AXES.forEach(function (a, i) {
+      var li = el('li', 'dg-axis');
+      var top = el('div', 'dg-axis-top');
+      top.appendChild(el('span', 'dg-axis-name', a.name));
+      var numText;
+      if (S.kind === 'sample') {
+        numText = (S.after && cur[i] !== SAMPLE_BASE[i]) ? (SAMPLE_BASE[i] + ' → ' + cur[i] + '/20') : (cur[i] + '/20');
+      } else {
+        numText = S.self[i] != null ? (S.self[i] + '/20') : '–/20';
+      }
+      top.appendChild(el('span', 'dg-axis-num', numText));
+      li.appendChild(top);
+      var bar = el('div', 'dg-axis-bar'); var fill = el('span');
+      fill.style.width = Math.round(cur[i] / 20 * 100) + '%';
+      bar.appendChild(fill); li.appendChild(bar);
+      li.appendChild(el('p', 'dg-axis-tip', a.tip));
+      if (S.kind === 'upload') {
+        var btns = el('div', 'dg-selfbtns');
+        [['미흡', 8], ['보통', 14], ['좋음', 20]].forEach(function (opt) {
+          var b = el('button', 'dg-selfbtn' + (S.self[i] === opt[1] ? ' is-on' : ''), opt[0] + ' ' + opt[1]);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', S.self[i] === opt[1] ? 'true' : 'false');
+          b.addEventListener('click', function () { S.self[i] = (S.self[i] === opt[1]) ? null : opt[1]; renderScore(); });
+          btns.appendChild(b);
+        });
+        li.appendChild(btns);
+      }
+      axesEl.appendChild(li);
+    });
+
+    if (S.kind === 'sample') {
+      $('dgTotal').textContent = String(total);
+      if (S.after) {
+        var fixedN = S.pins.filter(function (p) { return p.pen === 'red' && p.fixKey && p.fixed !== false; }).length;
+        var redAll = S.pins.filter(function (p) { return p.pen === 'red' && p.fixKey; }).length;
+        badge.textContent = total >= 70 ? '판매 가능 수준' : '보완 필요';
+        badge.className = 'dg-badge ' + (total >= 70 ? 'ok' : 'warn');
+        note.textContent = '개선 포인트 ' + redAll + '곳 중 ' + fixedN + '곳 수정 적용 → ' + sum(SAMPLE_BASE) + '점에서 ' + total + '점으로 올랐습니다. (70점 이상 = 판매 가능 수준)';
+      } else {
+        badge.textContent = total >= 70 ? '판매 가능 수준' : '보완 필요';
+        badge.className = 'dg-badge ' + (total >= 70 ? 'ok' : 'warn');
+        note.textContent = '샘플 진단 결과 ' + total + '점 — 아직 70점 아래입니다. 아래 ‘🔴 개선 포인트 바로 수정하기’를 누르면 짚은 구간만 고친 After와 오른 점수를 볼 수 있습니다.';
+      }
+    } else {
+      if (chosen === 0) {
+        $('dgTotal').textContent = '–';
+        badge.textContent = '자가 채점 전'; badge.className = 'dg-badge';
+        note.textContent = '업로드한 이미지는 브라우저가 자동 판독하지 않습니다. 위 5개 축을 이미지와 비교해 ‘미흡 8 / 보통 14 / 좋음 20’ 중 하나씩 고르면 100점 만점 자가 점수가 계산됩니다. 정밀 판독은 의뢰서로 받아보세요.';
+      } else {
+        $('dgTotal').textContent = String(total);
+        if (chosen === 5) {
+          badge.textContent = total >= 70 ? '판매 가능 수준' : '보완 필요';
+          badge.className = 'dg-badge ' + (total >= 70 ? 'ok' : 'warn');
+          note.textContent = '5축 자가 채점 합계 ' + total + '점/100 (' + (total >= 70 ? '70점 이상 — 판매 가능 수준' : '70점 미만 — 보완 필요') + '). 전문가 정밀 판독은 의뢰서로 받아보세요.';
+        } else {
+          badge.textContent = '자가 채점 중';
+          badge.className = 'dg-badge';
+          note.textContent = '5축 중 ' + chosen + '개 축을 선택했습니다. 나머지 ' + (5 - chosen) + '개 축도 골라 주세요.';
+        }
+      }
+    }
+  }
+
+  /* ---------- 핀 목록 · 큐레이션 ---------- */
+  function renderLists() {
+    var labels = pinLabels();
+    [['red', $('dgRedList'), '개선 포인트 핀이 없습니다. 위에서 ‘🔴 개선 포인트 추가’를 누르고 이미지를 탭해 짚어 보세요.'],
+     ['blue', $('dgBlueList'), '강점 포인트 핀이 없습니다. ‘🔵 강점 포인트 추가’로 잘한 곳을 표시해 보세요.']].forEach(function (cfg) {
+      var pen = cfg[0], ul = cfg[1];
+      ul.innerHTML = '';
+      var list = S.pins.filter(function (p) { return p.pen === pen; });
+      if (!list.length) { ul.appendChild(el('li', 'dg-empty', cfg[2])); return; }
+      list.forEach(function (p) {
+        var li = el('li', 'dg-pinitem' + (S.sel === p.id ? ' is-sel' : ''));
+        li.setAttribute('role', 'button'); li.tabIndex = 0;
+        li.setAttribute('data-id', p.id);
+        var mini = el('span', 'dg-pinmini ' + pen, labels[p.id]);
+        var body = el('div');
+        body.appendChild(el('b', null, p.title || '(제목 없음)'));
+        if (p.why) body.appendChild(el('p', null, p.why));
+        if (pen === 'red' && p.fixText) body.appendChild(el('p', 'dg-pin-after', p.fixText));
+        li.appendChild(mini); li.appendChild(body);
+        li.addEventListener('click', function () { selectPin(p.id); });
+        li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPin(p.id); } });
+        ul.appendChild(li);
+      });
+    });
+  }
+
+  function renderCurated() {
+    var box = $('dgCurated');
+    if (S.kind !== 'sample') { box.hidden = true; return; }
+    box.hidden = false;
+    var labels = pinLabels();
+    var ol = $('dgFirst3'); ol.innerHTML = '';
+    SAMPLE_FIRST3.forEach(function (f) {
+      var p = findPin(f.id); if (!p) return;
+      var li = el('li');
+      li.appendChild(el('b', null, labels[p.id] + ' · ' + (p.title || '')));
+      li.appendChild(el('p', null, f.why));
+      ol.appendChild(li);
+    });
+    if (!ol.children.length) ol.appendChild(el('li', 'dg-empty', '샘플 핀을 모두 지웠습니다.'));
+    var ul = $('dgQuestions'); ul.innerHTML = '';
+    SAMPLE_QUESTIONS.forEach(function (q) { ul.appendChild(el('li', null, q)); });
+  }
+
+  /* ---------- 금지표현 스캐너 ---------- */
+  function scanText() {
+    var text = $('dgCopy').value || '';
+    var out = [];
+    SCAN_RULES.forEach(function (rule) {
+      var m = text.match(rule.re) || [];
+      var uniq = [];
+      m.forEach(function (t) { var s = t.replace(/\s+/g, ' ').trim(); if (s && uniq.indexOf(s) === -1) uniq.push(s); });
+      out.push({ rule: rule, count: m.length, tokens: uniq });
+    });
+    var nums = text.match(NUM_RE) || [];
+    return { rows: out, numCount: nums.length, total: out.reduce(function (a, r) { return a + r.count; }, 0) };
+  }
+  function renderScan() {
+    var res = scanText(), wrap = $('dgScan'); wrap.innerHTML = '';
+    res.rows.forEach(function (r) {
+      var row = el('div', 'dg-scan-row ' + (r.count ? 'hit' : 'ok'));
+      var top = el('div', 'dg-scan-top');
+      top.appendChild(el('span', 'dg-scan-k', r.rule.label));
+      top.appendChild(el('span', 'dg-scan-v', r.count ? ('발견 ' + r.count + '건') : '없음'));
+      row.appendChild(top);
+      if (r.count) {
+        var tk = el('div', 'dg-scan-tokens');
+        r.tokens.slice(0, 12).forEach(function (t) { tk.appendChild(el('span', null, t)); });
+        row.appendChild(tk);
+        row.appendChild(el('p', null, r.rule.tip));
+      }
+      wrap.appendChild(row);
+    });
+    var info = el('div', 'dg-scan-row ' + (res.total ? 'info' : 'ok'));
+    var itop = el('div', 'dg-scan-top');
+    itop.appendChild(el('span', 'dg-scan-k', '수치 표현 점검'));
+    itop.appendChild(el('span', 'dg-scan-v', res.numCount ? ('수치 ' + res.numCount + '개') : '없음'));
+    info.appendChild(itop);
+    info.appendChild(el('p', null, res.numCount
+      ? '숫자를 썼다면 그 옆에 출처 · 시험 조건 · 기간 · 표본(n)을 함께 적었는지 확인하세요. 근거 없는 수치는 표시광고 리스크가 됩니다.'
+      : (res.total ? '금지 표현을 걷어낸 뒤에는 검증 가능한 수치와 조건으로 설득하세요.' : '금지 표현 0건 — 좋습니다. 수치를 넣을 때는 조건과 출처를 함께 적어 주세요.')));
+    wrap.appendChild(info);
+  }
+
+  /* ---------- After ---------- */
+  function renderAfter() {
+    if (!S.after) return;
+    var bb = $('baBefore'), ba = $('baAfter');
+    bb.width = S.W; bb.height = S.H; ba.width = S.W; ba.height = S.H;
+    var bx = bb.getContext('2d'); bx.clearRect(0, 0, S.W, S.H); bx.drawImage(S.img, 0, 0, S.W, S.H);
+    var ax = ba.getContext('2d'); ax.clearRect(0, 0, S.W, S.H); ax.drawImage(S.img, 0, 0, S.W, S.H);
+    if (S.kind === 'sample') {
+      ax.save(); ax.scale(S.W / 860, S.H / 1280);
+      S.pins.forEach(function (p) { if (p.pen === 'red' && p.fixKey && p.fixed !== false) drawSampleFix(ax, p.fixKey); });
+      ax.restore();
+    }
+    S.pins.forEach(function (p) {
+      if (p.pen === 'red' && !p.fixKey && p.fixed !== false && p.fixText && p.fixText.trim()) drawGenericCard(ax, p);
+    });
+    updateAfterUI();
+  }
+
+  function updateAfterUI() {
+    var from = $('dgFrom'), to = $('dgTo'), badge = $('dgAfterBadge');
+    var arrow = document.querySelector('.dg-delta span[aria-hidden]');
+    var unit = document.querySelector('.dg-delta .unit');
+    if (S.kind === 'sample') {
+      var cur = axisScores(), total = sum(cur), base = sum(SAMPLE_BASE);
+      arrow.hidden = false; unit.hidden = false; to.hidden = false; badge.hidden = false;
+      from.textContent = String(base);
+      to.textContent = String(total);
+      badge.textContent = total >= 70 ? '판매 가능 수준' : '보완 필요';
+      badge.className = 'dg-badge ' + (total >= 70 ? 'ok' : 'warn');
+    } else {
+      var chosen = selfChosen(), st = sum(axisScores());
+      arrow.hidden = true; unit.hidden = true; to.hidden = true; badge.hidden = true;
+      from.textContent = chosen ? ('자가 채점 ' + st + '점') : '자가 채점 전';
+    }
+    renderFixList();
+  }
+
+  function renderFixList() {
+    var ul = $('dgFixList'); ul.innerHTML = '';
+    var labels = pinLabels();
+    var fixable = S.pins.filter(function (p) { return p.pen === 'red' && ((p.fixKey) || (p.fixText && p.fixText.trim())); });
+    if (!fixable.length) {
+      ul.appendChild(el('li', 'dg-empty', '아직 수정 제안이 있는 개선 포인트 핀이 없습니다. 핀을 탭해 ‘After 제안 문구’를 적어 주세요.'));
+      return;
+    }
+    fixable.forEach(function (p) {
+      var on = p.fixed !== false;
+      var li = el('li', 'dg-fixitem' + (on ? '' : ' is-off'));
+      var left = el('div');
+      var nm = el('div', 'dg-fix-name');
+      var i = el('i', null, labels[p.id]); nm.appendChild(i); nm.appendChild(el('span', null, (p.title || '').split('—')[0].trim() || '개선 포인트 수정'));
+      left.appendChild(nm);
+      if (p.fixKey) {
+        var beforeMap = { f1: '어깨 위 각질, 두피 모공에서 시작됩니다 (제품명 · 카테고리 없음)', f2: '92% · 가상 시험 데이터(n=32) — 조건 없음', f3: '왼쪽 아래 빈 영역 — 신뢰 근거 없음', f4: '구매하기 → (포함 구성 · 배송/보증 없음)' };
+        left.appendChild(el('p', 'dg-fix-before', 'Before: ' + beforeMap[p.fixKey]));
+        left.appendChild(el('p', 'dg-fix-after', p.fixText || ''));
+      } else {
+        left.appendChild(el('p', 'dg-fix-after', p.fixText || ''));
+      }
+      li.appendChild(left);
+      var b = el('button', 'btn btn-sm btn-outline', on ? '되돌리기' : '다시 적용');
+      b.type = 'button';
+      b.addEventListener('click', function () { p.fixed = !on; renderAfter(); renderScore(); renderPins(); });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- 리포트 ---------- */
+  function scanSummary() {
+    var res = scanText();
+    if (!res.total && !res.numCount) return '금지 표현 0건';
+    var parts = res.rows.map(function (r) { return r.rule.label + ' ' + r.count + '건' + (r.count ? ' (' + r.tokens.slice(0, 5).join(', ') + ')' : ''); });
+    if (res.numCount) parts.push('수치 표현 ' + res.numCount + '개(출처·조건 확인 필요)');
+    return parts.join(' / ');
+  }
+
+  function buildReport() {
+    var L = [], labels = pinLabels();
+    var reds = S.pins.filter(function (p) { return p.pen === 'red'; });
+    var blues = S.pins.filter(function (p) { return p.pen === 'blue'; });
+    L.push('[지오(GEO) 무료 진단하기 — GEO 정밀 진단 리포트]');
+    L.push('· 이미지: ' + (S.kind === 'sample' ? 'DUOSCALE 두피 스케일링 앰플 샘플 01 (가상 제품 Concept Work)' : (S.fileName || '업로드 이미지')));
+    if (S.kind === 'sample') {
+      var cur = axisScores(), total = sum(cur), base = sum(SAMPLE_BASE);
+      L.push('· 총점: ' + base + '점/100 → 개선 포인트 수정 후 ' + total + '점/100 (' + (total >= 70 ? '판매 가능 수준' : '보완 필요') + ')');
+      L.push('· 5축: ' + AXES.map(function (a, i) { return a.name + ' ' + (cur[i] !== SAMPLE_BASE[i] ? SAMPLE_BASE[i] + '→' + cur[i] : cur[i]); }).join(' / '));
+    } else {
+      var chosen = selfChosen(), st = sum(axisScores());
+      L.push('· 자가 채점: ' + (chosen ? st + '점/100 (' + chosen + '/5축 선택)' : '미채점'));
+      if (chosen) L.push('· 5축: ' + AXES.map(function (a, i) { return a.name + ' ' + (S.self[i] != null ? S.self[i] : '-'); }).join(' / '));
+    }
+    L.push('');
+    L.push('■ 개선 포인트 — 고칠 곳 (' + reds.length + '곳)');
+    reds.forEach(function (p) {
+      L.push(labels[p.id] + '. [' + (p.axis != null && AXES[p.axis] ? AXES[p.axis].name : '기타') + '] ' + (p.title || ''));
+      if (p.why) L.push('   ↳ ' + p.why);
+      if (p.fixText) L.push('   → After: ' + p.fixText);
+    });
+    L.push('');
+    L.push('■ 강점 포인트 — 잘한 곳 (' + blues.length + '곳)');
+    blues.forEach(function (p) {
+      L.push(labels[p.id] + '. ' + (p.title || ''));
+      if (p.why) L.push('   ↳ ' + p.why);
+    });
+    if (S.kind === 'sample') {
+      L.push('');
+      L.push('■ 가장 먼저 고칠 3가지');
+      var n = 0;
+      SAMPLE_FIRST3.forEach(function (f) { var p = findPin(f.id); if (!p) return; n++; L.push(n + '. ' + labels[p.id] + ' ' + (p.title || '') + ' — ' + f.why); });
+      L.push('');
+      L.push('■ 고객이 속으로 던지는 질문');
+      SAMPLE_QUESTIONS.forEach(function (q) { L.push('· ' + q); });
+    }
+    L.push('');
+    L.push('■ 카피 금지표현 스캐너: ' + scanSummary());
+    L.push('※ 사전 실무 체크리스트이며 법률 자문이 아닙니다.');
+    L.push('');
+    L.push('— 지오(GEO) 홈페이지 무료 진단하기 · 5개 영역 20문항 100점 만점 · 70점 이상 판매 가능 수준');
+    return L.join('\n');
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 전체 다시 그리기 ---------- */
+  function renderAll() {
+    drawDiagCanvas();
+    renderPins();
+    renderScore();
+    renderLists();
+    renderCurated();
+    renderEditor();
+    renderScan();
+    $('dgFixBtn').disabled = S.pins.filter(function (p) { return p.pen === 'red'; }).length === 0;
+  }
+
+  function enterWork(metaText, copyText) {
+    $('dgWork').hidden = false;
+    $('dgImgMeta').textContent = metaText;
+    S.after = false;
+    S.sel = null;
+    S.pen = 'select';
+    $('dgAfter').hidden = true;
+    $('dgMsg').textContent = '';
+    document.querySelectorAll('.dg-tool').forEach(function (t) { t.classList.toggle('is-on', t.getAttribute('data-pen') === 'select'); });
+    $('dgStage').classList.remove('is-add');
+    $('dgCopy').value = copyText;
+    renderAll();
+    var y = $('dgWork').getBoundingClientRect().top + window.pageYOffset - headerH();
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+
+  function loadSample() {
+    setFileMsg('샘플 이미지를 불러오는 중…', true);
+    var im = new Image();
+    im.onload = function () {
+      S.kind = 'sample'; S.img = im; S.W = im.naturalWidth; S.H = im.naturalHeight;
+      S.pins = samplePins(); S.self = [null, null, null, null, null]; S.fileName = '';
+      $('dgFileInfo').hidden = true;
+      enterWork('DUOSCALE 두피 스케일링 앰플 — 샘플 01 (860×1280) · 가상 제품 Concept Work · 개선 포인트 4곳 · 강점 포인트 2곳 기본 배치', SAMPLE_COPY);
+    };
+    im.onerror = function () { setFileMsg('샘플 이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', false); };
+    im.src = SAMPLE_SRC;
+  }
+
+  function uploadTemplatePins() {
+    function mk(ix, y, axis, title, why, fix) {
+      S.uid++;
+      return { id: 'u' + S.uid + '_t' + ix, pen: 'red', x: 0.5, y: y, axis: axis, fixed: true, custom: true, title: title, why: why, fixText: fix };
+    }
+    return [
+      mk(1, 0.12, 0, '첫 화면 후킹 — 무엇을 · 누구에게 · 왜인지 3초 안에 보이나요?', '첫 화면에 제품 카테고리와 핵심 혜택이 한눈에 들어와야 합니다. 이 핀을 탭해 이 위치의 지적을 적어 보세요.', '첫 화면에 [제품 카테고리 + 핵심 수치 + 누구에게] 한 줄 추가'),
+      mk(2, 0.36, 2, '신뢰 근거 — 후기 · 시험 조건 · 교환 정책이 있나요?', '가격을 보기 전에 믿을 근거가 있어야 합니다. 실제 후기 수 · 시험 조건 · 배송·환불 정책으로 교체해 보세요.', '구매 전 확인 카드: 시험 조건(n=?) · 후기 · 교환·환불 정책 추가'),
+      mk(3, 0.62, 4, '숫자와 구체성 — 수치에 조건 · 출처가 붙어 있나요?', '“몇 % · 몇 명 · 며칠” 같은 숫자 옆에 시험 조건과 기간, 표본(n)을 함께 적었는지 확인하세요.', '수치 옆에 조건 추가 — 예: “92%” → “사용 1회 직후 면적 비교 · n=32 · 개인차 있음”'),
+      mk(4, 0.90, 3, '구매 버튼 — 포함 구성 · 보장 문구가 있나요?', '구매 버튼에 무엇이 포함되고 언제 오며 교환·환불이 되는지 적었는지 확인하세요.', '버튼 문구를 “세트 담기 · [가격] → / 1~2일 배송 · 30일 교환·환불”처럼 혜택·보장 문구로 교체')
+    ];
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { setFileMsg('이미지 파일(JPG · PNG · WebP)만 올릴 수 있습니다.', false); return; }
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () {
+      var maxW = 860;
+      var scale = Math.min(1, maxW / im.naturalWidth);
+      var w = Math.max(1, Math.round(im.naturalWidth * scale));
+      var h = Math.max(1, Math.round(im.naturalHeight * scale));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+      var q = 0.9, data = c.toDataURL('image/jpeg', q);
+      while (data.length * 0.75 > 1.5 * 1024 * 1024 && q > 0.42) { q -= 0.08; data = c.toDataURL('image/jpeg', q); }
+      var bytes = Math.round(data.length * 0.75);
+      var comp = new Image();
+      comp.onload = function () {
+        URL.revokeObjectURL(url);
+        S.kind = 'upload'; S.img = comp; S.W = comp.naturalWidth; S.H = comp.naturalHeight;
+        S.fileName = file.name; S.self = [null, null, null, null, null]; S.uid = 0;
+        S.pins = uploadTemplatePins();
+        var info = '내 이미지: ' + file.name + ' · 원본 ' + fmtKB(file.size) + ' (' + im.naturalWidth + '×' + im.naturalHeight + ') → '
+          + w + '×' + h + ' · ' + fmtKB(bytes) + ' (JPEG ' + Math.round(q * 100) + '%)로 경량화';
+        setFileMsg(info, true);
+        enterWork(info, '');
+        $('dgCopy').value = '';
+        renderScan();
+      };
+      comp.src = data;
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); setFileMsg('이미지를 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.', false); };
+    im.src = url;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $('dgSampleBtn').addEventListener('click', loadSample);
+
+  $('dgFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (f) handleFile(f);
+    this.value = '';
+  });
+  var drop = $('dgDrop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-drag'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-drag'); }); });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+
+  document.querySelectorAll('.dg-tool').forEach(function (t) {
+    t.addEventListener('click', function () {
+      S.pen = t.getAttribute('data-pen');
+      document.querySelectorAll('.dg-tool').forEach(function (x) { x.classList.toggle('is-on', x === t); });
+      $('dgStage').classList.toggle('is-add', S.pen !== 'select');
+    });
+  });
+
+  $('dgStage').addEventListener('click', function (ev) {
+    if (S.pen !== 'red' && S.pen !== 'blue') { selectPin(null); return; }
+    var r = dc.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var x = clamp((ev.clientX - r.left) / r.width, 0.02, 0.98);
+    var y = clamp((ev.clientY - r.top) / r.height, 0.02, 0.98);
+    addPin(S.pen, x, y);
+  });
+
+  $('dgEdTitle').addEventListener('input', function () { var p = findPin(S.sel); if (!p) return; p.title = this.value; renderPins(); renderLists(); });
+  $('dgEdWhy').addEventListener('input', function () { var p = findPin(S.sel); if (!p) return; p.why = this.value; renderLists(); });
+  $('dgEdAxis').addEventListener('change', function () { var p = findPin(S.sel); if (!p) return; p.axis = parseInt(this.value, 10); renderLists(); });
+  $('dgEdFix').addEventListener('input', function () {
+    var p = findPin(S.sel); if (!p) return;
+    p.fixText = this.value; renderLists();
+    if (S.after) renderAfter();
+  });
+  $('dgEdDel').addEventListener('click', function () {
+    var p = findPin(S.sel); if (!p) return;
+    S.pins = S.pins.filter(function (x) { return x.id !== p.id; });
+    S.sel = null;
+    renderAll();
+    if (S.after) renderAfter();
+  });
+
+  $('dgCopy').addEventListener('input', renderScan);
+  $('dgDemoCopy').addEventListener('click', function () { $('dgCopy').value = DEMO_SCAN_COPY; renderScan(); });
+  $('dgClearCopy').addEventListener('click', function () { $('dgCopy').value = ''; renderScan(); });
+
+  $('dgFixBtn').addEventListener('click', function () {
+    if (S.kind === 'sample') {
+      var anyFix = S.pins.some(function (p) { return p.pen === 'red' && (p.fixKey || (p.fixText && p.fixText.trim())); });
+      if (!anyFix) {
+        $('dgAfter').hidden = false;
+        $('dgMsg').textContent = '수정할 개선 포인트 핀이 없습니다. 개선 포인트 핀을 추가하거나 After 제안 문구를 적어 주세요.';
+        return;
+      }
+    } else {
+      var anyFixU = S.pins.some(function (p) { return p.pen === 'red' && p.fixText && p.fixText.trim(); });
+      if (!anyFixU) {
+        $('dgAfter').hidden = false;
+        $('dgMsg').textContent = '개선 포인트 핀에 ‘After 제안 문구’를 먼저 적어 주세요. 적은 문구가 수정본(After)에 카드로 표시됩니다.';
+        return;
+      }
+    }
+    S.after = true;
+    S.pins.forEach(function (p) { if (p.pen === 'red') p.fixed = true; });
+    $('dgMsg').textContent = '';
+    if (S.kind === 'sample') {
+      $('dgAfterMeta').textContent = '개선 포인트로 짚은 4구간만 고친 After입니다(부분 맞춤 수정 — 첫 화면 카피 · 숫자 조건 · 신뢰 근거 카드 · 구매 버튼). 나머지 구간은 원본 그대로 두었습니다. 슬라이더를 좌우로 움직여 비교해 보세요.';
+    } else {
+      $('dgAfterMeta').textContent = '개선 포인트 핀에 적은 After 제안을 원본 위에 카드로 겹친 수정 제안입니다. 슬라이더를 좌우로 움직여 Before와 비교해 보세요. 실제 이미지 전면 리디자인은 의뢰서 접수 후 진행합니다.';
+    }
+    $('dgAfter').hidden = false;
+    renderAfter();
+    renderScore();
+    renderPins();
+    $('baRange').value = 50;
+    $('baStage').style.setProperty('--ba', '50%');
+    var y = $('dgAfter').getBoundingClientRect().top + window.pageYOffset - headerH();
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+
+  $('baRange').addEventListener('input', function () {
+    $('baStage').style.setProperty('--ba', this.value + '%');
+  });
+
+  $('dgDownload').addEventListener('click', function () {
+    if (!S.after) return;
+    try {
+      var out = document.createElement('canvas'); out.width = S.W; out.height = S.H;
+      out.getContext('2d').drawImage($('baAfter'), 0, 0);
+      var url = out.toDataURL('image/jpeg', 0.92);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (S.kind === 'sample' ? 'geo-duoscale-after' : 'geo-diagnosis-after') + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+      setMsg('수정본 이미지(After)를 JPG로 저장했습니다.');
+    } catch (e) {
+      setMsg('이미지 저장이 브라우저에서 막혔습니다. 화면을 길게 눌러 이미지로 저장해 주세요.');
+    }
+  });
+
+  $('dgCopyReport').addEventListener('click', function () {
+    var text = buildReport();
+    function done(ok) { setMsg(ok ? '진단 리포트 전체를 복사했습니다. 크몽 메시지 · 카톡 · 의뢰서에 붙여넣어 보세요.' : '자동 복사가 안 됐습니다. 다시 한 번 눌러 주세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+
+  $('dgFillForm').addEventListener('click', function () {
+    var sel = document.getElementById('req-package');
+    if (sel) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value.indexOf('무료 진단하기') === 0) { sel.selectedIndex = i; break; }
+      }
+    }
+    var memo = document.getElementById('req-memo');
+    if (memo) memo.value = buildReport();
+    var msg = document.getElementById('req-msg');
+    if (msg) { msg.textContent = '무료 진단하기 결과를 의뢰서 ‘희망 패키지 = 무료 진단하기’와 ‘요청사항’에 넣었습니다. 성함 · 연락처를 적고 보내 주세요.'; msg.className = 'req-msg ok'; }
+    var req = document.getElementById('request');
+    if (req) req.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMsg('의뢰서에 자동으로 채웠습니다. 아래 의뢰서에서 성함 · 연락처를 적고 보내 주세요.');
+  });
+})();
 </script>
 
 </body>
