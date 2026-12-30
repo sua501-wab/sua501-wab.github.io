@@ -749,6 +749,41 @@ section[id],div[id]{scroll-margin-top:64px}
   .dg-fixitem .btn{justify-self:start}
 }
 
+/* ===== 의뢰서 9항목 카드형 (새 의뢰 화면 구성) ===== */
+.req-platgrid{display:flex;flex-wrap:wrap;gap:7px}
+.req-plat{position:relative;display:inline-flex;align-items:center;padding:8px 13px;border-radius:999px;border:1px solid var(--line-2);background:#fbfcfe;cursor:pointer;font-size:.8rem;line-height:1.3;color:var(--ink-2);user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s}
+.req-plat input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.req-plat b{font-weight:800;color:var(--ink)}
+.req-plat small{margin-left:4px;font-size:.68rem;font-weight:600;color:var(--muted)}
+.req-plat:hover{border-color:var(--brand)}
+.req-plat:has(input:checked){border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.req-plat:has(input:checked) b{color:var(--brand-ink)}
+.req-plat:has(input:focus-visible){outline:3px solid #8ea2ff;outline-offset:2px}
+.req-auditband{display:flex;align-items:flex-start;gap:9px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#f6f1e3;border:1px solid #eadfc4;font-size:.82rem;line-height:1.5;color:var(--ink-2);cursor:pointer;user-select:none;-webkit-user-select:none}
+.req-auditband input{width:17px;height:17px;margin:1px 0 0;accent-color:var(--brand);flex:none}
+.req-auditband b{color:var(--ink)}
+.req-pkggrid{display:grid;gap:8px;grid-template-columns:1fr}
+@media (min-width:600px){.req-pkggrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:780px){.req-pkggrid{grid-template-columns:repeat(3,1fr)}}
+.req-pkg{position:relative;display:block;cursor:pointer;min-width:0}
+.req-pkg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.req-pkg .rp-body{position:relative;display:flex;flex-direction:column;gap:3px;height:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line-2);background:#fff;transition:border-color .15s,background .15s,box-shadow .15s}
+.req-pkg .rp-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.req-pkg b{font-size:.86rem;font-weight:800;letter-spacing:-.01em;color:var(--ink);line-height:1.3}
+.req-pkg em{font-style:normal;font-size:.78rem;font-weight:800;color:#c2410c;white-space:nowrap}
+.req-pkg small{font-size:.69rem;line-height:1.45;color:var(--muted)}
+.req-pkg:hover .rp-body{border-color:var(--brand)}
+.req-pkg.is-featured .rp-body{background:#fff8ec;border-color:#e9c27a}
+.req-pkg:has(input:checked) .rp-body{border-color:var(--brand);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--brand)}
+.req-pkg.is-featured:has(input:checked) .rp-body{background:#fff3df;border-color:#d99b2b;box-shadow:inset 0 0 0 1px #d99b2b}
+.req-pkg:has(input:checked) b{color:var(--brand-ink)}
+.req-pkg:has(input:focus-visible) .rp-body{outline:3px solid #8ea2ff;outline-offset:2px}
+.req-tip{margin:8px 0 0;font-size:.76rem;font-weight:700;line-height:1.55;color:var(--brand-ink)}
+.req-tip:empty{display:none}
+.req-notice{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#f8f9fc;border:1px solid var(--line)}
+.req-notice b{display:block;margin-bottom:3px;font-size:.8rem;letter-spacing:-.01em;color:var(--ink)}
+.req-notice p{margin:0;font-size:.8rem;line-height:1.6;color:var(--ink-2)}
+
 /* 작은 화면 보정 */
 @media (max-width:400px){
   .section-title{font-size:1.42rem}
@@ -2586,69 +2621,89 @@ section[id],div[id]{scroll-margin-top:64px}
     <p class="contact-lead"><a href="#diagnosis" style="color:#c9d4ff;font-weight:700">무료 진단하기</a>에서 받은 결과를 아래 의뢰서에 자동으로 채우거나, 상품 링크 · 제품 설명을 적어 보내주시면 개선 포인트와 강점 포인트를 정리해 드립니다. 이미 패키지를 정하셨다면 바로 의뢰하셔도 됩니다.</p>
 
     <div class="req-card" id="request">
-      <h3>의뢰서 작성</h3>
-      <p class="req-intro">작성한 내용은 <b>① 메일로 보내기</b> 또는 <b>② 정리해서 복사</b>로 보내실 수 있습니다. <span class="req-req" aria-hidden="true">*</span> 표시는 꼭 적어 주세요.</p>
+      <h3>지오(GEO) 의뢰서</h3>
+      <p class="req-intro">홈페이지 의뢰서 9항목 그대로예요. <span class="req-req" aria-hidden="true">*</span> 표시는 필수입니다. 2곳 이상이면 PREMIUM이 기본이에요.</p>
 
       <form id="request-form" novalidate>
         <div class="req-grid">
           <div class="req-field">
-            <label for="req-name">성함 / 브랜드명 <span class="req-req" aria-hidden="true">*</span></label>
+            <label for="req-name">1. 성함 / 브랜드명 <span class="req-req" aria-hidden="true">*</span></label>
             <input id="req-name" name="name" type="text" autocomplete="name" placeholder="예: 한수아팀장 / 지오 (GEO)" required>
           </div>
           <div class="req-field">
-            <label for="req-contact">연락처 (이메일 또는 휴대폰) <span class="req-req" aria-hidden="true">*</span></label>
+            <label for="req-contact">2. 연락처 (이메일 또는 휴대폰) <span class="req-req" aria-hidden="true">*</span></label>
             <input id="req-contact" name="contact" type="text" placeholder="예: hello@brand.com / 010-0000-0000" required>
           </div>
         </div>
 
         <fieldset class="req-field req-fieldset">
-          <legend>판매 플랫폼 <span class="req-hint">(복수 선택 가능)</span></legend>
-          <div class="req-chips">
-            <label class="req-chip"><input type="checkbox" name="platform" value="스마트스토어"><span>스마트스토어</span></label>
-            <label class="req-chip"><input type="checkbox" name="platform" value="쿠팡"><span>쿠팡</span></label>
-            <label class="req-chip"><input type="checkbox" name="platform" value="자사몰"><span>자사몰</span></label>
-            <label class="req-chip"><input type="checkbox" name="platform" value="와디즈"><span>와디즈</span></label>
-            <label class="req-chip"><input type="checkbox" name="platform" value="글로벌(아마존·쇼피파이 등)"><span>글로벌(아마존·쇼피파이 등)</span></label>
+          <legend>3. 판매 플랫폼 (복수 선택 가능) <span class="req-req" aria-hidden="true">*</span></legend>
+          <div class="req-platgrid">
+            <label class="req-plat"><input type="checkbox" name="platform" value="스마트스토어 860px"><span><b>스마트스토어</b><small>860px</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="쿠팡 780px"><span><b>쿠팡</b><small>780px</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="자사몰 860/390 반응형"><span><b>자사몰</b><small>860/390 반응형</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="와디즈 펀딩 페이지"><span><b>와디즈</b><small>펀딩 페이지</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="아마존 A+ 모듈"><span><b>아마존</b><small>A+ 모듈</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="쇼피파이 390px 반응형"><span><b>쇼피파이</b><small>390px 반응형</small></span></label>
+            <label class="req-plat"><input type="checkbox" name="platform" value="큐텐/쇼피 모바일 세로형"><span><b>큐텐/쇼피</b><small>모바일 세로형</small></span></label>
           </div>
         </fieldset>
+
+        <label class="req-auditband">
+          <input type="checkbox" name="audit" value="광고비 새는 곳 진단 (CSV 보고서 기반)">
+          <span><b>4. 함께 받을 무료 진단</b> — 광고비 새는 곳 진단 (CSV 보고서 기반 · 광고 계정 연동 없음)</span>
+        </label>
 
         <fieldset class="req-field req-fieldset">
-          <legend>함께 받을 무료 진단 <span class="req-hint">(선택 · 광고 계정 연동 없음)</span></legend>
-          <div class="req-chips">
-            <label class="req-chip"><input type="checkbox" name="audit" value="광고비 새는 곳 진단 (CSV 보고서 기반)"><span>광고비 새는 곳 진단 (CSV 보고서 기반)</span></label>
+          <legend>5. 희망 패키지 <span class="req-req" aria-hidden="true">*</span></legend>
+          <div class="req-pkggrid">
+            <label class="req-pkg">
+              <input type="radio" name="package" value="무료 진단하기 (무료)">
+              <span class="rp-body"><span class="rp-top"><b>무료 진단하기</b><em>무료</em></span><small>5축 100점 정밀 진단 + 개선 포인트 제안 · 1–2일 · 수정 0회</small></span>
+            </label>
+            <label class="req-pkg">
+              <input type="radio" name="package" value="광고비 진단만 (무료 · CSV 기반)">
+              <span class="rp-body"><span class="rp-top"><b>광고비 진단만</b><em>무료</em></span><small>CSV 기반 새는 광고비 5가지 점검 · 2일 · 수정 0회</small></span>
+            </label>
+            <label class="req-pkg">
+              <input type="radio" name="package" value="STANDARD (79,000원)">
+              <span class="rp-body"><span class="rp-top"><b>STANDARD</b><em>79,000원</em></span><small>1곳 · 5섹션 · 분할 이미지 · 3일 · 수정 1회</small></span>
+            </label>
+            <label class="req-pkg is-featured">
+              <input type="radio" name="package" value="DELUXE (159,000원)" checked>
+              <span class="rp-body"><span class="rp-top"><b>DELUXE · 주력</b><em>159,000원</em></span><small>1곳 · 6–8섹션 · 비교표 · 썸네일 1종 · 5일 · 수정 2회</small></span>
+            </label>
+            <label class="req-pkg">
+              <input type="radio" name="package" value="PREMIUM (259,000원)">
+              <span class="rp-body"><span class="rp-top"><b>PREMIUM</b><em>259,000원</em></span><small>2곳 동시 · HTML·FAQ · 업로드 가이드 · 7일 · 수정 3회</small></span>
+            </label>
           </div>
+          <p class="req-tip" id="req-pkg-tip" role="status" aria-live="polite"></p>
         </fieldset>
 
-        <div class="req-grid">
-          <div class="req-field">
-            <label for="req-package">희망 패키지</label>
-            <select id="req-package" name="package">
-              <option value="무료 진단하기">무료 진단하기 (아직 패키지 미정)</option>
-              <option value="광고비 새는 곳 진단 (CSV 기반 · 무료)">광고비 새는 곳 진단만 (CSV 기반 · 무료)</option>
-              <option value="STANDARD (79,000원)">STANDARD · 79,000원</option>
-              <option value="DELUXE (159,000원)">DELUXE · 159,000원 (주력)</option>
-              <option value="PREMIUM (259,000원)">PREMIUM · 259,000원</option>
-            </select>
-          </div>
-          <div class="req-field">
-            <label for="req-link">제품 링크 <span class="req-hint">(선택)</span></label>
-            <input id="req-link" name="link" type="url" placeholder="https://smartstore.naver.com/...">
-          </div>
+        <div class="req-field">
+          <label for="req-link">6. 제품 링크 <span class="req-hint">(선택)</span></label>
+          <input id="req-link" name="link" type="url" placeholder="예: https://smartstore.naver.com/...">
         </div>
 
         <div class="req-field">
-          <label for="req-desc">제품 설명 <span class="req-hint">(링크가 없으면 제품명 · 특징 · 타깃을 적어 주세요)</span></label>
-          <textarea id="req-desc" name="desc" rows="3" placeholder="제품명 · 핵심 특징 · 타깃 고객 · 가격대 등 편하게 적어 주세요. 판매 중인 상세페이지 링크가 있으면 함께 적어 주셔도 좋아요."></textarea>
+          <label for="req-desc">7. 제품 설명 <span class="req-hint">(링크가 없으면 제품명 · 특징 · 타깃을 적어 주세요)</span> <span class="req-req" aria-hidden="true">*</span></label>
+          <textarea id="req-desc" name="desc" rows="3" placeholder="제품명 · 핵심 특징 · 타깃 고객 · 가격대를 편하게 적어 주세요. 성분·스펙·용량, 핵심 장점 1~3줄, 자주 받는 질문이 있으면 함께 적어 주시면 좋아요."></textarea>
         </div>
 
         <div class="req-field">
-          <label for="req-memo">요청사항 <span class="req-hint">(선택)</span></label>
+          <label for="req-memo">8. 요청사항 <span class="req-hint">(선택)</span></label>
           <textarea id="req-memo" name="memo" rows="3" placeholder="원하는 톤 · 참고 레퍼런스 · 희망 일정 · 궁금한 점"></textarea>
         </div>
 
+        <div class="req-notice">
+          <b>9. 안내</b>
+          <p>보내주신 내용은 진단 · 상담 용도로만 확인하고 1~2일 안에 회신드려요. 사진 · 로고 원본은 상담 후에 편하게 주셔도 됩니다. 아래 <b>지오(GEO)에게 의뢰서 맡기기</b>를 누르면 메일 앱으로 의뢰서가 열리고, <b>의뢰서 요약 복사하기</b>를 누르면 크몽 메시지 · 카톡에 붙여넣을 요약이 만들어집니다.</p>
+        </div>
+
         <div class="req-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="req-mail">① 메일로 의뢰서 보내기</button>
-          <button type="button" class="btn btn-outline btn-lg" id="req-summarize">② 의뢰서 정리해서 보기/복사</button>
+          <button type="button" class="btn btn-primary btn-lg" id="req-mail">지오(GEO)에게 의뢰서 맡기기 — 메일로 보내기</button>
+          <button type="button" class="btn btn-outline btn-lg" id="req-summarize">의뢰서 요약 복사하기</button>
         </div>
         <p class="req-msg" id="req-msg" role="status" aria-live="polite"></p>
 
@@ -2661,8 +2716,6 @@ section[id],div[id]{scroll-margin-top:64px}
           <p class="req-copy-msg" id="req-copy-msg" role="status" aria-live="polite"></p>
         </div>
       </form>
-
-      <p class="contact-note">보내주신 내용은 진단 · 상담 용도로만 확인하고, 1~2일 안에 회신드립니다. 사진 · 로고 원본은 상담 후 편하게 주셔도 됩니다.</p>
     </div>
   </div>
 </section>
@@ -2750,7 +2803,8 @@ section[id],div[id]{scroll-margin-top:64px}
     if (!form) return;
     var nameEl = document.getElementById("req-name");
     var contactEl = document.getElementById("req-contact");
-    var pkgEl = document.getElementById("req-package");
+    var pkgEls = Array.prototype.slice.call(form.querySelectorAll('input[name="package"]'));
+    function selectedPkg() { for (var i = 0; i < pkgEls.length; i++) if (pkgEls[i].checked) return pkgEls[i].value; return ""; }
     var linkEl = document.getElementById("req-link");
     var descEl = document.getElementById("req-desc");
     var memoEl = document.getElementById("req-memo");
@@ -2774,7 +2828,7 @@ section[id],div[id]{scroll-margin-top:64px}
         contact: contactEl.value.trim(),
         platforms: platforms,
         audits: audits,
-        pkg: pkgEl.value,
+        pkg: selectedPkg(),
         link: linkEl.value.trim(),
         desc: descEl.value.trim(),
         memo: memoEl.value.trim()
@@ -2784,7 +2838,9 @@ section[id],div[id]{scroll-margin-top:64px}
       if (!d.name) return "성함 / 브랜드명을 적어 주세요.";
       if (!d.contact) return "연락처(이메일 또는 휴대폰)를 적어 주세요.";
       if (!/^([^@\s]+@[^@\s]+\.[^@\s]+|[0-9+\-\s()]{8,})$/.test(d.contact)) return "연락처는 이메일 또는 휴대폰 번호 형식으로 적어 주세요.";
-      if (!d.platforms.length && !d.link && !d.desc) return "판매 플랫폼을 고르시거나, 제품 링크·제품 설명을 적어 주세요.";
+      if (!d.platforms.length) return "3. 판매 플랫폼을 하나 이상 골라 주세요.";
+      if (!d.pkg) return "5. 희망 패키지를 골라 주세요.";
+      if (!d.link && !d.desc) return "7. 제품 설명을 적어 주세요. 링크가 있으면 링크만 적어도 됩니다.";
       return "";
     }
     function oneLine(t) { return t.replace(/\s*\n\s*/g, " / "); }
@@ -2857,12 +2913,27 @@ section[id],div[id]{scroll-margin-top:64px}
     document.querySelectorAll("[data-pkg]").forEach(function (el) {
       el.addEventListener("click", function () {
         var pkg = el.getAttribute("data-pkg");
-        for (var i = 0; i < pkgEl.options.length; i++) {
-          if (pkgEl.options[i].value.indexOf(pkg) === 0) pkgEl.selectedIndex = i;
+        for (var i = 0; i < pkgEls.length; i++) {
+          if (pkgEls[i].value.indexOf(pkg) === 0) {
+            pkgEls[i].checked = true;
+            pkgEls[i].dispatchEvent(new Event("change", { bubbles: true }));
+          }
         }
-        setMsg(pkg + " 패키지가 선택되었습니다. 내용을 확인하고 보내 주세요.", true);
+        setMsg(pkg + " 패키지 카드가 선택되었습니다. 내용을 확인하고 보내 주세요.", true);
       });
     });
+
+    /* 3번 플랫폼 2곳 이상 선택 → PREMIUM 안내 팁 */
+    var platEls = Array.prototype.slice.call(form.querySelectorAll('input[name="platform"]'));
+    var tipEl = document.getElementById("req-pkg-tip");
+    function updatePlatTip() {
+      var n = platEls.filter(function (c) { return c.checked; }).length;
+      if (!tipEl) return;
+      if (n >= 2) tipEl.textContent = "2곳 이상 선택하셨네요 — PREMIUM이 기본이에요: 2곳 동시 맞춤 · HTML·FAQ · 업로드 가이드 · 7일 · 수정 3회";
+      else tipEl.textContent = "";
+    }
+    platEls.forEach(function (c) { c.addEventListener("change", updatePlatTip); });
+    updatePlatTip();
   })();
 </script>
 <script>
@@ -3665,16 +3736,18 @@ section[id],div[id]{scroll-margin-top:64px}
   });
 
   $('dgFillForm').addEventListener('click', function () {
-    var sel = document.getElementById('req-package');
-    if (sel) {
-      for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value.indexOf('무료 진단하기') === 0) { sel.selectedIndex = i; break; }
+    var pkgRadios = document.querySelectorAll('input[name="package"]');
+    for (var i = 0; i < pkgRadios.length; i++) {
+      if (pkgRadios[i].value.indexOf('무료 진단하기') === 0) {
+        pkgRadios[i].checked = true;
+        pkgRadios[i].dispatchEvent(new Event('change', { bubbles: true }));
+        break;
       }
     }
     var memo = document.getElementById('req-memo');
     if (memo) memo.value = buildReport();
     var msg = document.getElementById('req-msg');
-    if (msg) { msg.textContent = '무료 진단하기 결과를 의뢰서 ‘희망 패키지 = 무료 진단하기’와 ‘요청사항’에 넣었습니다. 성함 · 연락처를 적고 보내 주세요.'; msg.className = 'req-msg ok'; }
+    if (msg) { msg.textContent = '무료 진단하기 결과를 의뢰서 5번 ‘희망 패키지 = 무료 진단하기’ 카드와 8번 ‘요청사항’에 넣었습니다. 1~3번 · 7번을 채우고 보내 주세요.'; msg.className = 'req-msg ok'; }
     var req = document.getElementById('request');
     if (req) req.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setMsg('의뢰서에 자동으로 채웠습니다. 아래 의뢰서에서 성함 · 연락처를 적고 보내 주세요.');
