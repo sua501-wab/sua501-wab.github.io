@@ -13,6 +13,7 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
 
 <!--
   ============================================================================
@@ -584,6 +585,9 @@ section[id],div[id]{scroll-margin-top:64px}
 .dg-sub:first-child{margin-top:0}
 .dg-sub span{font-size:.72rem;font-weight:800;color:var(--muted)}
 .dg-sub .dg-hint-inline{padding:2px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:.64rem}
+.dg-mark-tag{padding:2px 8px;border-radius:6px;font-size:.66rem!important;font-weight:800!important;letter-spacing:-.01em}
+.dg-mark-tag.red{background:var(--bad-soft);color:#b91c1c}
+.dg-mark-tag.blue{background:#e8efff;color:#1d4ed8}
 .dg-upload{display:grid;gap:10px}
 @media (min-width:640px){.dg-upload{grid-template-columns:1fr 1fr}}
 .dg-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:20px 14px;border-radius:16px;border:1.5px dashed var(--line-2);background:#f8f9fc;text-align:center;font-size:.78rem;color:var(--ink-2);cursor:pointer;line-height:1.55;transition:border-color .15s,background .15s}
@@ -621,12 +625,22 @@ section[id],div[id]{scroll-margin-top:64px}
 .dg-stage.is-add{cursor:crosshair}
 .dg-stage canvas{display:block;width:100%;height:auto}
 .dg-pins{position:absolute;inset:0}
-.dg-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff;font-size:.7rem;font-weight:900;color:#fff;line-height:1;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .12s ease,box-shadow .12s ease;letter-spacing:0}
-.dg-pin.red{background:#e02424}
-.dg-pin.blue{background:#2563eb}
-.dg-pin:hover,.dg-pin.is-sel{transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 0 4px rgba(59,91,255,.4),0 4px 12px rgba(0,0,0,.4);z-index:2}
-.dg-pin.is-off{opacity:.45;text-decoration:line-through}
-.dg-pin.small{position:static;transform:none;width:26px;height:26px;flex:none;box-shadow:none;font-size:.66rem}
+.dg-pin{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;padding:0;border:0;border-radius:0;background:transparent;line-height:0;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(15,23,42,.26));transition:transform .12s ease,filter .12s ease;letter-spacing:0}
+.dg-pin svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dg-pin.red{background:transparent}
+.dg-pin.blue{background:transparent}
+.dg-pin.red .dg-s1,.dg-pin.red .dg-s2,.dg-pin.red .dg-s3,.dg-pin.red .dg-deco{stroke:#d92626;fill:none}
+.dg-pin.blue .dg-s1,.dg-pin.blue .dg-s2,.dg-pin.blue .dg-s3,.dg-pin.blue .dg-deco{stroke:#1d5fd8;fill:none}
+.dg-pin .dg-s1,.dg-pin .dg-s2,.dg-pin .dg-s3,.dg-pin .dg-deco{stroke-linecap:round;stroke-linejoin:round}
+.dg-pin .dg-s1{stroke-width:5.8;opacity:.92}
+.dg-pin .dg-s2{stroke-width:3.2;opacity:.8}
+.dg-pin .dg-s3{stroke-width:2;opacity:.6}
+.dg-pin .dg-deco{stroke-width:3.5;opacity:.9}
+.dg-pin .dg-num{font-family:"Gaegu","Nanum Pen Script","Comic Sans MS","Segoe Print",cursive;font-weight:700;stroke:none;letter-spacing:-.03em}
+.dg-pin.red .dg-num{fill:#d92626}
+.dg-pin.blue .dg-num{fill:#1d5fd8}
+.dg-pin:hover,.dg-pin.is-sel{transform:translate(-50%,-50%) scale(1.14);filter:drop-shadow(0 0 5px rgba(59,91,255,.7)) drop-shadow(0 2px 3px rgba(15,23,42,.32));z-index:3}
+.dg-pin.is-off{opacity:.38}
 .dg-editor{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid #cfd8ff;background:#f6f8ff}
 .dg-ed-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .dg-ed-head b{font-size:.84rem;letter-spacing:-.01em}
@@ -668,9 +682,18 @@ section[id],div[id]{scroll-margin-top:64px}
 .dg-pinitem p{margin:2px 0 0;font-size:.74rem;line-height:1.55;color:var(--ink-2)}
 .dg-pinitem .dg-pin-after{margin-top:4px;font-size:.73rem;font-weight:700;line-height:1.5;color:var(--ok)}
 .dg-pinitem .dg-pin-after::before{content:"After → ";font-weight:800}
-.dg-pinmini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:.64rem;font-weight:900;flex:none;line-height:1}
-.dg-pinmini.red{background:#e02424}
-.dg-pinmini.blue{background:#2563eb}
+.dg-pinmini{display:inline-block;width:30px;height:30px;flex:none;line-height:0}
+.dg-pinmini svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dg-pinmini.red .dg-s1,.dg-pinmini.red .dg-s2,.dg-pinmini.red .dg-s3,.dg-pinmini.red .dg-deco{stroke:#d92626;fill:none}
+.dg-pinmini.blue .dg-s1,.dg-pinmini.blue .dg-s2,.dg-pinmini.blue .dg-s3,.dg-pinmini.blue .dg-deco{stroke:#1d5fd8;fill:none}
+.dg-pinmini .dg-s1,.dg-pinmini .dg-s2,.dg-pinmini .dg-s3,.dg-pinmini .dg-deco{stroke-linecap:round;stroke-linejoin:round}
+.dg-pinmini .dg-s1{stroke-width:5.8;opacity:.92}
+.dg-pinmini .dg-s2{stroke-width:3.2;opacity:.8}
+.dg-pinmini .dg-s3{stroke-width:2;opacity:.6}
+.dg-pinmini .dg-deco{stroke-width:3.5;opacity:.9}
+.dg-pinmini .dg-num{font-family:"Gaegu","Nanum Pen Script","Comic Sans MS","Segoe Print",cursive;font-weight:700;stroke:none;letter-spacing:-.03em}
+.dg-pinmini.red .dg-num{fill:#d92626}
+.dg-pinmini.blue .dg-num{fill:#1d5fd8}
 .dg-empty{margin:0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line-2);font-size:.76rem;color:var(--muted);line-height:1.55}
 
 /* 가장 먼저 고칠 3가지 · 고객 질문 */
@@ -2376,7 +2399,7 @@ section[id],div[id]{scroll-margin-top:64px}
 
       <details class="faq-item">
         <summary><span class="faq-q">Q.</span><span>무료 진단하기는 어떻게 받고, 무엇을 알려주나요?</span><span class="chev" aria-hidden="true"></span></summary>
-        <div class="faq-a"><p>위 <b>무료 진단하기</b>에서 상세페이지 캡처를 올리거나 <b>DUOSCALE 샘플로 체험</b>을 누르면 바로 확인할 수 있습니다. 고칠 곳(개선 포인트)에는 빨간 번호 핀, 잘한 곳(강점 포인트)에는 파란 번호 핀을 찍어 <b>5개 영역 20문항 · 100점 만점</b>으로 채점하고, 가장 먼저 고칠 3가지 · 고객이 속으로 던지는 질문 · 고칠 문구를 짚어 드립니다. <b>개선 포인트 바로 수정하기</b>를 누르면 짚은 구간만 바꾼 After를 Before/After로 비교하고 JPG로 저장할 수 있으며, <b>의뢰서 자동 채우기</b>로 결과를 의뢰서에 바로 옮길 수 있습니다. 내 이미지를 올리면 5축 자가 채점과 핀 첨삭을 직접 해 볼 수 있고, 정밀 판독 · 전면 리디자인은 의뢰서 접수 후 진행합니다. 무료이며, 진단만 받고 진행하지 않으셔도 됩니다.</p></div>
+        <div class="faq-a"><p>위 <b>무료 진단하기</b>에서 상세페이지 캡처를 올리거나 <b>DUOSCALE 샘플로 체험</b>을 누르면 바로 확인할 수 있습니다. 고칠 곳(개선 포인트)에는 빨간색 유성펜 손그림 마킹, 잘한 곳(강점 포인트)에는 파란색 유성펜 손그림 마킹을 그어 <b>5개 영역 20문항 · 100점 만점</b>으로 채점하고, 가장 먼저 고칠 3가지 · 고객이 속으로 던지는 질문 · 고칠 문구를 짚어 드립니다. <b>개선 포인트 바로 수정하기</b>를 누르면 짚은 구간만 바꾼 After를 Before/After로 비교하고 JPG로 저장할 수 있으며, <b>의뢰서 자동 채우기</b>로 결과를 의뢰서에 바로 옮길 수 있습니다. 내 이미지를 올리면 5축 자가 채점과 손그림 마킹 첨삭을 직접 해 볼 수 있고, 정밀 판독 · 전면 리디자인은 의뢰서 접수 후 진행합니다. 무료이며, 진단만 받고 진행하지 않으셔도 됩니다.</p></div>
       </details>
 
       <details class="faq-item">
@@ -2443,7 +2466,7 @@ section[id],div[id]{scroll-margin-top:64px}
     <div class="section-head">
       <p class="eyebrow">무료 진단하기 · GEO 정밀 진단</p>
       <h2 class="section-title">상세페이지 캡처 한 장으로,<br>개선 포인트 · 강점 포인트를<br>번호 핀으로 짚어 드립니다.</h2>
-      <p class="section-lead">상세페이지를 긴 이미지 한 장으로 올리면 고칠 곳에는 빨간 번호 핀, 잘한 곳에는 파란 번호 핀을 찍어 <b>5개 영역 100점 만점</b>으로 채점합니다. 70점 이상이면 판매할 만한 수준. 가장 먼저 고칠 3가지와 고객이 속으로 던지는 질문, 고칠 문구까지 짚어 드립니다.</p>
+      <p class="section-lead">상세페이지를 긴 이미지 한 장으로 올리면 고칠 곳에는 빨간색 손그림 마킹, 잘한 곳에는 파란색 손그림 마킹을 그어 <b>5개 영역 100점 만점</b>으로 채점합니다. 70점 이상이면 판매할 만한 수준. 가장 먼저 고칠 3가지와 고객이 속으로 던지는 질문, 고칠 문구까지 짚어 드립니다.</p>
       <ol class="diag-steps" aria-label="무료 진단하기 3단계">
         <li><span>1</span>스크롤캡처 올리기</li>
         <li><span>2</span>개선 · 강점 포인트 5축 100점</li>
@@ -2463,7 +2486,7 @@ section[id],div[id]{scroll-margin-top:64px}
           <input id="dgFile" type="file" accept="image/*">
         </label>
         <div class="dg-sample">
-          <p><b>캡처가 없다면?</b> 지오(GEO) 샘플 01 두오스케일(860×1280)로 번호 핀 진단 → 개선 포인트 수정 → 저장까지 그대로 체험해 보세요.</p>
+          <p><b>캡처가 없다면?</b> 지오(GEO) 샘플 01 두오스케일(860×1280)로 손그림 마킹 진단 → 개선 포인트 수정 → 저장까지 그대로 체험해 보세요.</p>
           <button type="button" class="btn btn-primary" id="dgSampleBtn">DUOSCALE 샘플로 체험</button>
           <p class="dg-fileinfo" id="dgFileInfo" hidden></p>
         </div>
@@ -2484,7 +2507,7 @@ section[id],div[id]{scroll-margin-top:64px}
     <div id="dgWork" hidden>
       <div class="dg-layout">
         <div class="diag-card dg-left">
-          <h3 class="dg-title"><span class="dg-n">2</span>번호 핀으로 개선 · 강점 포인트 표시</h3>
+          <h3 class="dg-title"><span class="dg-n">2</span>손그림 마킹으로 개선 · 강점 포인트 표시</h3>
           <p class="dg-desc" id="dgImgMeta"></p>
           <div class="dg-tools" role="group" aria-label="핀 종류 선택">
             <button type="button" class="dg-tool" data-pen="red">🔴 개선 포인트 추가</button>
@@ -2495,13 +2518,13 @@ section[id],div[id]{scroll-margin-top:64px}
             <canvas id="dgCanvas" aria-label="진단할 상세페이지 이미지"></canvas>
             <div class="dg-pins" id="dgPins"></div>
           </div>
-          <p class="dg-hint" id="dgHint">핀을 탭하면 아래에서 지적 내용을 고칠 수 있어요. ‘🔴 개선 포인트 추가’나 ‘🔵 강점 포인트 추가’를 누르고 이미지를 탭하면 그 자리에 새 핀이 찍힙니다.</p>
+          <p class="dg-hint" id="dgHint">마킹을 탭하면 아래에서 지적 내용을 고칠 수 있어요. ‘🔴 개선 포인트 추가’나 ‘🔵 강점 포인트 추가’를 누르고 이미지를 탭하면 그 자리에 유성펜으로 슥 그은 듯한 새 마킹이 그려집니다.</p>
 
           <div class="dg-editor" id="dgEditor" hidden>
             <div class="dg-ed-head">
-              <span class="dg-pinmini red" id="dgEdDot">R1</span>
-              <b id="dgEdName">개선 포인트 R1 편집</b>
-              <button type="button" class="btn btn-sm btn-outline" id="dgEdDel">핀 삭제</button>
+              <span class="dg-pinmini red" id="dgEdDot"></span>
+              <b id="dgEdName">개선 포인트 1 편집</b>
+              <button type="button" class="btn btn-sm btn-outline" id="dgEdDel">마킹 삭제</button>
             </div>
             <div class="dg-ed-field">
               <label for="dgEdTitle">제목</label>
@@ -2538,9 +2561,9 @@ section[id],div[id]{scroll-margin-top:64px}
 
           <!-- 핀 목록 -->
           <div class="diag-card">
-            <h4 class="dg-sub">🔴 개선 포인트 — 고칠 곳 <span id="dgRedCount">0</span></h4>
+            <h4 class="dg-sub">🔴 개선 포인트 <span class="dg-mark-tag red">빨간색 마킹 · 고칠 곳</span> <span id="dgRedCount">0</span></h4>
             <ul class="dg-pinlist" id="dgRedList"></ul>
-            <h4 class="dg-sub">🔵 강점 포인트 — 잘한 곳 <span id="dgBlueCount">0</span></h4>
+            <h4 class="dg-sub">🔵 강점 포인트 <span class="dg-mark-tag blue">파란색 마킹 · 잘한 곳</span> <span id="dgBlueCount">0</span></h4>
             <ul class="dg-pinlist" id="dgBlueList"></ul>
           </div>
 
@@ -3014,22 +3037,22 @@ section[id],div[id]{scroll-margin-top:64px}
         title: '첫 화면 후킹 — 무엇을 파는지 3초 안에 안 보임',
         why: '헤드라인이 문제 상황만 말하고, 제품 카테고리 · 용량 · 가격이 없어 스크롤해야 “무엇을 파는지” 알 수 있습니다. 첫 화면에 제품명과 결과(3분)를 같이 보여주세요.',
         fixText: '두피 스케일링 앰플 · 50ml · 32,000원 한 줄 추가 + 헤드라인을 ‘어깨 위 각질, 두피 모공부터 3분이면 밀어냅니다’로 교체' },
-      { id: 'r2', pen: 'red', x: 0.863, y: 0.625, axis: 4, fixKey: 'f2', gain: 4, fixed: true,
+      { id: 'r2', pen: 'red', x: 0.885, y: 0.625, axis: 4, fixKey: 'f2', gain: 4, fixed: true,
         title: '숫자와 구체성 — 92%의 시험 조건 · 표본이 없음',
         why: '“1회 사용 후 각질 면적 감소 92%”는 강한 숫자지만 “가상 시험 데이터(n=32)”만으로는 언제 · 몇 명 · 어떤 조건에서 잰 수치인지 알 수 없습니다. 조건이 붙은 숫자는 의심을 줄입니다.',
         fixText: '92% · 1회 사용 후 각질 면적 감소 / 가상 시험 데이터(n=32) · 사용 1회 직후 면적 비교 · 개인차 있음' },
-      { id: 'r3', pen: 'red', x: 0.462, y: 0.625, axis: 2, fixKey: 'f3', gain: 5, fixed: true,
+      { id: 'r3', pen: 'red', x: 0.428, y: 0.628, axis: 2, fixKey: 'f3', gain: 5, fixed: true,
         title: '신뢰 근거 — 후기 · 시험 조건 · 교환 정책이 없음',
         why: '가격 바로 위까지 왔는데 후기, 시험 조건, 배송 · 교환 · 환불 안내가 하나도 없습니다. 왼쪽 아래가 통째로 비어 있어 신뢰 근거를 넣을 자리도 있습니다.',
         fixText: '구매 전 확인 카드 — 전성분 · 함량 공개 / 시험 조건 공개(n=32) / 패치 테스트 후 사용 / 교환 · 환불 30일 · 1~2일 배송' },
-      { id: 'r4', pen: 'red', x: 0.884, y: 0.904, axis: 3, fixKey: 'f4', gain: 2, fixed: true,
+      { id: 'r4', pen: 'red', x: 0.874, y: 0.905, axis: 3, fixKey: 'f4', gain: 2, fixed: true,
         title: '설득 구조 — 구매 버튼에 포함 구성 · 보장 문구가 없음',
         why: '“구매하기 →” 하나뿐이라 이 가격에 무엇이 포함되는지(브러시 세트), 배송 · 교환은 어떤지 버튼만 보고는 알 수 없습니다.',
         fixText: '세트 담기 · 32,000원 → / 1~2일 배송 · 30일 교환 · 환불' },
-      { id: 'b1', pen: 'blue', x: 0.453, y: 0.467, axis: 3,
+      { id: 'b1', pen: 'blue', x: 0.500, y: 0.462, axis: 3,
         title: '잘한 곳 — 3분 루틴이 3단계로 명확',
         why: '“불리고 → 정리하고 → 밀어낸다”를 3단계 박스로 보여줘, 사용법을 읽지 않고도 순서를 이해할 수 있습니다.' },
-      { id: 'b2', pen: 'blue', x: 0.463, y: 0.366, axis: 4,
+      { id: 'b2', pen: 'blue', x: 0.478, y: 0.348, axis: 4,
         title: '잘한 곳 — 핵심 성분을 수치로 제시',
         why: '살리실릭애씨드 0.5% · PHA 3% · pH 5.5를 막대로 보여줘 무엇이 들어 있는지가 한눈에 들어옵니다.' }
     ];
@@ -3043,8 +3066,8 @@ section[id],div[id]{scroll-margin-top:64px}
   function pinLabels() {
     var map = {}, rc = 0, bc = 0;
     S.pins.forEach(function (p) {
-      if (p.pen === 'red') { rc++; map[p.id] = 'R' + rc; }
-      else { bc++; map[p.id] = 'B' + bc; }
+      if (p.pen === 'red') { rc++; map[p.id] = String(rc); }
+      else { bc++; map[p.id] = String(bc); }
     });
     return map;
   }
@@ -3056,6 +3079,88 @@ section[id],div[id]{scroll-margin-top:64px}
   }
   function setMsg(text) { $('dgMsg').textContent = text || ''; }
   function headerH() { var h = document.querySelector('.topbar'); return (h ? h.getBoundingClientRect().height : 56) + 14; }
+
+  /* ---------- 손그림 유성펜 마킹 SVG (좌표 시드 → 매번 조금씩 다른 불규칙 타원 + 기울어진 손글씨) ---------- */
+  function hashSeed(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function makeRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function closedSmooth(pts) {
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)
+        + ',' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)
+        + ',' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d + ' Z';
+  }
+  function openSmooth(pts) {
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)
+        + ',' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)
+        + ',' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  var dgMarkerUid = 0;
+  function markerSVG(pen, label, seedKey, mini) {
+    var seed = hashSeed(String(seedKey) + '|' + pen);
+    var r = makeRng(seed);
+    var cx = 32, cy = 32;
+    var tilt = r() * 12 - 6;                       /* -6° ~ +6° */
+    var squash = 0.88 + r() * 0.2;                 /* 살짝 찌그러진 타원 */
+    var rx = 22.6 + r() * 2.2, ry = rx * squash;
+    function ringPts(n, scale, a0, a1, closed) {
+      var out = [];
+      for (var i = 0; i < n; i++) {
+        var f = closed ? i / n : i / (n - 1);
+        var a = a0 + (a1 - a0) * f;
+        var rr = scale + (r() * 0.12 - 0.06);
+        out.push([cx + Math.cos(a) * rx * rr + (r() * 1.9 - 0.95), cy + Math.sin(a) * ry * rr + (r() * 1.9 - 0.95)]);
+      }
+      return out;
+    }
+    var start = r() * Math.PI * 2;
+    var d1 = closedSmooth(ringPts(9, 1, start, start + Math.PI * 2 * 0.985, true));
+    var d2 = openSmooth(ringPts(7, 1.075, start + 2.3 + r() * 0.5, start + 2.3 + r() * 0.5 + Math.PI * 1.45, false));
+    var d3 = openSmooth(ringPts(5, 0.93, start + 4.1 + r() * 0.4, start + 4.1 + r() * 0.4 + Math.PI * 0.8, false));
+    var fid = 'dgf' + (++dgMarkerUid);
+    var flt = mini ? '' : '<filter id="' + fid + '" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="' + (seed % 89 + 1) + '" result="nz"/><feDisplacementMap in="SourceGraphic" in2="nz" scale="2.3" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    var deco = '';
+    if (pen === 'red') {
+      var ux0 = 13 + r() * 3, uy0 = 56.5 + r() * 1.6, ux1 = 50 + r() * 3, uy1 = 53 + r() * 2.4;
+      deco = '<path class="dg-deco" d="M' + ux0.toFixed(1) + ' ' + uy0.toFixed(1) + ' Q' + ((ux0 + ux1) / 2).toFixed(1) + ' ' + (uy0 - 4.2).toFixed(1) + ' ' + ux1.toFixed(1) + ' ' + uy1.toFixed(1) + '"/>';
+    } else {
+      deco = '<path class="dg-deco" d="M44.5 ' + (49 + r() * 1.5).toFixed(1) + ' L50.5 ' + (56 + r() * 1.2).toFixed(1) + ' L61 ' + (37.5 + r() * 1.6).toFixed(1) + '"/>';
+    }
+    var extra = pen === 'red' ? '<text class="dg-num" x="57" y="18" text-anchor="middle" font-size="23" transform="rotate(' + (10 + r() * 10).toFixed(1) + ' 57 12)">!</text>' : '';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+      + (flt ? '<defs>' + flt + '</defs>' : '')
+      + '<g class="dg-ink" transform="rotate(' + tilt.toFixed(1) + ' 32 32)"' + (flt ? ' filter="url(#' + fid + ')"' : '') + '>'
+      + '<path class="dg-s1" d="' + d1 + '"/>'
+      + '<path class="dg-s2" d="' + d2 + '"/>'
+      + '<path class="dg-s3" d="' + d3 + '"/>'
+      + deco
+      + '</g>'
+      + '<g transform="rotate(' + (tilt * 0.7).toFixed(1) + ' 32 32)">'
+      + '<text class="dg-num" x="32" y="' + (label.length > 1 ? 40.5 : 42.5) + '" text-anchor="middle" font-size="' + (label.length > 1 ? 23 : 29) + '">' + label + '</text>'
+      + extra + '</g>'
+      + '</svg>';
+  }
+  function pinSeed(p) { return p.id + ':' + p.x.toFixed(3) + ':' + p.y.toFixed(3); }
 
   /* ---------- 캔버스 그리기 ---------- */
   function drawDiagCanvas() {
@@ -3177,11 +3282,12 @@ section[id],div[id]{scroll-margin-top:64px}
     var layer = $('dgPins'); layer.innerHTML = '';
     var labels = pinLabels();
     S.pins.forEach(function (p) {
-      var b = el('button', 'dg-pin ' + p.pen, labels[p.id]);
+      var b = el('button', 'dg-pin ' + p.pen);
       b.type = 'button';
       b.style.left = (p.x * 100) + '%'; b.style.top = (p.y * 100) + '%';
       b.setAttribute('data-id', p.id);
       b.setAttribute('aria-label', (p.pen === 'red' ? '개선 포인트 ' : '강점 포인트 ') + labels[p.id] + ' ' + (p.title || ''));
+      b.innerHTML = markerSVG(p.pen, labels[p.id], pinSeed(p), false);
       if (S.sel === p.id) b.classList.add('is-sel');
       if (p.pen === 'red' && S.after && p.fixed === false) b.classList.add('is-off');
       b.addEventListener('click', function (ev) { ev.stopPropagation(); selectPin(p.id); });
@@ -3204,8 +3310,8 @@ section[id],div[id]{scroll-margin-top:64px}
     box.hidden = false;
     var labels = pinLabels();
     var dot = $('dgEdDot');
-    dot.textContent = labels[p.id];
     dot.className = 'dg-pinmini ' + p.pen;
+    dot.innerHTML = markerSVG(p.pen, labels[p.id], pinSeed(p), true);
     $('dgEdName').textContent = (p.pen === 'red' ? '개선 포인트 ' : '강점 포인트 ') + labels[p.id] + ' 편집';
     $('dgEdTitle').value = p.title || '';
     $('dgEdWhy').value = p.why || '';
@@ -3315,8 +3421,8 @@ section[id],div[id]{scroll-margin-top:64px}
   /* ---------- 핀 목록 · 큐레이션 ---------- */
   function renderLists() {
     var labels = pinLabels();
-    [['red', $('dgRedList'), '개선 포인트 핀이 없습니다. 위에서 ‘🔴 개선 포인트 추가’를 누르고 이미지를 탭해 짚어 보세요.'],
-     ['blue', $('dgBlueList'), '강점 포인트 핀이 없습니다. ‘🔵 강점 포인트 추가’로 잘한 곳을 표시해 보세요.']].forEach(function (cfg) {
+    [['red', $('dgRedList'), '개선 포인트 마킹이 없습니다. 위에서 ‘🔴 개선 포인트 추가’를 누르고 이미지를 탭해 짚어 보세요.'],
+     ['blue', $('dgBlueList'), '강점 포인트 마킹이 없습니다. ‘🔵 강점 포인트 추가’로 잘한 곳을 표시해 보세요.']].forEach(function (cfg) {
       var pen = cfg[0], ul = cfg[1];
       ul.innerHTML = '';
       var list = S.pins.filter(function (p) { return p.pen === pen; });
@@ -3325,7 +3431,8 @@ section[id],div[id]{scroll-margin-top:64px}
         var li = el('li', 'dg-pinitem' + (S.sel === p.id ? ' is-sel' : ''));
         li.setAttribute('role', 'button'); li.tabIndex = 0;
         li.setAttribute('data-id', p.id);
-        var mini = el('span', 'dg-pinmini ' + pen, labels[p.id]);
+        var mini = el('span', 'dg-pinmini ' + pen);
+        mini.innerHTML = markerSVG(pen, labels[p.id], pinSeed(p), true);
         var body = el('div');
         body.appendChild(el('b', null, p.title || '(제목 없음)'));
         if (p.why) body.appendChild(el('p', null, p.why));
@@ -3438,7 +3545,7 @@ section[id],div[id]{scroll-margin-top:64px}
     var labels = pinLabels();
     var fixable = S.pins.filter(function (p) { return p.pen === 'red' && ((p.fixKey) || (p.fixText && p.fixText.trim())); });
     if (!fixable.length) {
-      ul.appendChild(el('li', 'dg-empty', '아직 수정 제안이 있는 개선 포인트 핀이 없습니다. 핀을 탭해 ‘After 제안 문구’를 적어 주세요.'));
+      ul.appendChild(el('li', 'dg-empty', '아직 수정 제안이 있는 개선 포인트 마킹이 없습니다. 마킹을 탭해 ‘After 제안 문구’를 적어 주세요.'));
       return;
     }
     fixable.forEach(function (p) {
@@ -3565,7 +3672,7 @@ section[id],div[id]{scroll-margin-top:64px}
       S.kind = 'sample'; S.img = im; S.W = im.naturalWidth; S.H = im.naturalHeight;
       S.pins = samplePins(); S.self = [null, null, null, null, null]; S.fileName = '';
       $('dgFileInfo').hidden = true;
-      enterWork('DUOSCALE 두피 스케일링 앰플 — 샘플 01 (860×1280) · 가상 제품 Concept Work · 개선 포인트 4곳 · 강점 포인트 2곳 기본 배치', SAMPLE_COPY);
+      enterWork('DUOSCALE 두피 스케일링 앰플 — 샘플 01 (860×1280) · 가상 제품 Concept Work · 개선 포인트 4곳 · 강점 포인트 2곳 손그림 마킹 기본 배치', SAMPLE_COPY);
     };
     im.onerror = function () { setFileMsg('샘플 이미지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', false); };
     im.src = SAMPLE_SRC;
@@ -3676,14 +3783,14 @@ section[id],div[id]{scroll-margin-top:64px}
       var anyFix = S.pins.some(function (p) { return p.pen === 'red' && (p.fixKey || (p.fixText && p.fixText.trim())); });
       if (!anyFix) {
         $('dgAfter').hidden = false;
-        $('dgMsg').textContent = '수정할 개선 포인트 핀이 없습니다. 개선 포인트 핀을 추가하거나 After 제안 문구를 적어 주세요.';
+        $('dgMsg').textContent = '수정할 개선 포인트 마킹이 없습니다. 개선 포인트 마킹을 추가하거나 After 제안 문구를 적어 주세요.';
         return;
       }
     } else {
       var anyFixU = S.pins.some(function (p) { return p.pen === 'red' && p.fixText && p.fixText.trim(); });
       if (!anyFixU) {
         $('dgAfter').hidden = false;
-        $('dgMsg').textContent = '개선 포인트 핀에 ‘After 제안 문구’를 먼저 적어 주세요. 적은 문구가 수정본(After)에 카드로 표시됩니다.';
+        $('dgMsg').textContent = '개선 포인트 마킹에 ‘After 제안 문구’를 먼저 적어 주세요. 적은 문구가 수정본(After)에 카드로 표시됩니다.';
         return;
       }
     }
@@ -3693,7 +3800,7 @@ section[id],div[id]{scroll-margin-top:64px}
     if (S.kind === 'sample') {
       $('dgAfterMeta').textContent = '개선 포인트로 짚은 4구간만 고친 After입니다(부분 맞춤 수정 — 첫 화면 카피 · 숫자 조건 · 신뢰 근거 카드 · 구매 버튼). 나머지 구간은 원본 그대로 두었습니다. 슬라이더를 좌우로 움직여 비교해 보세요.';
     } else {
-      $('dgAfterMeta').textContent = '개선 포인트 핀에 적은 After 제안을 원본 위에 카드로 겹친 수정 제안입니다. 슬라이더를 좌우로 움직여 Before와 비교해 보세요. 실제 이미지 전면 리디자인은 의뢰서 접수 후 진행합니다.';
+      $('dgAfterMeta').textContent = '개선 포인트 마킹에 적은 After 제안을 원본 위에 카드로 겹친 수정 제안입니다. 슬라이더를 좌우로 움직여 Before와 비교해 보세요. 실제 이미지 전면 리디자인은 의뢰서 접수 후 진행합니다.';
     }
     $('dgAfter').hidden = false;
     renderAfter();
